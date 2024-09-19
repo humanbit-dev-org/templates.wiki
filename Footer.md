@@ -1,0 +1,1 @@
+There are 4 footer templates contained in this repository.
