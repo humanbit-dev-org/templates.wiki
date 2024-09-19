@@ -1,0 +1,5 @@
+- Footer
+- GitHub
+- Naming and Attribute Order
+- Navbar
+- Supplementary Content
