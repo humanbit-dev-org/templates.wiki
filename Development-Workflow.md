@@ -3,6 +3,96 @@
 ## Set up a boilerplate to start a new project
 
 <details>
+  <summary>Downloads</summary>
+  <br>
+
+  ### Download the necessary tools
+
+  WSL is just the environment that allows Linux to run on Windows, but you can't interact with it via the command line unless you install a Linux distribution. For lightweight use, installing **Alpine Linux** is a good option, as it provides a minimal setup to access the CLI while keeping resource usage low.
+
+  To check if you have any Linux WSL distributions installed, follow these steps in **Windows Terminal** or **Command Prompt**:
+
+  1. **Open Windows Terminal** or **Command Prompt**.
+  2. Run the following command:
+   ```bash
+   wsl --list --verbose
+   ```
+   or simply:
+   ```bash
+   wsl -l -v
+   ```
+
+  This will display a list of all installed WSL distributions along with their status and version (WSL1 or WSL2). If no distributions are installed, it will show an empty list.
+
+  Download Alpine Linux. It’s minimal, fast, and consumes fewer resources, perfect for just using WSL features without needing a full OS.
+
+  `wsl --install -d Alpine`
+
+  WSL2 is a more advanced version of WSL, providing better performance and compatibility with Linux applications. To ensure you're using WSL2, run this command:
+
+  wsl --set-default-version 2
+
+  Step 3: Install Zsh on your WSL distribution
+
+    Which should you use?
+
+    If you're looking for a stable, standard shell for scripting and don’t need advanced features, Bash is great.
+    If you want advanced customization, powerful features, and an enhanced user experience, Zsh is worth exploring. Plus, using Oh My Zsh makes it much easier to get started with customizations.
+
+    Open your Linux distribution (e.g., Ubuntu) from the Start menu or by running wsl in a Windows Terminal.
+
+    Update your package list:
+
+    bash
+
+sudo apt update
+
+Install Zsh:
+
+bash
+
+sudo apt install zsh
+
+Change your default shell to Zsh: After installation, you can set Zsh as your default shell by running:
+
+bash
+
+    chsh -s $(which zsh)
+
+    You may need to restart your terminal session for the changes to take effect.
+
+Step 4: (Optional) Install Oh My Zsh for better customization
+
+Oh My Zsh is a popular framework for managing Zsh configuration, with plugins, themes, and other enhancements.
+
+    Install Oh My Zsh by running:
+
+    bash
+
+    sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+
+    This will install Oh My Zsh and change your shell configuration to use it.
+
+Step 5: Switch between Bash and Zsh
+
+    To switch back to Bash, just type:
+
+    bash
+
+bash
+
+To switch to Zsh, simply type:
+
+bash
+
+zsh
+
+  <br>
+</details>
+
+***
+
+<details>
   <summary>Environment</summary>
   <br>
 
