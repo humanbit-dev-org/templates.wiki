@@ -6,9 +6,10 @@
   <summary>Downloads</summary>
   <br>
 
-  ### Download the necessary tools
+  ### Install [**Windows Subsystem for Linux (WSL)**](https://learn.microsoft.com/en-us/windows/wsl/) [*Windows only*]
 
-  WSL is just the environment that allows Linux to run on Windows, but you can't interact with it via the command line unless you install a Linux distribution. For lightweight use, installing **Alpine Linux** is a good option, as it provides a minimal setup to access the CLI while keeping resource usage low.
+  **WSL** enables the feature that allows [**Linux**](https://www.linux.org/) to run on [**Windows**](https://www.microsoft.com/), but you need a [**Linux** distribution](https://distrowatch.com/) to access the command line, where the kernel operates.<br>
+  For this setup, *where only CLI access is needed*, **Alpine Linux** is a lightweight option with minimal resource use.
 
   To check if you have any Linux WSL distributions installed, follow these steps in **Windows Terminal** or **Command Prompt**:
 
