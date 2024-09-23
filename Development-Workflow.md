@@ -9,7 +9,7 @@
   ### Install [**Windows Subsystem for Linux (WSL)**](https://learn.microsoft.com/en-us/windows/wsl/) [*Windows only*]
 
   **WSL** enables the feature that allows [**Linux**](https://www.linux.org/) to run on [**Windows**](https://www.microsoft.com/), but you need a [**Linux** distribution](https://distrowatch.com/) to access the command line, where the kernel operates.<br>
-  For this setup, *where only CLI access is needed*, **Alpine Linux** is a lightweight option with minimal resource use.
+  For this setup, *where only CLI access is needed*, [**Alpine Linux**](https://www.alpinelinux.org/) is a lightweight option with minimal resource use.
 
   To check if you have any Linux WSL distributions installed, follow these steps in **Windows Terminal** or **Command Prompt**:
 
@@ -25,7 +25,7 @@
 
   This will display a list of all installed WSL distributions along with their status and version (WSL1 or WSL2). If no distributions are installed, it will show an empty list.
 
-  Download Alpine Linux. It’s minimal, fast, and consumes fewer resources, perfect for just using WSL features without needing a full OS.
+  Download [**Alpine Linux**](https://www.microsoft.com/store/productId/9P804CRF0395?ocid=pdpshare). It’s minimal, fast, and consumes fewer resources, perfect for just using WSL features without needing a full OS.
 
   `wsl --install -d Alpine`
 
