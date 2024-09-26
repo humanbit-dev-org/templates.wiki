@@ -6,7 +6,6 @@
   <summary>
     <h3><em>Downloads</em></h3>
   </summary>
-  <br>
 
   ### 1.  Steps to Enable Virtualization (VT-x/AMD-V) in BIOS/UEFI:
 
@@ -73,13 +72,12 @@
       wsl --setdefault Debian
       ```
 
-      This ensures that Docker Desktop does not override the default distro with its own.
+      > [This ensures that Docker Desktop does not override the default distro with its own.](https://stackoverflow.com/questions/76817989/3wsl-358-error-createprocessparsecommon789-failed-to-translate-z/77000249#77000249)
 
   <details>
     <summary>
-      <em><b>6.  Configuration for Root, Zsh, and Shell Access [*OPTIONAL*]</b></em>
+      <h4><em><b>6.  Configuration for Root, Zsh, and Shell Access [*OPTIONAL*]</b></em></h4>
     </summary>
-    <br>
 
   1.  Make Root User Default and Passwordless
       1.  Set root as the default user:
@@ -88,140 +86,142 @@
               sudo nano /etc/wsl.conf
               ```
 
-            2.  Add the following to set the root user as default:
-                ```
-                [user]
-                default=root
-                ```
-
-            3.  Save and exit:
-                1.  Press Ctrl + O (to write the file).
-                2.  Press Enter to confirm.
-                3.  Press Ctrl + X to exit.
-
-        2.  Then restart WSL.
-            1.  Shut it down:
-                ```
-                wsl --shutdown
-                ```
-            2.  Relaunch it:
-                ```
-                wsl
-                ```
-
-        3.  Make root passwordless for sudo:
-            1.  Open the sudoers file:
-                ```
-                sudo visudo
-                ```
-
-            2.  Add this line for passwordless sudo (use the arrow keys in Nano):
-                ```
-                root ALL=(ALL) NOPASSWD:ALL
-                ```
-
-            3.  Save the file:
-                1.  Press Ctrl + O (to write the file).
-                2.  Press Enter to confirm.
-                3.  Press Ctrl + X to exit.
-
-    2.  Install Zsh and Oh My Zsh, and Make Zsh Like Bash
-        If you're looking for a stable, standard shell for scripting and don’t need advanced features, Bash is great.<br>
-        If you want advanced customization, powerful features, and an enhanced user experience, Zsh is worth exploring.<br>
-
-        1.  Open your Linux distribution (e.g., `Debian`) from the Start menu or by running `wsl` in a Windows Terminal.
-        2.  Install Zsh:
-            ```
-            apt update && apt install zsh
-            ```
-
-        Using Oh My Zsh makes it much easier to get started with customizations.
-
-        3.  Install Oh My Zsh:
-            ```
-            sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-            ```
-
-        This will install Oh My Zsh and change your shell configuration to use it.
-
-        4.  Set Zsh as the default shell:
-            ```
-            chsh -s $(which zsh)
-            ```
-
-        5.  Modify the Zsh prompt to look like Bash:
-            1.  Open .zshrc for editing:
-                ```
-                nano ~/.zshrc
-                ```
-
-            2.  Set the prompt to mimic Bash:
-                ```
-                PROMPT='%n@%m:%~%# '
-                ```
-
-            3.  Save, exit, and apply the changes.
-
-    3.  Enable Access to Zsh from Windows Command Prompt and PowerShell
-        1.  For Command Prompt:
-            -   Create a batch file for `zsh`:
-                Open PowerShell as Administrator:
-                ```
-                echo @wsl zsh > C:\Windows\System32\zsh.bat
-                ```
-
-        2.  For PowerShell:
-            -   Open PowerShell as Administrator:
-            -   First you should run the following command to change the execution policy to allow scripts or you'll get an error on the next steps:
-                ```
-                Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
-                ```
-
-                > RemoteSigned: This allows local scripts to run without being signed, but scripts downloaded from the internet will need to be signed.<br>
-                > CurrentUser: This only changes the execution policy for the current user (which will be Admin), not globally (which is useful).
-
-            -   When prompted, type `Y` and press `Enter` to confirm.
-            -   Open your profile:
-                ```
-                notepad $PROFILE
-                ```
-
-            -   Add the following function to the file, save it, and restart PowerShell.
-                ```
-                function zsh { wsl zsh }
-                ```
-
-      4.  Switch between shells
-          1.  Return the name of the current shell:
+          2.  Add the following to set the root user as default:
               ```
-              echo $0
+              [user]
+              default=root
               ```
 
-          2.  Check currently logged in user:
+          3.  Save and exit:
+              1.  Press Ctrl + O (to write the file).
+              2.  Press Enter to confirm.
+              3.  Press Ctrl + X to exit.
+
+      2.  Then restart WSL.
+          1.  Shut it down:
               ```
-              whoami
+              wsl --shutdown
+              ```
+          2.  Relaunch it:
+              ```
+              wsl
               ```
 
-          3.  Switch to Bash:
+      3.  Make root passwordless for sudo:
+          1.  Open the sudoers file:
               ```
-              bash
-              ```
-
-          4.  Switch to Zsh:
-              ```
-              zsh
+              sudo visudo
               ```
 
-          5. Exit WSL to return to Windows Terminal (it may take a few tries as you might have more than one shell open):
+          2.  Add this line for passwordless sudo (use the arrow keys in Nano):
               ```
-              exit
+              root ALL=(ALL) NOPASSWD:ALL
               ```
-    <br>
+
+          3.  Save the file:
+              1.  Press Ctrl + O (to write the file).
+              2.  Press Enter to confirm.
+              3.  Press Ctrl + X to exit.
+
+  2.  Install Zsh and Oh My Zsh, and Make Zsh Like Bash
+      If you're looking for a stable, standard shell for scripting and don’t need advanced features, Bash is great.<br>
+      If you want advanced customization, powerful features, and an enhanced user experience, Zsh is worth exploring.<br>
+
+      1.  Open your Linux distribution (e.g., `Debian`) from the Start menu or by running `wsl` in a Windows Terminal.
+      2.  Install Zsh:
+          ```
+          apt update && apt install zsh
+          ```
+
+      Using Oh My Zsh makes it much easier to get started with customizations.
+
+      3.  Install Oh My Zsh:
+          ```
+          sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+          ```
+
+      This will install Oh My Zsh and change your shell configuration to use it.
+
+      4.  Set Zsh as the default shell:
+          ```
+          chsh -s $(which zsh)
+          ```
+
+      5.  Modify the Zsh prompt to look like Bash:
+          1.  Open .zshrc for editing:
+              ```
+              nano ~/.zshrc
+              ```
+
+          2.  Set the prompt to mimic Bash:
+              ```
+              PROMPT='%n@%m:%~%# '
+              ```
+
+          3.  Save, exit, and apply the changes.
+
+  3.  Enable Access to Zsh from Windows Command Prompt and PowerShell
+      1.  For Command Prompt:
+          -   Create a batch file for `zsh`:
+              Open PowerShell as Administrator:
+              ```
+              echo @wsl zsh > C:\Windows\System32\zsh.bat
+              ```
+
+      2.  For PowerShell:
+          -   Open PowerShell as Administrator:
+          -   First you should run the following command to change the execution policy to allow scripts or you'll get an error on the next steps:
+              ```
+              Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+              ```
+
+              > RemoteSigned: This allows local scripts to run without being signed, but scripts downloaded from the internet will need to be signed.<br>
+              > CurrentUser: This only changes the execution policy for the current user (which will be Admin), not globally (which is useful).
+
+          -   When prompted, type `Y` and press `Enter` to confirm.
+          -   Open your profile:
+              ```
+              notepad $PROFILE
+              ```
+
+          -   Add the following function to the file, save it, and restart PowerShell.
+              ```
+              function zsh { wsl zsh }
+              ```
+
+  4.  Switch between shells
+      1.  Return the name of the current shell:
+          ```
+          echo $0
+          ```
+
+      2.  Check currently logged in user:
+          ```
+          whoami
+          ```
+
+      3.  Switch to Bash:
+          ```
+          bash
+          ```
+
+      4.  Switch to Zsh:
+          ```
+          zsh
+          ```
+
+      5.  Exit WSL to return to Windows Terminal (it may take a few tries as you might have more than one shell open):
+         ```
+         exit
+         ```
+
+  <br>
   </details>
 
-  ### 3.  Install [**VS Code**]()
-
-  ### 4.  Install [**Docker**]()
+  ### 3.  Install [**Visual Studio Code**](https://code.visualstudio.com/)
+  ### 4.  Install [**Docker**](https://www.docker.com/)
+  ### 5.  Install [**PuTTY**](https://www.putty.org/)
+  ### 6.  Install [**WinSCP**](https://winscp.net/eng/index.php)
 
   <br>
 </details>
@@ -232,7 +232,6 @@
   <summary>
     <h3><em>Environment</em></h3>
   </summary>
-  <br>
 
   ### Configure Docker to run essential services, such as the web server and database
 
@@ -381,7 +380,6 @@
   <summary>
     <h3><em>Application</em></h3>
   </summary>
-  <br>
 
   ### Install dependencies, configure environment variables, and initialize the **Next.js** frontend
 
@@ -429,7 +427,6 @@
   <summary>
     <h3><em>Version control</em></h3>
   </summary>
-  <br>
 
   ### Manage code changes and track revisions with GitHub
 
