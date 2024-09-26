@@ -192,14 +192,24 @@
           echo @wsl zsh > zsh.bat
 
       4.  Switch between Bash and Zsh
-          1.  To switch back to Bash, just type:
+          1.  To see what shell you're using:
+              ```
+              echo $0
+              ```
+
+          2.  To switch to Bash, just type:
               ```
               bash
               ```
 
-          2.  To switch to Zsh, simply type:
+          3.  To switch to Zsh, simply type:
               ```
               zsh
+              ```
+
+          4. Exit WSL to return to Windows Terminal (it may take a few tries as you might have more than one shell open):
+              ```
+              exit
               ```
 
 
