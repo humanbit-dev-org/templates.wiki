@@ -119,7 +119,6 @@
                   3.  Press Ctrl + X to exit.
 
       2.  Install Zsh and Oh My Zsh, and Make Zsh Like Bash
-
           If you're looking for a stable, standard shell for scripting and don’t need advanced features, Bash is great.<br>
           If you want advanced customization, powerful features, and an enhanced user experience, Zsh is worth exploring.<br>
 
@@ -168,7 +167,7 @@
 
           2.  For PowerShell:
               -   Open PowerShell as Administrator:
-              -   Run the following command to change the execution policy to allow scripts:
+              -   First you should run the following command to change the execution policy to allow scripts or you'll get an error on the next steps:
                   ```
                   Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
                   ```
