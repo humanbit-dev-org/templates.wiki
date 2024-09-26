@@ -7,7 +7,7 @@
     <h3><em>Downloads</em></h3>
   </summary>
 
-  ### 1.  Steps to Enable Virtualization (VT-x/AMD-V) in BIOS/UEFI:
+  ### 1.  Steps to Enable Virtualization (VT-x/AMD-V) in BIOS/UEFI [*macOS excluded*]
 
   Enabling Virtualization (VT-x/AMD-V) in the BIOS is mandatory for WSL2, as it uses virtualization technology to run the Linux kernel.<br>
   This is not required for WSL1, but WSL2 depends on it.
@@ -27,18 +27,16 @@
 
   To check if you have any **Linux WSL** distributions installed, follow these steps in **Windows Terminal** or **Command Prompt**:
 
-  1.  **Open Windows Terminal** or **Command Prompt**.
+  1.  **Open Windows Terminal** or **Command Prompt** as Administrator.
   2.  Run the following command:
 
       ```
       wsl --list --verbose
       ```
-
       This will display a list of all installed **WSL** distributions along with their status and version (**WSL1** or **WSL2**).<br>
       If no distributions are installed, it will show an empty list.
 
   3.  Install **WSL**:
-
       In the terminal, run the following command:
 
       ```
@@ -67,7 +65,6 @@
       Since **Windows 10, version 2004**, and **Windows 11**, **WSL2** has become the default version when you install **WSL**, but just to be safe you're using WSL2, we'll add the `--set-default-version 2` command anyway.
 
   5.  Set Debian (or desired distro) as the default.
-
       ```
       wsl --setdefault Debian
       ```
