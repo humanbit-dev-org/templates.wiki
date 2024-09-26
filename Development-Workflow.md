@@ -302,6 +302,19 @@ zsh
   3. `php artisan config:clear`
 
   <br>
+
+### Install Backpack for Laravel (Database utility)
+
+  1. Since we are inside Docker, the application's port 80, internally, is already exposed on port 80, not port 8080 (which is used to access the container externally). We must therefore temporarily modify the `.env` file as follows: `APP_URL=http://localhost:80/templates/public`
+
+  2. `composer require backpack/crud`
+
+  3. `php artisan backpack:install` following the prompt
+
+  4. `chmod -R 775 storage/` and `chown -R www-data:www-data storage`
+
+  5. the admin panel will now be accessible here: `http://localhost:8080/templates/public/admin`
+
 </details>
 
 ***
