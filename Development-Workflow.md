@@ -66,6 +66,151 @@
 
       `wsl --set-default-version 2`
 
+  Configuration for Root, Zsh, and Shell Access
+  1.  Make Root User Default and Passwordless
+
+      1.  Set root as the default user:
+
+          Open /etc/wsl.conf:
+
+          bash
+
+          sudo nano /etc/wsl.conf
+
+      2.  Add the following to set the root user as default:
+
+          bash
+
+          [user]
+          default=root
+
+          Save and exit.
+
+      3.  Set the default WSL distribution to avoid issues with Docker:
+
+          List your WSL distributions:
+
+          bash
+
+          wsl --list
+
+          Set Debian (or desired distro) as the default:
+
+          bash
+
+          wsl --setdefault Debian
+
+          This ensures that Docker Desktop does not override the default distro with its own.
+
+          Then shut down WSL:
+
+          bash
+
+          wsl --shutdown
+
+      Note: WSL does not automatically restart after wsl --shutdown. You must manually restart WSL by launching it again.
+
+          To launch WSL again, simply type:
+
+          bash
+
+          wsl
+
+          Make root passwordless for sudo:
+
+          Open the sudoers file:
+
+          bash
+
+          sudo visudo
+
+          Add this line for passwordless sudo:
+
+          bash
+
+          root ALL=(ALL) NOPASSWD:ALL
+
+      2. Install Zsh and Oh My Zsh, and Make Zsh Like Bash
+
+          If you're looking for a stable, standard shell for scripting and don’t need advanced features, Bash is great.<br>
+
+          Install Zsh:
+
+          bash
+
+          apt update
+          apt install zsh
+
+          If you want advanced customization, powerful features, and an enhanced user experience, Zsh is worth exploring.<br>
+          Plus, using Oh My Zsh makes it much easier to get started with customizations.
+          Install Oh My Zsh:
+
+          bash
+
+          sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+
+          Set Zsh as the default shell:
+
+          bash
+
+          chsh -s $(which zsh)
+
+          Modify the Zsh prompt to look like Bash:
+
+          Open .zshrc for editing:
+
+          bash
+
+          nano ~/.zshrc
+
+          Set the prompt to mimic Bash:
+
+          bash
+
+          PROMPT='%n@%m:%~%# '
+
+          Save, exit, and apply the changes:
+
+          bash
+
+          source ~/.zshrc
+
+      3. Enable Access to Bash and Zsh from Windows Command Prompt and PowerShell
+
+          For PowerShell:
+
+          Open PowerShell and create a function for zsh:
+
+          powershell
+
+          function zsh { wsl zsh }
+
+          Add it to your profile for persistence:
+
+          powershell
+
+          notepad $PROFILE
+
+          Add function zsh { wsl zsh } to the file, save it, and restart PowerShell.
+
+          For Command Prompt:
+
+          Create a batch file for zsh:
+          In Command Prompt (as Admin), go to C:\Windows\System32:
+
+          cmd
+
+          cd C:\Windows\System32
+
+          Create a batch file:
+
+          cmd
+
+          echo @wsl zsh > zsh.bat
+
+          Now, you can use bash or zsh directly from Windows Command Prompt or PowerShell to switch between the two shells.
+
+
   Step 3: Install Zsh on your WSL distribution
 
     Which should you use?
