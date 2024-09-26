@@ -57,11 +57,12 @@
       wsl --install --distribution Debian
       ```
 
-      WSL (Windows Subsystem for Linux) is the infrastructure that allows you to run Linux binaries directly on Windows.
+      WSL (Windows Subsystem for Linux) is the infrastructure that allows you to run Linux binaries directly on Windows.<br>
+      WSL2 is a more advanced version of WSL, providing better performance and compatibility with Linux applications.<br>
 
-      WSL1: Translates Linux system calls into Windows system calls.
+      WSL1: Translates Linux system calls into Windows system calls.<br>
       WSL2: Runs a real Linux kernel in a lightweight VM on Windows (with better performance and compatibility).
-      WSL2 is a more advanced version of WSL, providing better performance and compatibility with Linux applications.
+
       Since **Windows 10, version 2004**, and **Windows 11**, **WSL2** has become the default version when you install **WSL**, but just to be safe you're using WSL2, we'll add the `--set-default-version 2` command anyway.
 
   5.  Set Debian (or desired distro) as the default.
@@ -74,104 +75,90 @@
 
   6.  Configuration for Root, Zsh, and Shell Access [*OPTIONAL*]
       1.  Make Root User Default and Passwordless
-
           1.  Set root as the default user:
+              1.  Open /etc/wsl.conf:
+                  ```
+                  sudo nano /etc/wsl.conf
+                  ```
 
-              Open /etc/wsl.conf:
+              2.  Add the following to set the root user as default:
+                  ```
+                  [user]
+                  default=root
+                  ```
 
-              ```
-              sudo nano /etc/wsl.conf
-              ```
-
-          2.  Add the following to set the root user as default:
-
-              ```
-              [user]
-              default=root
-              ```
-
-              Save and exit:
-
+              3.  Save and exit:
                   1.  Press Ctrl + O (to write the file).
                   2.  Press Enter to confirm.
                   3.  Press Ctrl + X to exit.
 
-          3.  Then restart WSL:
+          2.  Then restart WSL.
+              1.  Shut it down:
+                  ```
+                  wsl --shutdown
+                  ```
+              2.  Relaunch it:
+                  ```
+                  wsl
+                  ```
 
-              ```
-              wsl --shutdown
-              ```
+          3.  Make root passwordless for sudo:
+              1.  Open the sudoers file:
+                  ```
+                  sudo visudo
+                  ```
 
-              ```
-              wsl
-              ```
+              2.  Add this line for passwordless sudo (use the arrow keys in Nano):
+                  ```
+                  root ALL=(ALL) NOPASSWD:ALL
+                  ```
 
-          4.  Make root passwordless for sudo:
-
-              Open the sudoers file:
-
-              ```
-              sudo visudo
-              ```
-
-              Add this line for passwordless sudo (use the arrow keys in Nano):
-
-              ```
-              root ALL=(ALL) NOPASSWD:ALL
-              ```
-
-              Save the file:
-
-              Press Ctrl + O (to write the file).
-              Press Enter to confirm.
-              Press Ctrl + X to exit.
+              3.  Save the file:
+                  1.  Press Ctrl + O (to write the file).
+                  2.  Press Enter to confirm.
+                  3.  Press Ctrl + X to exit.
 
       2.  Install Zsh and Oh My Zsh, and Make Zsh Like Bash
 
           If you're looking for a stable, standard shell for scripting and don’t need advanced features, Bash is great.<br>
+          If you want advanced customization, powerful features, and an enhanced user experience, Zsh is worth exploring.<br>
 
-          1.  Install Zsh:
-
-              ```bash
+          1.  Open your Linux distribution (e.g., `Debian`) from the Start menu or by running `wsl` in a Windows Terminal.
+          2.  Install Zsh:
+              ```
               apt update && apt install zsh
               ```
 
-          If you want advanced customization, powerful features, and an enhanced user experience, Zsh is worth exploring.<br>
-          Plus, using Oh My Zsh makes it much easier to get started with customizations.
-          Install Oh My Zsh:
+          Using Oh My Zsh makes it much easier to get started with customizations.
 
-              ```bash
+          3.  Install Oh My Zsh:
+              ```
               sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
               ```
 
-          Set Zsh as the default shell:
+          This will install Oh My Zsh and change your shell configuration to use it.
 
-              ```bash
+          4.  Set Zsh as the default shell:
+              ```
               chsh -s $(which zsh)
               ```
 
-          Modify the Zsh prompt to look like Bash:
+          5.  Modify the Zsh prompt to look like Bash:
+              1.  Open .zshrc for editing:
 
-              Open .zshrc for editing:
+                  ```
+                  nano ~/.zshrc
+                  ```
 
-              ```bash
-              nano ~/.zshrc
-              ```
+              2.  Set the prompt to mimic Bash:
 
-          Set the prompt to mimic Bash:
+                  ```
+                  PROMPT='%n@%m:%~%# '
+                  ```
 
-              ```bash
-              PROMPT='%n@%m:%~%# '
-              ```
-
-          Save, exit, and apply the changes:
-
-              ```bash
-              source ~/.zshrc
-              ```
+              3.  Save, exit, and apply the changes.
 
       3.  Enable Access to Bash and Zsh from Windows Command Prompt and PowerShell
-
           For PowerShell:
 
           Open PowerShell and create a function for zsh:
@@ -204,63 +191,26 @@
 
           echo @wsl zsh > zsh.bat
 
-          Now, you can use bash or zsh directly from Windows Command Prompt or PowerShell to switch between the two shells.
+      4.  Switch between Bash and Zsh
+          1.  To switch back to Bash, just type:
+              ```
+              bash
+              ```
+
+          2.  To switch to Zsh, simply type:
+              ```
+              zsh
+              ```
 
 
-  Step 3: Install Zsh on your WSL distribution
+  ### 3.  Install [**VS Code**]()
 
-    Which should you use?
+  1.
 
-    If you're looking for a stable, standard shell for scripting and don’t need advanced features, Bash is great.
-    If you want advanced customization, powerful features, and an enhanced user experience, Zsh is worth exploring. Plus, using Oh My Zsh makes it much easier to get started with customizations.
 
-    Open your Linux distribution (e.g., Ubuntu) from the Start menu or by running wsl in a Windows Terminal.
+  ### 4.  Install [**Docker**]()
 
-    Update your package list:
-
-    bash
-
-sudo apt update
-
-Install Zsh:
-
-bash
-
-sudo apt install zsh
-
-Change your default shell to Zsh: After installation, you can set Zsh as your default shell by running:
-
-bash
-
-    chsh -s $(which zsh)
-
-    You may need to restart your terminal session for the changes to take effect.
-
-Step 4: (Optional) Install Oh My Zsh for better customization
-
-Oh My Zsh is a popular framework for managing Zsh configuration, with plugins, themes, and other enhancements.
-
-    Install Oh My Zsh by running:
-
-    bash
-
-    sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-
-    This will install Oh My Zsh and change your shell configuration to use it.
-
-Step 5: Switch between Bash and Zsh
-
-    To switch back to Bash, just type:
-
-    bash
-
-bash
-
-To switch to Zsh, simply type:
-
-bash
-
-zsh
+  1.
 
   <br>
 </details>
