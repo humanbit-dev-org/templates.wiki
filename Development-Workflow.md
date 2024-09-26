@@ -13,10 +13,10 @@
   This is not required for WSL1, but WSL2 depends on it.
 
   1.  Restart your computer.
-  1.  During startup, press the BIOS/UEFI key (typically Delete, F2, Esc, or F10, depending on your motherboard/brand).
-  1.  Once in the BIOS/UEFI menu, navigate to the Advanced or CPU Configuration settings (this varies by manufacturer).
-  1.  Look for an option called Intel VT-x (for Intel) or AMD-V (for AMD) and enable it.
-  1.  Save your changes and exit the BIOS (usually by pressing F10 and confirming).
+  1.  During startup, press the `BIOS/UEFI` key (typically `Delete`, `F2`, `F10`, or `Esc`, depending on your motherboard/brand).
+  1.  Once in the `BIOS/UEFI` menu, navigate to the **Advanced or CPU Configuration** settings (*this varies by manufacturer*).
+  1.  Look for an option called **Intel VT-x** (*for **Intel***) or *AMD-V* (*for **AMD***) and enable it.
+  1.  Save your changes and exit the `BIOS/UEFI` (*usually* by pressing `F10` and confirming).
 
       > After rebooting, virtualization will be enabled.
 
@@ -33,6 +33,7 @@
       ```
       wsl --list --verbose
       ```
+
       This will display a list of all installed **WSL** distributions along with their status and version (**WSL1** or **WSL2**).<br>
       If no distributions are installed, it will show an empty list.
 
@@ -65,6 +66,7 @@
       Since **Windows 10, version 2004**, and **Windows 11**, **WSL2** has become the default version when you install **WSL**, but just to be safe you're using WSL2, we'll add the `--set-default-version 2` command anyway.
 
   5.  Set Debian (or desired distro) as the default.
+
       ```
       wsl --setdefault Debian
       ```
@@ -73,7 +75,7 @@
 
   <details>
     <summary>
-      <h4><em><b>6.  Configuration for Root, Zsh, and Shell Access [*OPTIONAL*]</b></em></h4>
+      <h4><b>6.  Configuration for Root, <em>Zsh</em>, and Shell Access [<em>OPTIONAL</em>]</b></h4>
     </summary>
 
   1.  Make Root User Default and Passwordless
@@ -90,42 +92,47 @@
               ```
 
           3.  Save and exit:
-              1.  Press Ctrl + O (to write the file).
-              2.  Press Enter to confirm.
-              3.  Press Ctrl + X to exit.
+              1.  Press `Ctrl + O` to write the file.
+              2.  Press `Enter` to confirm.
+              3.  Press `Ctrl + X` to exit.
 
       2.  Then restart WSL.
           1.  Shut it down:
+
               ```
               wsl --shutdown
               ```
           2.  Relaunch it:
+
               ```
               wsl
               ```
 
       3.  Make root passwordless for sudo:
-          1.  Open the sudoers file:
+          1.  Open the `sudoers` file:
+
               ```
               sudo visudo
               ```
 
-          2.  Add this line for passwordless sudo (use the arrow keys in Nano):
+          2.  Add this line for passwordless sudo (use the arrow keys in **Nano**):
+
               ```
               root ALL=(ALL) NOPASSWD:ALL
               ```
 
           3.  Save the file:
-              1.  Press Ctrl + O (to write the file).
-              2.  Press Enter to confirm.
-              3.  Press Ctrl + X to exit.
+              1.  Press `Ctrl + O` to write the file.
+              2.  Press `Enter` to confirm.
+              3.  Press `Ctrl + X` to exit.
 
-  2.  Install Zsh and Oh My Zsh, and Make Zsh Like Bash
+  2.  Install **Zsh** and **Oh My Zsh**, and Make **Zsh** Like **Bash**
       If you're looking for a stable, standard shell for scripting and don’t need advanced features, Bash is great.<br>
       If you want advanced customization, powerful features, and an enhanced user experience, Zsh is worth exploring.<br>
 
       1.  Open your Linux distribution (e.g., `Debian`) from the Start menu or by running `wsl` in a Windows Terminal.
       2.  Install Zsh:
+
           ```
           apt update && apt install zsh
           ```
@@ -133,6 +140,7 @@
       Using Oh My Zsh makes it much easier to get started with customizations.
 
       3.  Install Oh My Zsh:
+
           ```
           sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
           ```
@@ -140,17 +148,20 @@
       This will install Oh My Zsh and change your shell configuration to use it.
 
       4.  Set Zsh as the default shell:
+
           ```
           chsh -s $(which zsh)
           ```
 
       5.  Modify the Zsh prompt to look like Bash:
           1.  Open .zshrc for editing:
+
               ```
               nano ~/.zshrc
               ```
 
           2.  Set the prompt to mimic Bash:
+
               ```
               PROMPT='%n@%m:%~%# '
               ```
@@ -158,16 +169,18 @@
           3.  Save, exit, and apply the changes.
 
   3.  Enable Access to Zsh from Windows Command Prompt and PowerShell
-      1.  For Command Prompt:
+      -   For Command Prompt:
           -   Create a batch file for `zsh`:
               Open PowerShell as Administrator:
+
               ```
               echo @wsl zsh > C:\Windows\System32\zsh.bat
               ```
 
-      2.  For PowerShell:
-          -   Open PowerShell as Administrator:
-          -   First you should run the following command to change the execution policy to allow scripts or you'll get an error on the next steps:
+      -   For PowerShell:
+          1.  Open PowerShell as Administrator:
+          2.  First you should run the following command to change the execution policy to allow scripts or you'll get an error on the next steps:
+
               ```
               Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
               ```
@@ -175,39 +188,46 @@
               > RemoteSigned: This allows local scripts to run without being signed, but scripts downloaded from the internet will need to be signed.<br>
               > CurrentUser: This only changes the execution policy for the current user (which will be Admin), not globally (which is useful).
 
-          -   When prompted, type `Y` and press `Enter` to confirm.
-          -   Open your profile:
+          3.  When prompted, type `Y` and press `Enter` to confirm.
+          4.  Open your profile:
+
               ```
               notepad $PROFILE
               ```
 
-          -   Add the following function to the file, save it, and restart PowerShell.
+          5.  Add the following function to the file, save it, and restart PowerShell.
+
               ```
               function zsh { wsl zsh }
               ```
 
   4.  Switch between shells
-      1.  Return the name of the current shell:
+      -   Return the name of the current shell:
+
           ```
           echo $0
           ```
 
-      2.  Check currently logged in user:
+      -   Check currently logged in user:
+
           ```
           whoami
           ```
 
-      3.  Switch to Bash:
+      -   Switch to Bash:
+
           ```
           bash
           ```
 
-      4.  Switch to Zsh:
+      -   Switch to Zsh:
+
           ```
           zsh
           ```
 
-      5.  Exit WSL to return to Windows Terminal (it may take a few tries as you might have more than one shell open):
+      -   Exit WSL to return to Windows Terminal (it may take a few tries as you might have more than one shell open):
+
          ```
          exit
          ```
@@ -215,10 +235,11 @@
   <br>
   </details>
 
-  ### 3.  Install [**Visual Studio Code**](https://code.visualstudio.com/)
-  ### 4.  Install [**Docker**](https://www.docker.com/)
-  ### 5.  Install [**PuTTY**](https://www.putty.org/)
-  ### 6.  Install [**WinSCP**](https://winscp.net/eng/index.php)
+  ### 3.  Download and install [**Visual Studio Code**](https://code.visualstudio.com/Download)
+  ### 4.  Download and install [**Docker Desktop**](https://www.docker.com/products/docker-desktop/)
+  ### 5.  Download and install [**PuTTY**](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) [*Windows only*]
+  ### 6.  Download and install [**WinSCP**](https://winscp.net/eng/index.php) [*Windows only*]
+  ### 7.  Download and install [**Cyberduck**](https://cyberduck.io/download/) [*macOS only*]
 
   <br>
 </details>
