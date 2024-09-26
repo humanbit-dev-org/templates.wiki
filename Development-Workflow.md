@@ -29,7 +29,7 @@
   1.  **Open Windows Terminal** or **Command Prompt**.
   2.  Run the following command:
 
-      ```bash
+      ```
       wsl --list --verbose
       ```
 
@@ -64,118 +64,113 @@
       WSL2 is a more advanced version of WSL, providing better performance and compatibility with Linux applications.
       Since **Windows 10, version 2004**, and **Windows 11**, **WSL2** has become the default version when you install **WSL**, but just to be safe you're using WSL2, we'll add the `--set-default-version 2` command anyway.
 
-      `wsl --set-default-version 2`
+  5.  Set Debian (or desired distro) as the default.
 
-  Configuration for Root, Zsh, and Shell Access
-  1.  Make Root User Default and Passwordless
+      ```
+      wsl --setdefault Debian
+      ```
 
-      1.  Set root as the default user:
+      This ensures that Docker Desktop does not override the default distro with its own.
 
-          Open /etc/wsl.conf:
+  6.  Configuration for Root, Zsh, and Shell Access [*OPTIONAL*]
+      1.  Make Root User Default and Passwordless
 
-          bash
+          1.  Set root as the default user:
 
-          sudo nano /etc/wsl.conf
+              Open /etc/wsl.conf:
 
-      2.  Add the following to set the root user as default:
+              ```
+              sudo nano /etc/wsl.conf
+              ```
 
-          bash
+          2.  Add the following to set the root user as default:
 
-          [user]
-          default=root
+              ```
+              [user]
+              default=root
+              ```
 
-          Save and exit.
+              Save and exit:
 
-      3.  Set the default WSL distribution to avoid issues with Docker:
+                  1.  Press Ctrl + O (to write the file).
+                  2.  Press Enter to confirm.
+                  3.  Press Ctrl + X to exit.
 
-          List your WSL distributions:
+          3.  Then restart WSL:
 
-          bash
+              ```
+              wsl --shutdown
+              ```
 
-          wsl --list
+              ```
+              wsl
+              ```
 
-          Set Debian (or desired distro) as the default:
+          4.  Make root passwordless for sudo:
 
-          bash
+              Open the sudoers file:
 
-          wsl --setdefault Debian
+              ```
+              sudo visudo
+              ```
 
-          This ensures that Docker Desktop does not override the default distro with its own.
+              Add this line for passwordless sudo (use the arrow keys in Nano):
 
-          Then shut down WSL:
+              ```
+              root ALL=(ALL) NOPASSWD:ALL
+              ```
 
-          bash
+              Save the file:
 
-          wsl --shutdown
+              Press Ctrl + O (to write the file).
+              Press Enter to confirm.
+              Press Ctrl + X to exit.
 
-      Note: WSL does not automatically restart after wsl --shutdown. You must manually restart WSL by launching it again.
-
-          To launch WSL again, simply type:
-
-          bash
-
-          wsl
-
-          Make root passwordless for sudo:
-
-          Open the sudoers file:
-
-          bash
-
-          sudo visudo
-
-          Add this line for passwordless sudo:
-
-          bash
-
-          root ALL=(ALL) NOPASSWD:ALL
-
-      2. Install Zsh and Oh My Zsh, and Make Zsh Like Bash
+      2.  Install Zsh and Oh My Zsh, and Make Zsh Like Bash
 
           If you're looking for a stable, standard shell for scripting and don’t need advanced features, Bash is great.<br>
 
-          Install Zsh:
+          1.  Install Zsh:
 
-          bash
-
-          apt update
-          apt install zsh
+              ```bash
+              apt update && apt install zsh
+              ```
 
           If you want advanced customization, powerful features, and an enhanced user experience, Zsh is worth exploring.<br>
           Plus, using Oh My Zsh makes it much easier to get started with customizations.
           Install Oh My Zsh:
 
-          bash
-
-          sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+              ```bash
+              sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+              ```
 
           Set Zsh as the default shell:
 
-          bash
-
-          chsh -s $(which zsh)
+              ```bash
+              chsh -s $(which zsh)
+              ```
 
           Modify the Zsh prompt to look like Bash:
 
-          Open .zshrc for editing:
+              Open .zshrc for editing:
 
-          bash
-
-          nano ~/.zshrc
+              ```bash
+              nano ~/.zshrc
+              ```
 
           Set the prompt to mimic Bash:
 
-          bash
-
-          PROMPT='%n@%m:%~%# '
+              ```bash
+              PROMPT='%n@%m:%~%# '
+              ```
 
           Save, exit, and apply the changes:
 
-          bash
+              ```bash
+              source ~/.zshrc
+              ```
 
-          source ~/.zshrc
-
-      3. Enable Access to Bash and Zsh from Windows Command Prompt and PowerShell
+      3.  Enable Access to Bash and Zsh from Windows Command Prompt and PowerShell
 
           For PowerShell:
 
@@ -196,6 +191,7 @@
           For Command Prompt:
 
           Create a batch file for zsh:
+
           In Command Prompt (as Admin), go to C:\Windows\System32:
 
           cmd
