@@ -158,56 +158,57 @@
 
               3.  Save, exit, and apply the changes.
 
-      3.  Enable Access to Bash and Zsh from Windows Command Prompt and PowerShell
-          For PowerShell:
+      3.  Enable Access to Zsh from Windows Command Prompt and PowerShell
+          1.  For Command Prompt:
+              -  Create a batch file for `zsh`:
+                  Open PowerShell as Administrator:
+                  ```
+                  echo @wsl zsh > C:\Windows\System32\zsh.bat
+                  ```
 
-          Open PowerShell and create a function for zsh:
+          2.  For PowerShell:
+              -   Open PowerShell as Administrator:
+              -   Run the following command to change the execution policy to allow scripts:
+                  ```
+                  Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+                  ```
 
-          powershell
+                  > RemoteSigned: This allows local scripts to run without being signed, but scripts downloaded from the internet will need to be signed.<br>
+                  > CurrentUser: This only changes the execution policy for the current user (which will be Admin), not globally (which is useful).
 
-          function zsh { wsl zsh }
+              -   When prompted, type `Y` and press `Enter` to confirm.
+              -   Open your profile:
+                  ```
+                  notepad $PROFILE
+                  ```
 
-          Add it to your profile for persistence:
+              -   Add the following function to the file, save it, and restart PowerShell.
+                  ```
+                  function zsh { wsl zsh }
+                  ```
 
-          powershell
-
-          notepad $PROFILE
-
-          Add function zsh { wsl zsh } to the file, save it, and restart PowerShell.
-
-          For Command Prompt:
-
-          Create a batch file for zsh:
-
-          In Command Prompt (as Admin), go to C:\Windows\System32:
-
-          cmd
-
-          cd C:\Windows\System32
-
-          Create a batch file:
-
-          cmd
-
-          echo @wsl zsh > zsh.bat
-
-      4.  Switch between Bash and Zsh
-          1.  To see what shell you're using:
+      4.  Switch between shells
+          1.  Return the name of the current shell:
               ```
               echo $0
               ```
 
-          2.  To switch to Bash, just type:
+          2.  Check currently logged in user:
+              ```
+              whoami
+              ```
+
+          3.  Switch to Bash:
               ```
               bash
               ```
 
-          3.  To switch to Zsh, simply type:
+          4.  Switch to Zsh:
               ```
               zsh
               ```
 
-          4. Exit WSL to return to Windows Terminal (it may take a few tries as you might have more than one shell open):
+          5. Exit WSL to return to Windows Terminal (it may take a few tries as you might have more than one shell open):
               ```
               exit
               ```
