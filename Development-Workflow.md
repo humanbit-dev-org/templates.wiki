@@ -6,32 +6,65 @@
   <summary>Downloads</summary>
   <br>
 
-  ### Install [**Windows Subsystem for Linux (WSL)**](https://learn.microsoft.com/en-us/windows/wsl/) [*Windows only*]
+  ### 1.  Steps to Enable Virtualization (VT-x/AMD-V) in BIOS/UEFI:
 
-  **WSL** enables the feature that allows [**Linux**](https://www.linux.org/) to run on [**Windows**](https://www.microsoft.com/), but you need a [**Linux** distribution](https://distrowatch.com/) to access the command line, where the kernel operates.<br>
-  For this setup, *where only CLI access is needed*, [**Alpine Linux**](https://www.alpinelinux.org/) is a lightweight option with minimal resource use.
+  Enabling Virtualization (VT-x/AMD-V) in the BIOS is mandatory for WSL2, as it uses virtualization technology to run the Linux kernel.<br>
+  This is not required for WSL1, but WSL2 depends on it.
 
-  To check if you have any Linux WSL distributions installed, follow these steps in **Windows Terminal** or **Command Prompt**:
+  1.  Restart your computer.
+  1.  During startup, press the BIOS/UEFI key (typically Delete, F2, Esc, or F10, depending on your motherboard/brand).
+  1.  Once in the BIOS/UEFI menu, navigate to the Advanced or CPU Configuration settings (this varies by manufacturer).
+  1.  Look for an option called Intel VT-x (for Intel) or AMD-V (for AMD) and enable it.
+  1.  Save your changes and exit the BIOS (usually by pressing F10 and confirming).
 
-  1. **Open Windows Terminal** or **Command Prompt**.
-  2. Run the following command:
-   ```bash
-   wsl --list --verbose
-   ```
-   or simply:
-   ```bash
-   wsl -l -v
-   ```
+  > After rebooting, virtualization will be enabled.
 
-  This will display a list of all installed WSL distributions along with their status and version (WSL1 or WSL2). If no distributions are installed, it will show an empty list.
+  ### 2.  Install [**Windows Subsystem for Linux (WSL)**](https://learn.microsoft.com/en-us/windows/wsl/) [*Windows only*]
 
-  Download [**Alpine Linux**](https://www.microsoft.com/store/productId/9P804CRF0395?ocid=pdpshare). It’s minimal, fast, and consumes fewer resources, perfect for just using WSL features without needing a full OS.
+  **WSL** enables the feature that allows [**Linux**](https://www.linux.org/) to run on [**Windows**](https://www.microsoft.com/).<br>
+  You'll need a [**Linux** distribution](https://distrowatch.com/) to access the command line, where the [kernel](https://en.wikipedia.org/wiki/Kernel_(operating_system)) (the operating system's core) operates.<br>
 
-  `wsl --install -d Alpine`
+  To check if you have any **Linux WSL** distributions installed, follow these steps in **Windows Terminal** or **Command Prompt**:
 
-  WSL2 is a more advanced version of WSL, providing better performance and compatibility with Linux applications. To ensure you're using WSL2, run this command:
+  1.  **Open Windows Terminal** or **Command Prompt**.
+  2.  Run the following command:
 
-  wsl --set-default-version 2
+      ```bash
+      wsl --list --verbose
+      ```
+
+      This will display a list of all installed **WSL** distributions along with their status and version (**WSL1** or **WSL2**).<br>
+      If no distributions are installed, it will show an empty list.
+
+  3.  Install **WSL**:
+
+      In the terminal, run the following command:
+
+      ```
+      wsl --install
+      ```
+
+  4.  Install OS:
+
+      For this setup, *where only CLI access is needed*, [**Debian**](https://distrowatch.com/) is a good lightweight option with standard features.<br>
+      It’s minimal, fast, and consumes fewer resources, perfect for just using WSL features without needing a full OS.
+
+      ```
+      wsl --set-default-version 2
+      ```
+
+      ```
+      wsl --install --distribution Debian
+      ```
+
+      WSL (Windows Subsystem for Linux) is the infrastructure that allows you to run Linux binaries directly on Windows.
+
+      WSL1: Translates Linux system calls into Windows system calls.
+      WSL2: Runs a real Linux kernel in a lightweight VM on Windows (with better performance and compatibility).
+      WSL2 is a more advanced version of WSL, providing better performance and compatibility with Linux applications.
+      Since **Windows 10, version 2004**, and **Windows 11**, **WSL2** has become the default version when you install **WSL**, but just to be safe you're using WSL2, we'll add the `--set-default-version 2` command anyway.
+
+      `wsl --set-default-version 2`
 
   Step 3: Install Zsh on your WSL distribution
 
