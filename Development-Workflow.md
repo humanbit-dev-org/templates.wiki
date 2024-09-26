@@ -46,24 +46,26 @@
 
   4.  Install OS:
 
-      For this setup, *where only CLI access is needed*, [**Debian**](https://distrowatch.com/) is a good lightweight option with standard features.<br>
-      It’s minimal, fast, and consumes fewer resources, perfect for just using WSL features without needing a full OS.
-
-      ```
-      wsl --set-default-version 2
-      ```
-
-      ```
-      wsl --install --distribution Debian
-      ```
-
       WSL (Windows Subsystem for Linux) is the infrastructure that allows you to run Linux binaries directly on Windows.<br>
       WSL2 is a more advanced version of WSL, providing better performance and compatibility with Linux applications.<br>
 
       WSL1: Translates Linux system calls into Windows system calls.<br>
       WSL2: Runs a real Linux kernel in a lightweight VM on Windows (with better performance and compatibility).
 
-      Since **Windows 10, version 2004**, and **Windows 11**, **WSL2** has become the default version when you install **WSL**, but just to be safe you're using WSL2, we'll add the `--set-default-version 2` command anyway.
+      ```
+      wsl --set-default-version 2
+      ```
+
+      > Since **Windows 10, version 2004**, and **Windows 11**, **WSL2** has become the default version when you install **WSL**, but we'll still run the `--set-default-version 2` command just as a precaution.
+
+      For this setup, *where only CLI access is needed*, [**Debian**](https://distrowatch.com/) is a good lightweight option with standard features.<br>
+      It’s minimal, fast, and consumes fewer resources, perfect for just using WSL features without needing a full OS.
+
+      ```
+      wsl --install --distribution Debian
+      ```
+
+      > At the end of this step, you'll be prompted to create your **UNIX** user.
 
   5.  Set Debian (or desired distro) as the default.
 
