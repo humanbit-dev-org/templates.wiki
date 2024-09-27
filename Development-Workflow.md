@@ -387,15 +387,15 @@
 
       > `Dockerfile` -> defines the instructions for building a Docker image, specifying the base image, environment setup and dependencies installation (which is our use case) and runtime configuration.
 
-  > Facciamo un apt-update e installiamo le librerie libicu-dev, unzip, zip, curl, ca-certificates, build-essential, software-properties-common e gnupg<br>
-  > Installiamo nodejs e npm<br>
-  > Installiamo come pacchetto node globale prettier, per la formattazione dei file, con il relativo plugin per php, e il pacchetto onchange per renderlo automatico<br>
-  > Installiamo dei pacchetti Docker per php, gettext, intl, pdo_mysql per far funzionare correttamente MySQL con Laravel<br>
-  > Installiamo composer<br>
-  > Installiamo Sass<br>
+      > > <sub>Facciamo un apt-update e installiamo le librerie libicu-dev, unzip, zip, curl, ca-certificates, build-essential, software-properties-common e gnupg</sub><br>
+      > > <sub>Installiamo nodejs e npm</sub><br>
+      > > <sub>Installiamo come pacchetto node globale prettier, per la formattazione dei file, con il relativo plugin per php, e il pacchetto onchange per renderlo automatico</sub><br>
+      > > <sub>Installiamo dei pacchetti Docker per php, gettext, intl, pdo_mysql per far funzionare correttamente MySQL con Laravel</sub><br>
+      > > <sub>Installiamo composer</sub><br>
+      > > <sub>Installiamo Sass</sub>
 
-
-  Una volta definiti i file, per costruire le immagini e i relativi container, si esegue il comando "docker-compose up -d", dove -d sta per "detached", ovvero che funziona in background. Finito le operazioni di compose, il container sarà gia pronto per essere utilizzato, e per operare al suo interno basta usare il comando "docker exec -it {id_container} bash", dove al posto di {id_container}, senza parentesu graffe, ci va l'id del container a cui si vuole accedere.
+  4.  Una volta definiti i file, per costruire le immagini e i relativi container, si esegue il comando `docker-compose up -d`, dove -d sta per "detached", ovvero che funziona in background.
+  5.  Finite le operazioni di compose, il container sarà gia pronto per essere utilizzato, e per operare al suo interno basta usare il comando `docker exec -it {id_container} bash`, dove al posto di `{id_container}`, senza parentesi graffe, ci va l'id del container a cui si vuole accedere.
 
   <br>
 </details>
@@ -418,7 +418,7 @@
       -   il comando "composer create-project laravel/laravel project_name"
       -   il clone repo, "git clone <nome-repo>", come specificato nella parte iniziale della documentazione
   2.  `composer install` nella root
-  3.  copy `.env` from [`progetti apperti`](https://drive.google.com/drive/folders/1pqUSFporGAU1ECUI8QmQUwAr9PkCAYEA)
+  3.  copy `.env` from [`progetti apperti`](https://drive.google.com/file/d/1lha9WB1R3hQXlfBRMkeuujK6zAkNjIeQ/view?usp=drive_link)
   4.  `php artisan key:generate`
   5.  Poi `php artisan migrate` per creare le tabelle nel db.
   6.  Infine `php artisan db:seed` per effettuare il seed all'interno del db, in modo da popolarlo con dati fittizzi. [*OPTIONAL*]
@@ -490,7 +490,7 @@
   -   Branch: Un ramo. Va creato per cambiamenti molto grossi, come una feature grossa ancora in sviluppo (tipo la form o la navbar ecc). Mentre si usa ancora quella precedente fino a che è ultimata. Quando il branche è stabile va "mergiato" con la versione precedente. Può essere usato per un repository intero o per una parte del repository.<br>
   -   Commit: letteralmente chiudere il “pacchetto” e do il nome al pacchetto (quando c’è un cambiamento rilevante, non se è un micro aggiustamento. Farlo sempre in inglese, sia titolo che descrizione) prima di fare il pusch. In questo commit c’è anche la parte di scrivere il commit: dargli un titolo e una spiegazione di ciò che ho fatto. Se ho fatto qualcosa di minimamente rilevante. Decideremo insieme il grado di rilevanza<br>
   -   Fetch: in questo passaggio github mi mostra se ci sono state modifiche da qualch ealtro utente rispoetto all’ultima versione del repositorhy che ho io sul mio locale (rispetto all ultimo clone o al mio pull precedente). Lì guardo il codice manualmente. I fetch ti prende le cose ma non sovrappone le differenze. Quindi non c’è rischio, in questo step, di sputtanare le cose. E’ solo un controllo (non sempre c’è questo passaggio. Da vedere in seguito quando si e quando no) cherry picking: controllo manuale dei due codici per verificare che nessuno abbia fatto in locale e pushato mofiche in contrasto con modifiche fatte da altri. Questo controllo deve essere fatto da tutti, e da ognuno nel momento immediatamente seguente a quando fa il proprio pussh. Se uno sa che è l ynico ad aver fatto modiiche, questo passaggio diventa superfluo. Va approfondito nel caso le modifiche non siano in armonia (per esempio condice front end statico con cicli dinamici fatti da Borreca), va armonizzato il codice, come facciamo adesso. Githubb ti nostra che c’è qualcosa da controllare solo se verifica che ci sono incongruenze.<br>
-  -   Push (trasferisce modifiche fatte in locale su repository di github). Prima di tutto ciò ho solo fatto chiuso e nominato il pacchetto e verificato se c erano incogruenza. Il push è il passaggio in cui fisicamente il pacchetto appena chiuso viene caricato su github al sostituendo precedente, che però rimane sulla history (questo è il concetto di versioning) - faccio `fetch` e vedo il pacchetto nuovo. merge: unire le modifiche fatte da tutti in locale, pullate , controllate col cherry pick, e pushate. Questo diventa il nostro repository aggiornato, che verrà preso dal prossimo che farà il pull. Pull (deploy) mettere tutto quello che c’è su github sul servere. Non c’è più bisogno di controllare nulla, perchè è stato controllato tutto da tutti negli step precedenti. Ad Check: aprire la pagina inerente alle modifiche fatte e verificare che nel deploy non si sia sputtanato nulla. Se si è sputtanato qualcosa, si torna su github e si fa un “rollback”, tipo un Undu, ma non così immediato, c’è da studiarselo.
+  -   Push (trasferisce modifiche fatte in locale su repository di github). Prima di tutto ciò ho solo fatto chiuso e nominato il pacchetto e verificato se c'erano incogruenza. Il push è il passaggio in cui fisicamente il pacchetto appena chiuso viene caricato su github al sostituendo precedente, che però rimane sulla history (questo è il concetto di versioning) - faccio `fetch` e vedo il pacchetto nuovo. merge: unire le modifiche fatte da tutti in locale, pullate, controllate col cherry picking, e pushate. Questo diventa il nostro repository aggiornato, che verrà preso dal prossimo che farà il pull. Pull (deploy) mettere tutto quello che c'è su github sul servere. Non c’è più bisogno di controllare nulla, perchè è stato controllato tutto da tutti negli step precedenti. Ad Check: aprire la pagina inerente alle modifiche fatte e verificare che nel deploy non si sia sputtanato nulla. Se si è sputtanato qualcosa, si torna su github e si fa un “rollback”, tipo un Undu, ma non così immediato, c’è da studiarselo.
 
         > Mai fare commit direttamente sulla sorgente (cioè sul sito) se lo faccio dall app è sincronizzato sul mio locale. E così va bene e si evitano casino.
   </details>
