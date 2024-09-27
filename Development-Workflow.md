@@ -1,10 +1,10 @@
 # Creating a *Next.js* app with a *Laravel* backend API using Docker
 
-## Set up a boilerplate to start a new project
+## Bootstrap a boilerplate for new projects
 
 <details>
   <summary>
-    <h3><em>Downloads</em></h3>
+    <h3><em>Setup</em></h3>
   </summary>
 
   ### 1.  Steps to Enable Virtualization (VT-x/AMD-V) in BIOS/UEFI [*macOS excluded*]
@@ -453,12 +453,12 @@
 
 <details>
   <summary>
-    <h3><em>Version control</em></h3>
+    <h3><em>Version Control</em></h3>
   </summary>
 
   ### Manage code changes and track revisions with GitHub
 
-  Flusso di Versioning Github
+  1.  GitHub Versioning Workflow
 
   Prima di tutto bisogna andare sul repo [`templates`](https://github.com/humanbit-dev-org/templates) e creare il nuovo progetto cliccando sul bottone "Use this template" > "Create a new repository" (in alto, a destra) e mettendolo come "Private". Sotto Owner "humanbit-dev-org", senza selezzionare "Include all branches".
 
