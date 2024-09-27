@@ -27,7 +27,7 @@
 
   To check if you have any **Linux WSL** distributions installed, follow these steps in **Windows Terminal** or **Command Prompt**:
 
-  1.  **Open Windows Terminal** or **Command Prompt** as Administrator.
+  1.  **Open Windows Terminal** or **Command Prompt** as administrator.
   2.  Run the following command:
 
       ```
@@ -83,11 +83,13 @@
   1.  Make Root User Default and Passwordless
       1.  Set root as the default user:
           1.  Open /etc/wsl.conf:
+
               ```
               sudo nano /etc/wsl.conf
               ```
 
           2.  Add the following to set the root user as default:
+
               ```
               [user]
               default=root
@@ -104,6 +106,7 @@
               ```
               wsl --shutdown
               ```
+
           2.  Relaunch it:
 
               ```
@@ -180,7 +183,7 @@
               ```
 
       -   For PowerShell:
-          1.  Open PowerShell as Administrator:
+          1.  Open PowerShell as Administrator.
           2.  First you should run the following command to change the execution policy to allow scripts or you'll get an error on the next steps:
 
               ```
@@ -403,42 +406,41 @@
 
   ### Install dependencies, configure environment variables, and initialize the **Next.js** frontend
 
-  1. clone repo
+  1.  clone repo
 
-  2. `composer install` nella root
+  2.  `composer install` nella root
 
-  3. copy `.env` from progetti apperti (drive)
+  3.  copy `.env` from progetti apperti (drive)
 
-  4. `php artisan key:generate`
+  4.  `php artisan key:generate`
 
-  5. `cd frontend/`
+  5.  `cd frontend/`
 
-  6. `pnpm install`
+  6.  `pnpm install`
 
-  7. `pnpm dev`
+  7.  `pnpm dev`
 
   ### Utility commands (used after modifying configuration or route files)
 
-  1. `php artisan cash:clear`
+  1.  `php artisan cash:clear`
 
-  2. `php artisan route:clear`
+  2.  `php artisan route:clear`
 
-  3. `php artisan config:clear`
+  3.  `php artisan config:clear`
 
-### Install Backpack for Laravel (Database utility)
+  ### Install Backpack for Laravel (Database utility)
 
-  1. Since we are inside Docker, the application's port 80, internally, is already exposed on port 80, not port 8080 (which is used to access the container externally). We must therefore temporarily modify the `.env` file as follows: `APP_URL=http://localhost:80/templates/public`
+  1.  Since we are inside Docker, the application's port 80, internally, is already exposed on port 80, not port 8080 (which is used to access the container externally). We must therefore temporarily modify the `.env` file as follows: `APP_URL=http://localhost:80/templates/public`
 
-  2. `composer require backpack/crud`
+  2.  `composer require backpack/crud`
 
-  3. `php artisan backpack:install` following the prompt
+  3.  `php artisan backpack:install` following the prompt
 
-  4. `chmod -R 775 storage/` and `chown -R www-data:www-data storage`
+  4.  `chmod -R 775 storage/` and `chown -R www-data:www-data storage`
 
-  5. the admin panel will now be accessible here: `http://localhost:8080/templates/public/admin`
+  5.  The admin panel will now be accessible here: `http://localhost:8080/templates/public/admin`
 
   <br>
-
 </details>
 
 ***
