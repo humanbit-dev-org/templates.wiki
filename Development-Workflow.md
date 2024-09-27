@@ -242,9 +242,10 @@
 
   ### 3.  Download and install [**Visual Studio Code**](https://code.visualstudio.com/Download)
   ### 4.  Download and install [**Docker Desktop**](https://www.docker.com/products/docker-desktop/)
-  ### 5.  Download and install [**PuTTY**](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) [*Windows only*]
-  ### 6.  Download and install [**WinSCP**](https://winscp.net/eng/index.php) [*Windows only*]
-  ### 7.  Download and install [**Cyberduck**](https://cyberduck.io/download/) [*macOS only*]
+  ### 5.  Download and install [**GitHub Desktop**](https://desktop.github.com/download/)
+  ### 6.  Download and install [**PuTTY**](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) [*Windows only*]
+  ### 7.  Download and install [**WinSCP**](https://winscp.net/eng/index.php) [*Windows only*]
+  ### 8.  Download and install [**Cyberduck**](https://cyberduck.io/download/) [*macOS only*]
 
   <br>
 </details>
@@ -458,21 +459,31 @@
 
   ### Manage code changes and track revisions with GitHub
 
-  Flusso di Versioning Github NB Prima di tutto bisogna, dal repository del template crearne uno con il nome del progetto che si sta per iniziare. Ogni progetto avrà un repositorio.
+  Flusso di Versioning Github
 
-  Branch: Un ramo. Va creato per cambiamenti molto grossi, come una feature grossa ancora in sviluppo (tipo la form o la navbar ecc). Mentre si usa ancora quella precedente fino a che è ultimata. Quando il branche è stabile va “mergiato” con la versione precedente. Può essere usato per un repository intero o per una parte del repository.
+  Prima di tutto bisogna andare sul repo [`templates`](https://github.com/humanbit-dev-org/templates) e creare il nuovo progetto cliccando sul bottone "Use this template" > "Create a new repository" (in alto, a destra) e mettendolo come "Private". Sotto Owner "humanbit-dev-org", senza selezzionare "Include all branches".
 
-  Metodo di lavoro parallelo per qualunque dipo di progetto: a) clone: trasportare su locale pari pari il repository. All’inizio del lavoro quando ancora non si è è lavorato sul progetto. Code ---- > “Open with git hub desktop” significa che aprirà l app desk e lo clona li. SI può fare anche dall app desk.
+  ### Metodo di lavoro parallelo per qualunque dipo di progetto
 
-  Lavora in locale e salva. Appena salvato in locale vado sull app e vedo che mi appaiono i due codici vecchio e nuovo, vicino.
+  1.  Poi si fa il `clone` da GitHub Desktop per renderlo disponibile localmente. Ogni progetto avrà un repositorio.
+      -    clone (se è la prima volta per quel progetto)
+      -    pull (per ottenere i cambiamenti più recenti fatti dagli altri e tenere il repo locale aggiornato)
 
-  Commit: letterlmente chiudere il “pacchetto” e do il nome al pacchetto (quando c’è un cambiamento rilevante, non se è un micro aggiustamento. Farlo sempre in inglese, sia titolo che descrizione) prima di fare il pusch. In questo commit c’è anche la parte di scrivere il mcommit: dargli un titolo e una spiegazione di ciò che ho fatto. Se ho fatto qualcosa di minimamente rilevante. Decideremo insieme il grado di rolevanza
+      > Lavora in locale e salva. Appena salvato in locale vado sull app e vedo che mi appaiono i due codici vecchio e nuovo, vicino.
 
-  Fetch: in questo passaggio github mi mostra se ci sono state modifiche da qualch ealtro utente rispoetto all’ultima versione del repositorhy che ho io sul mio locale (rispetto all ultimo clone o al mio pull precedente). Lì guardo il codice manualmente. I fetch ti prende le cose ma non sovrappone le differenze. Quindi non c’è rischio, in questo step, di sputtanare le cose. E’ solo un controllo (non sempre c’è questo passaggio. Da vedere in seguito quando si e quando no) cherry picking: controllo manuale dei due codici per verificare che nessuno abbia fatto in locale e pushato mofiche in contrasto con modifiche fatte da altri. Questo controllo deve essere fatto da tutti, e da ognuno nel momento immediatamente seguente a quando fa il proprio pussh. Se uno sa che è l ynico ad aver fatto modiiche, questo passaggio diventa superfluo. Va approfondito nel caso le modifiche non siano in armonia (per esempio condice front end statico con cicli dinamici fatti da Borreca), va armonizzato il codice, come facciamo adesso. Githubb ti nostra che c’è qualcosa da controllare solo se verifica che ci sono incongruenze.
+<details>
+    <summary>
+      <h4><b>GitHub Concepts</b></h4>
+    </summary>
 
-  Push (trasferisce modifiche fatte in locale su repository di github). Prima di tutto ciò ho solo fatto chiuso e nominato il pacchetto e verificato se c erano incogruenza. Il push è il passaggio in cui fisicamente il pacchetto appena chiuso viene caricato su github al sostituendo precedente, che però rimane sulla history (questo è il concetto di versioning) - faccio FEch e vedo il pacchetto nuovo. merge: unire le modifiche fatte da tutti in locale, pullate , controllate col cherry pick, e pushate. Questo diventa il nostro repository aggiornato, che verrà preso dal prossimo che farà il pull. Pull (deploy) mettere tutto quello che c’è su github sul servere. Non c’è più bisogno di controllare nulla, perchè è stato controllato tutto da tutti negli step precedenti. Ad Check: aprire la pagina inerente alle modifiche fatte e verificare che nel deploy non si sia sputtanato nulla. Se si è sputtanato qualcosa, si torna su github e si fa un “rollback”, tipo un Undu, ma non così immediato, c’è da studiarselo.
+  -   clone: trasportare su locale pari pari il repository<br>
+  -   Branch: Un ramo. Va creato per cambiamenti molto grossi, come una feature grossa ancora in sviluppo (tipo la form o la navbar ecc). Mentre si usa ancora quella precedente fino a che è ultimata. Quando il branche è stabile va “mergiato” con la versione precedente. Può essere usato per un repository intero o per una parte del repository.<br>
+  -   Commit: letteralmente chiudere il “pacchetto” e do il nome al pacchetto (quando c’è un cambiamento rilevante, non se è un micro aggiustamento. Farlo sempre in inglese, sia titolo che descrizione) prima di fare il pusch. In questo commit c’è anche la parte di scrivere il commit: dargli un titolo e una spiegazione di ciò che ho fatto. Se ho fatto qualcosa di minimamente rilevante. Decideremo insieme il grado di rilevanza<br>
+  -   Fetch: in questo passaggio github mi mostra se ci sono state modifiche da qualch ealtro utente rispoetto all’ultima versione del repositorhy che ho io sul mio locale (rispetto all ultimo clone o al mio pull precedente). Lì guardo il codice manualmente. I fetch ti prende le cose ma non sovrappone le differenze. Quindi non c’è rischio, in questo step, di sputtanare le cose. E’ solo un controllo (non sempre c’è questo passaggio. Da vedere in seguito quando si e quando no) cherry picking: controllo manuale dei due codici per verificare che nessuno abbia fatto in locale e pushato mofiche in contrasto con modifiche fatte da altri. Questo controllo deve essere fatto da tutti, e da ognuno nel momento immediatamente seguente a quando fa il proprio pussh. Se uno sa che è l ynico ad aver fatto modiiche, questo passaggio diventa superfluo. Va approfondito nel caso le modifiche non siano in armonia (per esempio condice front end statico con cicli dinamici fatti da Borreca), va armonizzato il codice, come facciamo adesso. Githubb ti nostra che c’è qualcosa da controllare solo se verifica che ci sono incongruenze.<br>
+  -   Push (trasferisce modifiche fatte in locale su repository di github). Prima di tutto ciò ho solo fatto chiuso e nominato il pacchetto e verificato se c erano incogruenza. Il push è il passaggio in cui fisicamente il pacchetto appena chiuso viene caricato su github al sostituendo precedente, che però rimane sulla history (questo è il concetto di versioning) - faccio FEch e vedo il pacchetto nuovo. merge: unire le modifiche fatte da tutti in locale, pullate , controllate col cherry pick, e pushate. Questo diventa il nostro repository aggiornato, che verrà preso dal prossimo che farà il pull. Pull (deploy) mettere tutto quello che c’è su github sul servere. Non c’è più bisogno di controllare nulla, perchè è stato controllato tutto da tutti negli step precedenti. Ad Check: aprire la pagina inerente alle modifiche fatte e verificare che nel deploy non si sia sputtanato nulla. Se si è sputtanato qualcosa, si torna su github e si fa un “rollback”, tipo un Undu, ma non così immediato, c’è da studiarselo.
 
-  N.B.: Mai fare commit direttamente sulla sorgente (cioè sul sito) se lo faccio dall app è sincronizzato sul mio locale. E così va bene e si evitano casino.
+        > Mai fare commit direttamente sulla sorgente (cioè sul sito) se lo faccio dall app è sincronizzato sul mio locale. E così va bene e si evitano casino.
+  </details>
 
   <br>
 </details>
