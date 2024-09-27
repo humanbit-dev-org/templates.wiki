@@ -233,9 +233,9 @@
 
       -   Exit WSL to return to Windows Terminal (it may take a few tries as you might have more than one shell open):
 
-         ```
-         exit
-         ```
+          ```
+          exit
+          ```
 
   <br>
   </details>
