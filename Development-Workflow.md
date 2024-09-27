@@ -77,7 +77,7 @@
 
   <details>
     <summary>
-      <h4><b>6.  Configuration for Root, <em>Zsh</em>, and Shell Access [<em>OPTIONAL</em>]</b></h4>
+      6.  Configuration for Root, <b>Zsh</b>, and Shell Access [<em>OPTIONAL</em>]
     </summary>
 
   1.  Make Root User Default and Passwordless
@@ -242,7 +242,7 @@
 
   ### 3.  Download and install [**Visual Studio Code**](https://code.visualstudio.com/Download)
   ### 4.  Download and install [**Docker Desktop**](https://www.docker.com/products/docker-desktop/)
-  ### 5.  Download and install [**GitHub Desktop**](https://desktop.github.com/download/)
+  ### 5.  Download and install [**GitHub Desktop**](https://desktop.github.com/download/) [GUI] *and/or* [GitHub CLI](https://cli.github.com/) [CLI]
   ### 6.  Download and install [**PuTTY**](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) [*Windows only*]
   ### 7.  Download and install [**WinSCP**](https://winscp.net/eng/index.php) [*Windows only*]
   ### 8.  Download and install [**Cyberduck**](https://cyberduck.io/download/) [*macOS only*]
@@ -264,8 +264,8 @@
 
   Per sviluppare i progetti, ottenendo il massimo da github e dal versionamento, è necessario lavorare su un ambiente di sviluppo condiviso, indipendente dalla macchina con cui lavoriamo. Non è possibile (e nemmeno consigliato) lavorare direttamente sui nostri server linode, e questo per due motivi principali:
 
-    facendo così non avremmo la possibilità di lavorare contemporaneamente sullo stesso file;
-    questo approccio significherebbe lavorare direttamente in produzione, o comunque bypassando github, e non è ciò che vogliamo;
+  facendo così non avremmo la possibilità di lavorare contemporaneamente sullo stesso file;
+  questo approccio significherebbe lavorare direttamente in produzione, o comunque bypassando github, e non è ciò che vogliamo;
 
   Per ottenere questo flusso, anche considerando il panorama attuale e la necessità di utilizzare tecnologie innovative, abbiamo pensato di utilizzare docker.
 
@@ -275,125 +275,124 @@
 
   Quando si parla di docker, è fondamentale avere coscienza di che cosa sono le seguenti componenti:
 
-    Container -> A container is an isolated environment for your code. This means that a container has no knowledge of your operating system, or your files. It runs on the environment provided to you by Docker Desktop. Containers have everything that your code needs in order to run, down to a base operating system.
-    Image -> Same as a container, but not running. You can share images on Docker Hub or your organization, and then run a container based on the image.
-    Volumes -> They are used to store and persist data, even after you delete a container.
+  Container -> A container is an isolated environment for your code. This means that a container has no knowledge of your operating system, or your files. It runs on the environment provided to you by Docker Desktop. Containers have everything that your code needs in order to run, down to a base operating system.
+  Image -> Same as a container, but not running. You can share images on Docker Hub or your organization, and then run a container based on the image.
+  Volumes -> They are used to store and persist data, even after you delete a container.
 
   ##########################
 
   Per creare i container, utilizziamo i seguenti file:
 
-    docker-compose.yml -> defines services, networks, and volumes for a multi-container docker application, allowing you to manage multiple containers as a single application
-    Dockerfile -> defines the instructions for building a Docker image, specifying the base image, enviroment setup and dependencies installation (which is our use case) and runtime configuration.
+  docker-compose.yml -> defines services, networks, and volumes for a multi-container docker application, allowing you to manage multiple containers as a single application
+  Dockerfile -> defines the instructions for building a Docker image, specifying the base image, enviroment setup and dependencies installation (which is our use case) and runtime configuration.
 
   Step by step
 
-  Prima di utilizzare docker, per i sistemi windows è necessario installare e abilitare il sottositema WSL2, poiché verrè utilizzato da docker successivamente per la virtualizzazione.
+  1.  Prima di utilizzare docker, per i sistemi windows è necessario installare e abilitare il sottositema WSL2, poiché verrè utilizzato da docker successivamente per la virtualizzazione.
+  2.  Fatto ciò, definiamo all'interno del file [`docker-compose.yml`](https://drive.google.com/file/d/1buYeS4CSI2Bzsi5m5nuRwUTHhgrBR_yD/view?usp=drive_link) i servizi che abbiamo intenzione di utilizzare.
 
-  Fatto ciò, definiamo all'interno del file docker-compose.yml i servizi che abbiamo intenzione di utilizzare.<br>
-  docker-compose.yml -> defines services, networks, and volumes for a multi-container docker application, allowing you to manage multiple containers as a single application
+      <details>
+        <summary>
+          <code><b>docker-compose.yml</b></code>
+        </summary>
+        <br>
 
-  <details>
-    <summary>
-      <b>`docker-compose.yml`</b>
-    </summary>
+        ```
+        version: '8.3' // versione di docker
 
-  ```
-  version: '8.3' // versione di docker
+        services:
 
-  services:
+          php-apache:
+              container_name: php-apache // nome del container
+              build: . // per questo servizio utilizziamo il file Dockerfile poiché abbiamo necessità di configurare librerie e pacchetti aggiuntivi
+              volumes:
+                  ./src:/var/www/html // andiamo a definire un volume che crea un collegamento tra la nostra directory src locale e la directory /var/www/html all'interno del container, in questo modo non perderemo i dati
+              ports:
+                  8080:80 // mettiamo in ascolto il servizio sulla porta 8080
+          db:
+              container_name: db
+              image: mysql:latest // andiamo a fare il pull dell'immagine ufficiale di mysql, con la direttiva latest in modo da avere quella più aggiornata
+              enviroment:
+                  MYSQL_ROOT_PASSWORD: *** // definiamo la password di root
+                  MYSQL_USER: webuser // creiamo l'utenza webuser a cui poi potremo successivamente assegnare i privilegi
+                  MYSQL_PASSWORD: *** // definiamo la password per l'utenza webuser
+              volumes:
+                  ./db-data:/var/lib/mysql
+          phpmyadmin:
+              container_name: phpmyadmin
+              image: phpmyadmin/phpmyadmin:latest
+              enviroment:
+                  PMA_HOST: db // definiamo l'host del servizio db (ovvero db)
+                  PMA_POST: 3306 // la porta utilizzata da db
+              ports:
+                  8079:80
+              depends_on:
+                  db // questo servizio dipende dal servizio db
+        ```
+        </details>
 
-    php-apache:
-        container_name: php-apache // nome del container
-        build: . //per questo servizio utilizziamo il file Dockerfile poiché abbiamo necessità di configurare librerie e pacchetti aggiuntivi
-        volumes:
-            ./src:/var/www/html // andiamo a definire un volume che crea un collegamento tra la nostra directory src locale e la directory /var/www/html all'interno del container, in questo modo non perderemo i dati
-        ports:
-            8080:80 //mettiamo in ascolto il servizio sulla porta 8080
-    db:
-        container_name: db
-        image: mysql:latest //andiamo a fare il pull dell'immagine ufficiale di mysql, con la direttiva latest in modo da avere quella più aggiornata
-        enviroment:
-            MYSQL_ROOT_PASSWORD: *** // definiamo la password di root
-            MYSQL_USER: webuser // creiamo l'utenza webuser a cui poi potremo successivamente assegnare i privilegi
-            MYSQL_PASSWORD: *** // definiamo la password per l'utenza webuser
-        volumes:
-            ./db-data:/var/lib/mysql
-    phpmyadmin:
-        container_name: phpmyadmin
-        image: phpmyadmin/phpmyadmin:latest
-        enviroment:
-            PMA_HOST: db //definiamo l'host del servizio db (ovvero db)
-            PMA_POST: 3306 //la porta utilizzata da db
-        ports:
-            8079:80
-        depends_on:
-            db //questo servizio dipende dal servizio db
-  ```
+      > `docker-compose.yml` -> defines services, networks, and volumes for a multi-container docker application, allowing you to manage multiple containers as a single application.
 
-  <br>
-  </details>
+  3.  Come specificato prima, per il servizio `php-apache` utilizziamo [`Dockerfile`](https://drive.google.com/file/d/1J8UCHyKfUe_MORMjPuTXsysDpBpYgEe4/view?usp=drive_link) per aggiungere delle dipendenze e configurare corretamente il container.<br>
 
-  Come specificato prima, per il servizio php-apache utilizziamo Dockerfile per aggiungere delle dipendenze e configurare correttamente il container.
-  Dockerfile -> defines the instructions for building a Docker image, specifying the base image, enviroment setup and dependencies installation (which is our use case) and runtime configuration.
+      <details>
+        <summary>
+          <code><b>Dockerfile</b></code>
+        </summary>
+        <br>
 
-  <details>
-    <summary>
-      <b>`Dockerfile`</b>
-    </summary>
+        ```
+        # PHP - Apache enviroment image
+        FROM php:8.3-apache
 
-  ```
-  # PHP - Apache enviroment image
-  FROM php:8.3-apache
+        # Setting the workdir for apache
+        WORKDIR /var/www/html
 
-  # Setting the workdir for apache
-  WORKDIR /var/www/html
+        # Update and install additional libraries
+        RUN apt update -y && apt install -y libicu-dev unzip zip curl ca-certificates build-essential software-properties-common gnupg
 
-  # Update and install additional libraries
-  RUN apt update -y && apt install -y libicu-dev unzip zip curl ca-certificates build-essential software-properties-common gnupg
+        RUN apt clean
 
-  RUN apt clean
+        # Install Node and pnpm
+        RUN apt install -y nodejs && npm install -g pnpm
 
-  # Install Node and pnpm
-  RUN apt install -y nodejs && npm install -g pnpm
+        # Install php libraries
+        RUN docker-php-ext-install gettext intl pdo_mysql mysqli && docker-php-ext-enable mysqli
 
-  # Install php libraries
-  RUN docker-php-ext-install gettext intl pdo_mysql mysqli && docker-php-ext-enable mysqli
+        # Install composer
+        COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-  # Install composer
-  COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+        # Setting enviroment sass path
+        ENV PATH=$PATH:/usr/local/dart-sass
 
-  # Setting enviroment sass path
-  ENV PATH=$PATH:/usr/local/dart-sass
+        # Mod Rewrite
+        RUN a2enmod rewrite
 
-  # Mod Rewrite
-  RUN a2enmod rewrite
+        # Install SASS
 
-  # Install SASS
+        WORKDIR /usr/local
 
-  WORKDIR /usr/local
+        ARG SASS_VERSION=1.74.1
+        ARG SASS_URL="https://github.com/sass/dart-sass/releases/download/${SASS_VERSION}/dart-sass-${SASS_VERSION}-linux-x64.tar.gz"
+        RUN curl -OL $SASS_URL
+        RUN tar -xzf dart-sass-${SASS_VERSION}-linux-x64.tar.gz
+        RUN rm -rf dart-sass-${SASS_VERSION}-linux-x64.tar.gz
 
-  ARG SASS_VERSION=1.74.1
-  ARG SASS_URL="https://github.com/sass/dart-sass/releases/download/${SASS_VERSION}/dart-sass-${SASS_VERSION}-linux-x64.tar.gz"
-  RUN curl -OL $SASS_URL
-  RUN tar -xzf dart-sass-${SASS_VERSION}-linux-x64.tar.gz
-  RUN rm -rf dart-sass-${SASS_VERSION}-linux-x64.tar.gz
+        ENV PATH=$PATH:/usr/local/dart-sass
 
-  ENV PATH=$PATH:/usr/local/dart-sass
+        # Resetting the workdir
+        WORKDIR /var/www/html
+        ```
+      </details>
 
-  # Resetting the workdir
-  WORKDIR /var/www/html
-  ```
+      > `Dockerfile` -> defines the instructions for building a Docker image, specifying the base image, environment setup and dependencies installation (which is our use case) and runtime configuration.
 
-  <br>
-  </details>
-
-  Facciamo un apt-update e installiamo le librerie libicu-dev, unzip, zip, curl, ca-certificates, build-essential, software-properties-common e gnupg
-  Installiamo nodejs e npm
-  Installiamo come pacchetto node globale prettier, per la formattazione dei file, con il relativo plugin per php, e il pacchetto onchange per renderlo automatico
-  Installiamo dei pacchetti docker per php, gettext, intl, pdo_mysql per far funzionare correttamente mysql con laravel
-  Installiamo composer
-  Installiamo sass
+  > Facciamo un apt-update e installiamo le librerie libicu-dev, unzip, zip, curl, ca-certificates, build-essential, software-properties-common e gnupg<br>
+  > Installiamo nodejs e npm<br>
+  > Installiamo come pacchetto node globale prettier, per la formattazione dei file, con il relativo plugin per php, e il pacchetto onchange per renderlo automatico<br>
+  > Installiamo dei pacchetti Docker per php, gettext, intl, pdo_mysql per far funzionare correttamente MySQL con Laravel<br>
+  > Installiamo composer<br>
+  > Installiamo Sass<br>
 
 
   Una volta definiti i file, per costruire le immagini e i relativi container, si esegue il comando "docker-compose up -d", dove -d sta per "detached", ovvero che funziona in background. Finito le operazioni di compose, il container sarà gia pronto per essere utilizzato, e per operare al suo interno basta usare il comando "docker exec -it {id_container} bash", dove al posto di {id_container}, senza parentesu graffe, ci va l'id del container a cui si vuole accedere.
@@ -482,13 +481,13 @@
       -    merge automatico senza confliti
       -    cherry-picking
 
-<details>
+  <details>
     <summary>
-      <h4><b>GitHub Concepts</b></h4>
+      <h3 title="Reminder to add title properties to GitHub actions">GitHub Concepts</h3>
     </summary>
 
   -   clone: trasportare su locale pari pari il repository<br>
-  -   Branch: Un ramo. Va creato per cambiamenti molto grossi, come una feature grossa ancora in sviluppo (tipo la form o la navbar ecc). Mentre si usa ancora quella precedente fino a che è ultimata. Quando il branche è stabile va “mergiato” con la versione precedente. Può essere usato per un repository intero o per una parte del repository.<br>
+  -   Branch: Un ramo. Va creato per cambiamenti molto grossi, come una feature grossa ancora in sviluppo (tipo la form o la navbar ecc). Mentre si usa ancora quella precedente fino a che è ultimata. Quando il branche è stabile va "mergiato" con la versione precedente. Può essere usato per un repository intero o per una parte del repository.<br>
   -   Commit: letteralmente chiudere il “pacchetto” e do il nome al pacchetto (quando c’è un cambiamento rilevante, non se è un micro aggiustamento. Farlo sempre in inglese, sia titolo che descrizione) prima di fare il pusch. In questo commit c’è anche la parte di scrivere il commit: dargli un titolo e una spiegazione di ciò che ho fatto. Se ho fatto qualcosa di minimamente rilevante. Decideremo insieme il grado di rilevanza<br>
   -   Fetch: in questo passaggio github mi mostra se ci sono state modifiche da qualch ealtro utente rispoetto all’ultima versione del repositorhy che ho io sul mio locale (rispetto all ultimo clone o al mio pull precedente). Lì guardo il codice manualmente. I fetch ti prende le cose ma non sovrappone le differenze. Quindi non c’è rischio, in questo step, di sputtanare le cose. E’ solo un controllo (non sempre c’è questo passaggio. Da vedere in seguito quando si e quando no) cherry picking: controllo manuale dei due codici per verificare che nessuno abbia fatto in locale e pushato mofiche in contrasto con modifiche fatte da altri. Questo controllo deve essere fatto da tutti, e da ognuno nel momento immediatamente seguente a quando fa il proprio pussh. Se uno sa che è l ynico ad aver fatto modiiche, questo passaggio diventa superfluo. Va approfondito nel caso le modifiche non siano in armonia (per esempio condice front end statico con cicli dinamici fatti da Borreca), va armonizzato il codice, come facciamo adesso. Githubb ti nostra che c’è qualcosa da controllare solo se verifica che ci sono incongruenze.<br>
   -   Push (trasferisce modifiche fatte in locale su repository di github). Prima di tutto ciò ho solo fatto chiuso e nominato il pacchetto e verificato se c erano incogruenza. Il push è il passaggio in cui fisicamente il pacchetto appena chiuso viene caricato su github al sostituendo precedente, che però rimane sulla history (questo è il concetto di versioning) - faccio `fetch` e vedo il pacchetto nuovo. merge: unire le modifiche fatte da tutti in locale, pullate , controllate col cherry pick, e pushate. Questo diventa il nostro repository aggiornato, che verrà preso dal prossimo che farà il pull. Pull (deploy) mettere tutto quello che c’è su github sul servere. Non c’è più bisogno di controllare nulla, perchè è stato controllato tutto da tutti negli step precedenti. Ad Check: aprire la pagina inerente alle modifiche fatte e verificare che nel deploy non si sia sputtanato nulla. Se si è sputtanato qualcosa, si torna su github e si fa un “rollback”, tipo un Undu, ma non così immediato, c’è da studiarselo.
