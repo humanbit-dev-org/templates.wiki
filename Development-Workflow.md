@@ -504,13 +504,5 @@
   [reset]:          # "Moves your project back to an earlier commit, erasing later changes. It's like undoing work."
   [revert]:         # "Makes a new commit that undoes changes from a previous commit, without erasing history."
 
-  <details>
-    <summary>
-      <h3 title="Reminder to add title properties to GitHub actions">GitHub Concepts</h3>
-    </summary>
-
-        > Mai fare commit direttamente sulla sorgente (cioè sul sito) se lo faccio dall app è sincronizzato sul mio locale. E così va bene e si evitano casino.
-  </details>
-
   <br>
 </details>
