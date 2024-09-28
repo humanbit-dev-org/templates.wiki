@@ -479,9 +479,9 @@
       -   If changes are found, perform `pull` to integrate the latest changes into your local branch.
 
   4.  **`commit` or `stash` your changes**:
-      1.  If you have unfinished work and need to switch branches or repositories, `stash` your work; otherwise, it will be lost.
-      2.  Before committing, always `fetch` and `pull` to ensure you have the latest changes made by others and to avoid conflicts.
-      3.  Once you're ready, create a `commit` to save your local modifications.
+      -   If you have unfinished work and need to switch branches or repositories, `stash` your work; otherwise, it will be lost.
+      -   Before committing, always `fetch` and `pull` to ensure you have the latest changes made by others and to avoid conflicts.
+      -   Once you're ready, create a `commit` to save your local modifications.
           -   If no conflicts arise, the changes will be `merge`d automatically.
           -   If conflicts occur, you'll need to resolve them manually (*cherry-picking*).
 
