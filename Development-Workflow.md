@@ -242,7 +242,7 @@
 
   ### 3.  Download and install [**Visual Studio Code**](https://code.visualstudio.com/Download)
   ### 4.  Download and install [**Docker Desktop**](https://www.docker.com/products/docker-desktop/)
-  ### 5.  Download and install [**GitHub Desktop**](https://desktop.github.com/download/) [GUI] *and/or* [GitHub CLI](https://cli.github.com/) [CLI]
+  ### 5.  Download and install [**GitHub Desktop**](https://desktop.github.com/download/) [GUI] and [GitHub CLI](https://cli.github.com/) [[CLI](https://cli.github.com/manual/gh)]
   ### 6.  Download and install [**PuTTY**](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) [*Windows only*]
   ### 7.  Download and install [**WinSCP**](https://winscp.net/eng/index.php) [*Windows only*]
   ### 8.  Download and install [**Cyberduck**](https://cyberduck.io/download/) [*macOS only*]
@@ -456,30 +456,37 @@
     <h3><em>Version Control</em></h3>
   </summary>
 
-  ### Manage code changes and track revisions with GitHub
+  ### Start a new project
 
-  1.  GitHub Versioning Workflow
+  1.  Go to the repo [templates](https://github.com/humanbit-dev-org/templates).
+  2.  Create a new project by clicking "Use this template" > "Create a new repository" (top right).
+  3.  Configuration/Settings:
+      -   Set it to "Private".
+      -   Under Owner: humanbit-dev-org.
+      -   Leave "Include all branches" unchecked.
 
-  Prima di tutto bisogna andare sul repo [`templates`](https://github.com/humanbit-dev-org/templates) e creare il nuovo progetto cliccando sul bottone "Use this template" > "Create a new repository" (in alto, a destra) e mettendolo come "Private". Sotto Owner "humanbit-dev-org", senza selezzionare "Include all branches".
+  ### GitHub Basics
 
-  ### Metodo di lavoro parallelo per qualunque dipo di progetto
+  1.  **Local Setup**:
+      -   Use `clone` in **GitHub Desktop** if it's the first time for that project to make the repo available locally.
 
-  1.  Poi si fa il `clone` da GitHub Desktop per renderlo disponibile localmente. Ogni progetto avrà un repositorio.
-      -    clone (se è la prima volta per quel progetto)
-      -    pull (per ottenere i cambiamenti più recenti fatti dagli altri e tenere il repo locale aggiornato)
+  2.  **Work on your local changes**:
+      -   Continue coding and saving locally. After saving, you'll see both the old and new code side by side in **GitHub Desktop**, allowing you to review the differences from the cloned files to your changed ones.
 
-      > Lavora in locale e salva. Appena salvato in locale vado sull app e vedo che mi appaiono i due codici vecchio e nuovo, vicino.
+  3.  **Sync with the latest changes**
+      -   If you're collaborating with other team members and expect significant updates before committing, perform `fetch` to check for updates:
+      -   If no changes are found after `fetch`, you're up-to-date.
+      -   If changes are found, perform `pull` to integrate the latest changes into your local branch.
 
-  1.  Aggiornare repo<br>
-      a.  clone (prima volta)<br>
-      b.  fetch e basta (quando non c'è nessuna modifica sul repo)<br>
-      c.  fetch -> pull (quando c'è una differenza)
-  2.  local changes
-      -   torna al punto 1b/1c
-  3.  commit
-  4.  push
-      -    merge automatico senza confliti
-      -    cherry-picking
+  4.  **`commit` or `stash` your changes**:
+      1.  If you have unfinished work and need to switch branches or repositories, `stash` your work; otherwise, it will be lost.
+      2.  Before committing, always `fetch` and `pull` to ensure you have the latest changes made by others and to avoid conflicts.
+      3.  Once you're ready, create a `commit` to save your local modifications.
+          -   If no conflicts arise, the changes will be `merge`d automatically.
+          -   If conflicts occur, you'll need to resolve them manually (*cherry-picking*).
+
+  5.  **`push` your changes to GitHub**:
+      -   After committing, `push` your changes to the remote repository to make them available to other team members.
 
   <details>
     <summary>
