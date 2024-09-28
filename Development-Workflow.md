@@ -504,5 +504,4 @@
   [reset]:          # "Moves your project back to an earlier commit, erasing later changes. It's like undoing work."
   [revert]:         # "Makes a new commit that undoes changes from a previous commit, without erasing history."
 
-  <br>
 </details>
