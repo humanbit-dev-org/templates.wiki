@@ -468,25 +468,29 @@
   ### GitHub Basics
 
   1.  **Local Setup**:
-      -   Use `clone` in **GitHub Desktop** if it's the first time for that project to make the repo available locally.
+      -   Use <span title="Cloning brings a full copy of a repository from GitHub to your local machine.">`clone`</span> in **GitHub Desktop** if it's the first time for that project to make the repo available locally.
 
   2.  **Work on your local changes**:
       -   Continue coding and saving locally. After saving, you'll see both the old and new code side by side in **GitHub Desktop**, allowing you to review the differences from the cloned files to your changed ones.
 
   3.  **Sync with the latest changes**
-      -   If you're collaborating with other team members and expect significant updates before committing, perform `fetch` to check for updates:
-      -   If no changes are found after `fetch`, you're up-to-date.
-      -   If changes are found, perform `pull` to integrate the latest changes into your local branch.
+      -   If you're collaborating with other team members and expect significant updates before committing, perform <span title="Fetching checks if there are any changes in the remote repository (on GitHub) compared to your local copy.">`fetch`</span> to check for updates:
+          -   If no changes are found after `fetch`, you're up-to-date.
+          -   If changes are found, perform <span title="Pulling integrates updates from the remote repository into your local repository.">`pull`</span> to integrate the latest changes into your local branch.
 
-  4.  **`commit` or `stash` your changes**:
-      -   If you have unfinished work and need to switch branches or repositories, `stash` your work; otherwise, it will be lost.
-      -   Before committing, always `fetch` and `pull` to ensure you have the latest changes made by others and to avoid conflicts.
+  4.  **<span title="A commit records a snapshot of your changes.">`commit`</span> or <span title="If you have unfinished work and need to switch branches or repositories, you can stash your changes temporarily without committing.">`stash`</span> your changes**:
+      -   If you have unfinished work and need to switch <span title='A branch is a separate "line" of development that you can create for working on large changes, like a new feature.'>branches</span> or repositories, `stash` your work; otherwise, it will be lost.
       -   Once you're ready, create a `commit` to save your local modifications.
+      -   *After* committing, always `fetch` and `pull` to ensure you have the latest changes made by others and to avoid conflicts.
           -   If no conflicts arise, the changes will be `merge`d automatically.
           -   If conflicts occur, you'll need to resolve them manually (*cherry-picking*).
 
   5.  **`push` your changes to GitHub**:
       -   After committing, `push` your changes to the remote repository to make them available to other team members.
+
+  [`I'm a reference-style link`][clone]
+
+  [clone]: # "asdasd"
 
   <details>
     <summary>
