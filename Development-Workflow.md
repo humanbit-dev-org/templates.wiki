@@ -20,7 +20,7 @@
 
       > After rebooting, virtualization will be enabled.
 
-  ### 2.  Install [**Windows Subsystem for Linux (WSL)**](https://learn.microsoft.com/en-us/windows/wsl/) [*Windows only*]
+  ### 2.  Activate [**Windows Subsystem for Linux (WSL)**](https://learn.microsoft.com/en-us/windows/wsl/) [*Windows only*]
 
   **WSL** enables the feature that allows [**Linux**](https://www.linux.org/) to run on [**Windows**](https://www.microsoft.com/).<br>
   You'll need a [**Linux** distribution](https://distrowatch.com/) to access the command line, where the [kernel](https://en.wikipedia.org/wiki/Kernel_(operating_system)) (the operating system's core) operates.<br>
@@ -242,7 +242,7 @@
 
   ### 3.  Download and install [**Visual Studio Code**](https://code.visualstudio.com/Download)
   ### 4.  Download and install [**Docker Desktop**](https://www.docker.com/products/docker-desktop/)
-  ### 5.  Download and install [**GitHub Desktop**](https://desktop.github.com/download/) [GUI] and [GitHub CLI](https://cli.github.com/) [[CLI](https://cli.github.com/manual/gh)]
+  ### 5.  Download and install <span title="Convenient for everyday GitHub tasks.">[**GitHub Desktop**](https://desktop.github.com/download/)</span> ([GUI](https://docs.github.com/en/desktop)) and <span title="Useful for advanced GitHub procedures.">[GitHub CLI](https://cli.github.com/)</span> ([CLI](https://cli.github.com/manual/gh))
   ### 6.  Download and install [**PuTTY**](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) [*Windows only*]
   ### 7.  Download and install [**WinSCP**](https://winscp.net/eng/index.php) [*Windows only*]
   ### 8.  Download and install [**Cyberduck**](https://cyberduck.io/download/) [*macOS only*]
@@ -467,41 +467,47 @@
 
   ### GitHub Basics
 
+  > Never [`commit`][commit] changes directly from the GitHub website interface.<br>
+  > Instead, use your local environment to prevent issues.
+
   1.  **Local Setup**:
-      -   Use <span title="Cloning brings a full copy of a repository from GitHub to your local machine.">`clone`</span> in **GitHub Desktop** if it's the first time for that project to make the repo available locally.
+      -   Use [`clone`][clone] in **GitHub Desktop** if it's the first time for that project to make the repo available locally.
 
   2.  **Work on your local changes**:
       -   Continue coding and saving locally. After saving, you'll see both the old and new code side by side in **GitHub Desktop**, allowing you to review the differences from the cloned files to your changed ones.
 
   3.  **Sync with the latest changes**
-      -   If you're collaborating with other team members and expect significant updates before committing, perform <span title="Fetching checks if there are any changes in the remote repository (on GitHub) compared to your local copy.">`fetch`</span> to check for updates:
-          -   If no changes are found after `fetch`, you're up-to-date.
-          -   If changes are found, perform <span title="Pulling integrates updates from the remote repository into your local repository.">`pull`</span> to integrate the latest changes into your local branch.
+      -   If you're collaborating with other team members and expect significant updates before committing, perform [`fetch`][fetch] to check for updates:
+          -   If no changes are found after [`fetch`][fetch], you're up-to-date.
+          -   If changes are found, perform [`pull`][pull] to integrate the latest changes into your local [branch][branch].
 
-  4.  **<span title="A commit records a snapshot of your changes.">`commit`</span> or <span title="If you have unfinished work and need to switch branches or repositories, you can stash your changes temporarily without committing.">`stash`</span> your changes**:
-      -   If you have unfinished work and need to switch <span title='A branch is a separate "line" of development that you can create for working on large changes, like a new feature.'>branches</span> or repositories, `stash` your work; otherwise, it will be lost.
-      -   Once you're ready, create a `commit` to save your local modifications.
-      -   *After* committing, always `fetch` and `pull` to ensure you have the latest changes made by others and to avoid conflicts.
-          -   If no conflicts arise, the changes will be `merge`d automatically.
-          -   If conflicts occur, you'll need to resolve them manually (*cherry-picking*).
+  4.  **[`commit`][commit] or [`stash`][stash] your changes**:
+      -   *If you have unfinished work* and need to switch [branches][branch] or repositories, [`stash`][stash] your work; <u>otherwise, it will be lost</u>.
+      -   *Once you're ready*, create a [`commit`][commit] to save your local modifications.
+      -   *After committing*, always [`fetch`][fetch] and [`pull`][pull] to ensure you have the latest changes made by others and to avoid conflicts.
+          -   If no conflicts arise, the changes will be [merged][merge] automatically.
+          -   If conflicts occur, you'll need to resolve them manually ([*cherry-picking*][cherry-picking]).
 
-  5.  **`push` your changes to GitHub**:
-      -   After committing, `push` your changes to the remote repository to make them available to other team members.
+  5.  **[`push`][push] your changes to GitHub**:
+      -   After committing, [`push`][push] your changes to the remote repository to make them available to other team members.
+      -   If something goes wrong after changes are [pushed][push] and [merged][merge], GitHub allows you to rollback ([`reset`][reset]/[`revert`][revert]) and undo the changes.
 
-  [`I'm a reference-style link`][clone]
-
-  [clone]: # "asdasd"
+  [clone]:          # "Cloning brings a full copy of a repository from GitHub to your local machine."
+  [branch]:         # 'A branch is a separate "line" of development that you can create for working on large changes, like a new feature.'
+  [stash]:          # "Stashing allows you to keep your changes temporarily without committing."
+  [commit]:         # "A commit records a snapshot of your changes."
+  [fetch]:          # "Fetching checks if there are any changes in the remote repository (on GitHub) compared to your local copy."
+  [pull]:           # "Pulling integrates updates from the remote repository into your local repository."
+  [push]:           # "Pushing transfers your committed changes from your local machine to the GitHub repository."
+  [merge]:          # "Merging is the process of integrating changes from one branch into another."
+  [cherry-picking]: # "Cherry-picking allows you to manually select specific commits to integrate into another branch."
+  [reset]:          # "Moves your project back to an earlier commit, erasing later changes. It's like undoing work."
+  [revert]:         # "Makes a new commit that undoes changes from a previous commit, without erasing history."
 
   <details>
     <summary>
       <h3 title="Reminder to add title properties to GitHub actions">GitHub Concepts</h3>
     </summary>
-
-  -   clone: trasportare su locale pari pari il repository<br>
-  -   Branch: Un ramo. Va creato per cambiamenti molto grossi, come una feature grossa ancora in sviluppo (tipo la form o la navbar ecc). Mentre si usa ancora quella precedente fino a che è ultimata. Quando il branche è stabile va "mergiato" con la versione precedente. Può essere usato per un repository intero o per una parte del repository.<br>
-  -   Commit: letteralmente chiudere il “pacchetto” e do il nome al pacchetto (quando c’è un cambiamento rilevante, non se è un micro aggiustamento. Farlo sempre in inglese, sia titolo che descrizione) prima di fare il pusch. In questo commit c’è anche la parte di scrivere il commit: dargli un titolo e una spiegazione di ciò che ho fatto. Se ho fatto qualcosa di minimamente rilevante. Decideremo insieme il grado di rilevanza<br>
-  -   Fetch: in questo passaggio github mi mostra se ci sono state modifiche da qualch ealtro utente rispoetto all’ultima versione del repositorhy che ho io sul mio locale (rispetto all ultimo clone o al mio pull precedente). Lì guardo il codice manualmente. I fetch ti prende le cose ma non sovrappone le differenze. Quindi non c’è rischio, in questo step, di sputtanare le cose. E’ solo un controllo (non sempre c’è questo passaggio. Da vedere in seguito quando si e quando no) cherry picking: controllo manuale dei due codici per verificare che nessuno abbia fatto in locale e pushato mofiche in contrasto con modifiche fatte da altri. Questo controllo deve essere fatto da tutti, e da ognuno nel momento immediatamente seguente a quando fa il proprio pussh. Se uno sa che è l ynico ad aver fatto modiiche, questo passaggio diventa superfluo. Va approfondito nel caso le modifiche non siano in armonia (per esempio condice front end statico con cicli dinamici fatti da Borreca), va armonizzato il codice, come facciamo adesso. Githubb ti nostra che c’è qualcosa da controllare solo se verifica che ci sono incongruenze.<br>
-  -   Push (trasferisce modifiche fatte in locale su repository di github). Prima di tutto ciò ho solo fatto chiuso e nominato il pacchetto e verificato se c'erano incogruenza. Il push è il passaggio in cui fisicamente il pacchetto appena chiuso viene caricato su github al sostituendo precedente, che però rimane sulla history (questo è il concetto di versioning) - faccio `fetch` e vedo il pacchetto nuovo. merge: unire le modifiche fatte da tutti in locale, pullate, controllate col cherry picking, e pushate. Questo diventa il nostro repository aggiornato, che verrà preso dal prossimo che farà il pull. Pull (deploy) mettere tutto quello che c'è su github sul servere. Non c’è più bisogno di controllare nulla, perchè è stato controllato tutto da tutti negli step precedenti. Ad Check: aprire la pagina inerente alle modifiche fatte e verificare che nel deploy non si sia sputtanato nulla. Se si è sputtanato qualcosa, si torna su github e si fa un “rollback”, tipo un Undu, ma non così immediato, c’è da studiarselo.
 
         > Mai fare commit direttamente sulla sorgente (cioè sul sito) se lo faccio dall app è sincronizzato sul mio locale. E così va bene e si evitano casino.
   </details>
