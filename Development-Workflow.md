@@ -438,7 +438,7 @@
   2.  `php artisan route:clear`
   3.  `php artisan config:clear`
 
-  ### Install Backpack for Laravel (Database utility)
+  ### Install Backpack for Laravel (database utility)
 
   1.  Since we are inside Docker, the application's port 80, internally, is already exposed on port 80, not port 8080 (which is used to access the container externally). We must therefore temporarily modify the `.env` file as follows: `APP_URL=http://localhost:80/templates/public`
   2.  `composer require backpack/crud`
@@ -467,13 +467,14 @@
 
   ### GitHub Basics
 
-  > Never [`commit`][commit] changes directly from the GitHub website interface.<br>
-  > Instead, use your local environment to prevent issues.
+  Never [`commit`][commit] changes directly from the GitHub website interface.<br>
+  Instead, use your local environment to prevent issues.
 
-  1.  **Local access**:
-      -   Use [`clone`][clone] in **GitHub Desktop** if it's the first time for that project to make the repo available locally.
+  1.  **Local access**
+      -   Use [`clone`][clone] in **GitHub Desktop** to make the repo available locally if it's your *first time* with a new project.
+          > Working locally allows each team member to develop independently without affecting the main project until changes are reviewed and merged.
 
-  2.  **Work on your local changes**:
+  2.  **Work on your local changes**
       -   Continue coding and saving locally. After saving, you'll see both the old and new code side by side in **GitHub Desktop**, allowing you to review the differences from the cloned files to your changed ones.
 
   3.  **Sync with the latest changes**
