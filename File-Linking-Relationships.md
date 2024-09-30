@@ -1,5 +1,7 @@
 In order to split code into logical blocks, the relationship structure between files is as follows:
 
+## JSX
+
 ## Sass (SCSS)
 
 <details>
