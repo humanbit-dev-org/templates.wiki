@@ -470,7 +470,7 @@
   > Never [`commit`][commit] changes directly from the GitHub website interface.<br>
   > Instead, use your local environment to prevent issues.
 
-  1.  **Local Setup**:
+  1.  **Local access**:
       -   Use [`clone`][clone] in **GitHub Desktop** if it's the first time for that project to make the repo available locally.
 
   2.  **Work on your local changes**:
