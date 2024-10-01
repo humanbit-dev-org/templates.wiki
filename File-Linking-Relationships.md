@@ -9,8 +9,6 @@ In order to split code into logical blocks, the relationship structure between f
     <h3><em>External structure</em></h3>
   </summary>
 
-  
-
   1.  [*Next.js*](https://nextjs.org/)'s [App Router](https://nextjs.org/docs/app) (available from version `13`) uses [`layout.js`](https://nextjs.org/docs/app/api-reference/file-conventions/layout) as its top-level entry point, meaning that it's where the shared UI is placed. It contains:
       1.  Fonts (applied to the `<html>` tag via CSS variables)
 
@@ -22,13 +20,31 @@ In order to split code into logical blocks, the relationship structure between f
 
       3.  `RootLayout` component (used to define the `<html>` and `<body>` tags and other globally shared UI)
 
-      4.  [`children`](https://nextjs.org/docs/app/api-reference/file-conventions/layout#children-required) (*required*) and [`params`](https://nextjs.org/docs/app/api-reference/file-conventions/layout#params-optional) (*optional*) props
+      4.  Outer wrapper classes:
+
+              ```
+              <body className="bg_color_white fx_load" />
+                  <div className="container_humanbit_overflow scrollbar_spacing" id="page" />
+                      <div className="container_humanbit_structure container-fluid" />
+              ```
+
+      5.  [`children`](https://nextjs.org/docs/app/api-reference/file-conventions/layout#children-required) (*required*) and [`params`](https://nextjs.org/docs/app/api-reference/file-conventions/layout#params-optional) (*optional*) props
 
   2.  `page.js` (routes to the website's home page)
 
-  3.  `page.module.css`/`page.module.scss`
+  3.  `page.module.css`/`page.module.scss` (**Next.js**'s built-in **CSS**/**Sass** compiler)
+
+      **Next.js** supports **Sass** Modules, which locally scope styles to components by compiling SCSS to CSS and dynamically injecting the styles into the page's `<style>` tag at runtime. This prevents style conflicts and optimizes CSS for both development (with hot reloading) and production (with minimized, tree-shaken styles). Global SCSS files are compiled into a separate CSS file in production.
+
+      > <sub>Tree-shaking ensures that only the CSS used by the current page or component is loaded.</sub>
 
   4.  `globals.css`/`globals.scss`
+
+  1.  folders: app, components, hooks, styles
+
+  1.  src/public
+
+  1.  routes/aliases, can use JS and TSX together out-of-the-box
 
   <br>
 </details>
@@ -38,7 +54,14 @@ In order to split code into logical blocks, the relationship structure between f
     <h3><em>Internal structure</em></h3>
   </summary>
 
+  For best practice, use `.js` for pages and `.jsx` for components (*though both extensions are interchangeable*).<br>
 
+  > <sub>The structure also supports `.ts` and `.tsx` versions out-of-the-box, as the router and aliases have been adapted for seamless use with both **JavaScript** and **TypeScript**.</sub>
+
+  1.  [ES6 Module Exports](https://www.w3schools.com/js/js_es6.asp#mark_modules)
+      -   Default Exports: <u>Pages</u> in **Next.js** *must* use <u>default exports</u>, as **Next.js** automatically looks for these in the `pages` or `app` directory to render components.
+
+      -   Named Exports: For <u>components</u>, <u>named exports</u> are used for naming consistency across the project, although either type is allowed.
 
   <br>
 </details>
