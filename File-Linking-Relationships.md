@@ -4,10 +4,19 @@ In order to split code into logical blocks, the relationship structure between f
 
 ## JavaScript & JSX
 
+All related files are stored in the `frontend` folder:
+-   **Static assets**, such as favicon, fonts, videos, and external scripts that need to be accessible to the public at a fixed URL are placed in the `public` folder.
+-   **Local files**, including pages, components, and styles, are kept within the [`src` folder](https://nextjs.org/docs/app/building-your-application/configuring/src-directory) (which is optional but common for organizing the source code).
+> Next.js's [`<Image />`](https://nextjs.org/docs/app/api-reference/components/image) component is highly effective at optimizing images, so placing images in the `src` folder allows them to take advantage of automatic optimization (like lazy loading, resizing, and serving in modern formats like WebP), which isn't possible if they're in the public folder.
+
 <details>
   <summary>
     <h3><em>External structure</em></h3>
   </summary>
+
+  For best practice, use `.js` for pages and `.jsx` for components (*though both extensions are interchangeable*).<br>
+
+  > <sub>The structure also supports `.ts` and `.tsx` versions out-of-the-box, as the router and aliases have been adapted for seamless use with both **JavaScript** and **TypeScript**.</sub>
 
   1.  [*Next.js*](https://nextjs.org/)'s [App Router](https://nextjs.org/docs/app) (available from version `13`) uses [`layout.js`](https://nextjs.org/docs/app/api-reference/file-conventions/layout) as its top-level entry point, meaning that it's where the shared UI is placed. It contains:
       1.  Fonts (applied to the `<html>` tag via CSS variables)
@@ -46,6 +55,8 @@ In order to split code into logical blocks, the relationship structure between f
 
   1.  routes/aliases, can use JS and TSX together out-of-the-box
 
+  1.  The only way a script file can be diretly included in Next.js is when placed on the public folder.
+
   <br>
 </details>
 
@@ -54,19 +65,27 @@ In order to split code into logical blocks, the relationship structure between f
     <h3><em>Internal structure</em></h3>
   </summary>
 
-  For best practice, use `.js` for pages and `.jsx` for components (*though both extensions are interchangeable*).<br>
+  Just as most things in JavaScript are handled as objects (even primitives behave like objects when accessed via methods), in JSX, every element or include can be considered a component—including pages.<br>
 
-  > <sub>The structure also supports `.ts` and `.tsx` versions out-of-the-box, as the router and aliases have been adapted for seamless use with both **JavaScript** and **TypeScript**.</sub>
+  > An **object** is a collection of key-value pairs, where keys are strings (or symbols) and values can be any data type, including functions
 
-  1.  [ES6 Module Exports](https://www.w3schools.com/js/js_es6.asp#mark_modules)
+  1.  [ES6 Module Exports](https://www.w3schools.com/js/js_es6.asp#mark_modules) [#](https://262.ecma-international.org/6.0/#sec-modules)
       -   Default Exports: <u>Pages</u> in **Next.js** *must* use <u>default exports</u>, as **Next.js** automatically looks for these in the `pages` or `app` directory to render components.
 
       -   Named Exports: For <u>components</u>, <u>named exports</u> are used for naming consistency across the project, although either type is allowed.
 
+  2.  `return` statement
+      -   `return ( ... );` is typically used when returning **JSX** *elements* (as in an **HTML-like** structure) within a component.
+      -   `return { ... };` commonly used when returning an *object* from a function or method, possibly containing multiple key-value pairs.
+
   <br>
 </details>
 
+***
+
 ## Sass (SCSS)
+
+All related files can be found within the `styles` folder.
 
 <details>
   <summary>
