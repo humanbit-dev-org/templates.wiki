@@ -9,15 +9,26 @@ In order to split code into logical blocks, the relationship structure between f
     <h3><em>External structure</em></h3>
   </summary>
 
+  
+
   1.  [*Next.js*](https://nextjs.org/)'s [App Router](https://nextjs.org/docs/app) (available from version `13`) uses [`layout.js`](https://nextjs.org/docs/app/api-reference/file-conventions/layout) as its top-level entry point, meaning that it's where the shared UI is placed. It contains:
-      1.  `HeadComponent.jsx` ([spreads](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax) `<head>` components into the [`metadata` object](https://nextjs.org/docs/app/api-reference/functions/generate-metadata#the-metadata-object))
+      1.  Fonts (applied to the `<html>` tag via CSS variables)
+
+      2.  `HeadComponent.jsx` ([spreads](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax) `<head>` components into the [`metadata` object](https://nextjs.org/docs/app/api-reference/functions/generate-metadata#the-metadata-object))
           -   Favicon
           -   Scripts
           -   SEO
           -   Stylesheets
-      2.  Fonts (applied to the `<html>` tag via CSS variables)
+
       3.  `RootLayout` component (used to define the `<html>` and `<body>` tags and other globally shared UI)
-      4.  [`children`](https://nextjs.org/docs/app/api-reference/file-conventions/layout#children-required) (*required*) and [`params`](https://nextjs.org/docs/app/api-reference/file-conventions/layout#params-optional) (*optional*) props 
+
+      4.  [`children`](https://nextjs.org/docs/app/api-reference/file-conventions/layout#children-required) (*required*) and [`params`](https://nextjs.org/docs/app/api-reference/file-conventions/layout#params-optional) (*optional*) props
+
+  2.  `page.js` (routes to the website's home page)
+
+  3.  `page.module.css`/`page.module.scss`
+
+  4.  `globals.css`/`globals.scss`
 
   <br>
 </details>
@@ -61,7 +72,9 @@ In order to split code into logical blocks, the relationship structure between f
   This was intended to avoid unexpected interactions, such as not being able to call mixins on a contained context.
 
   1.  [partials](./blob/main/workspace/static/scss/partials) files call the [`_extends.scss`](./blob/main/workspace/static/scss/controllers/_extends.scss) and [`_dynamics.scss`](./blob/main/workspace/static/scss/controllers/_dynamics.scss) controllers.
+
   2.  [modules](./blob/main/workspace/static/scss/modules) files call the [`_dynamics.scss`](./blob/main/workspace/static/scss/controllers/_dynamics.scss) controller.
+
   3.  [mixins](./blob/main/workspace/static/scss/mixins) files call the [`_variables.scss`](./blob/main/workspace/static/scss/controllers/_variables.scss) controller.
 
   <br>
