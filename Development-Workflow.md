@@ -9,8 +9,8 @@
 
   ### 1.  Steps to Enable Virtualization (VT-x/AMD-V) in BIOS/UEFI [*macOS excluded*]
 
-  Enabling Virtualization (VT-x/AMD-V) in the BIOS is mandatory for WSL2, as it uses virtualization technology to run the Linux kernel.<br>
-  This is not required for WSL1, but WSL2 depends on it.
+  Enabling Virtualization (VT-x/AMD-V) in the BIOS/UEFI is mandatory for **WSL 2**, as it uses virtualization technology to run the Linux kernel.<br>
+  This is not required for **WSL 1**, but **WSL 2** depends on it.
 
   1.  Restart your computer.
   1.  During startup, press the `BIOS/UEFI` key (typically [`Delete`][Delete], [`F2`][F2], [`F10`][F10], or [`F1`][F1], depending on your motherboard/brand).
@@ -18,7 +18,7 @@
   1.  Look for an option called **Intel VT-x** (*for **Intel***) or *AMD-V* (*for **AMD***) and enable it.
   1.  Save your changes and exit the `BIOS/UEFI` (*usually* by pressing `F10` and confirming).
 
-      > After rebooting, virtualization will be enabled.
+      > <sub>After rebooting, virtualization will be enabled.</sub>
 
   [Delete]: # "Used by 𝗔𝗦𝗨𝗦, 𝗠𝗦𝗜, 𝗚𝗶𝗴𝗮𝗯𝘆𝘁𝗲, and 𝗔𝗰𝗲𝗿 (𝑜𝑐𝑐𝑎𝑠𝑖𝑜𝑛𝑎𝑙𝑙𝑦)."
   [F2]:     # "Commonly used by 𝗔𝗰𝗲𝗿, 𝗔𝗦𝗨𝗦 (pre-built systems), 𝗗𝗲𝗹𝗹, 𝗟𝗲𝗻𝗼𝘃𝗼 (𝑙𝑎𝑝𝑡𝑜𝑝𝑠), 𝗧𝗼𝘀𝗵𝗶𝗯𝗮, and 𝗦𝗮𝗺𝘀𝘂𝗻𝗴."
@@ -32,57 +32,58 @@
 
   To check if you have any **Linux WSL** distributions installed, follow these steps in **Windows Terminal** or **Command Prompt**:
 
-  1.  **Open Windows Terminal** or **Command Prompt** as administrator.
+  1.  Open **Windows Terminal** or **Command Prompt** <u>as administrator</u> (and leave it open for subsequent steps).
   2.  Run the following command:
 
       ```
       wsl --list --verbose
       ```
 
-      This will display a list of all installed **WSL** distributions along with their status and version (**WSL1** or **WSL2**).<br>
+      This will display a list of all installed **WSL** distributions along with their status and version (**WSL 1** or **WSL 2**).<br>
       If no distributions are installed, it will show an empty list.
 
   3.  Install **WSL**:
-      In the terminal, run the following command:
-
-      ```
-      wsl --install
-      ```
-
-  4.  Install OS:
-
-      WSL (Windows Subsystem for Linux) is the infrastructure that allows you to run Linux binaries directly on Windows.<br>
-      WSL2 is a more advanced version of WSL, providing better performance and compatibility with Linux applications.<br>
-
-      WSL1: Translates Linux system calls into Windows system calls.<br>
-      WSL2: Runs a real Linux kernel in a lightweight VM on Windows (with better performance and compatibility).
-
-      ```
-      wsl --set-default-version 2
-      ```
-
-      > Since **Windows 10, version 2004**, and **Windows 11**, **WSL2** has become the default version when you install **WSL**, but we'll still run the `--set-default-version 2` command just as a precaution.
 
       For this setup, *where only CLI access is needed*, [**Debian**](https://distrowatch.com/) is a good lightweight option with standard features.<br>
-      It’s minimal, fast, and consumes fewer resources, perfect for just using WSL features without needing a full OS.
+      It's minimal, fast, and consumes fewer resources, perfect for just using WSL features without needing a full OS.
+
+      In the terminal, run the following command:
 
       ```
       wsl --install --distribution Debian
       ```
 
-      > At the end of this step, you'll be prompted to create your **UNIX** user.
+      > <sub>At the end of this step, you'll be prompted to create your **UNIX** user.</sub>
 
-  5.  Set Debian (or desired distro) as the default.
+  4.  Set defaults:
+      -   **WSL** version
 
-      ```
-      wsl --setdefault Debian
-      ```
+          WSL (Windows Subsystem for Linux) is the infrastructure that allows you to run Linux binaries directly on Windows.<br>
+          WSL 2 is a more advanced version of WSL, providing better performance and compatibility with Linux applications.<br>
 
-      > [This ensures that Docker Desktop does not override the default distro with its own.](https://stackoverflow.com/questions/76817989/3wsl-358-error-createprocessparsecommon789-failed-to-translate-z/77000249#77000249)
+          WSL 1: Translates Linux system calls into Windows system calls.<br>
+          WSL 2: Runs a real Linux kernel in a lightweight VM on Windows (with better performance and compatibility).
+
+          ```
+          wsl --set-default-version 2
+          ```
+
+          > <sub>Since **Windows 10, version 2004**, and **Windows 11**, **WSL2** has become the default version when you install **WSL**, but we'll still run the `--set-default-version 2` command just as a precaution.</sub>
+
+      -   **WSL** integration
+
+          Set Debian (or desired distro) as the default.
+
+          ```
+          wsl --setdefault Debian
+          ```
+
+          > <sub>This ensures that Docker Desktop does not override the default distro with its own.
+          [#](https://stackoverflow.com/questions/76817989/3wsl-358-error-createprocessparsecommon789-failed-to-translate-z/77000249#77000249)</sub>
 
   <details>
     <summary>
-      6.  Configuration for Root, <b>Zsh</b>, and Shell Access [<em>OPTIONAL</em>]
+      5.  Configuration for Root, <b>Zsh</b>, and Shell Access [<em>OPTIONAL</em>]
     </summary>
 
   1.  Make Root User Default and Passwordless
@@ -147,9 +148,9 @@
           apt update && apt install zsh
           ```
 
-      Using Oh My Zsh makes it much easier to get started with customizations.
+      Using **Oh My Zsh** makes it much easier to get started with customization.
 
-      3.  Install Oh My Zsh:
+      3.  Install **Oh My Zsh**:
 
           ```
           sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
@@ -157,20 +158,20 @@
 
       This will install Oh My Zsh and change your shell configuration to use it.
 
-      4.  Set Zsh as the default shell:
+      4.  Set **Zsh** as the default shell:
 
           ```
           chsh -s $(which zsh)
           ```
 
-      5.  Modify the Zsh prompt to look like Bash:
+      5.  Modify the **Zsh** prompt to look like **Bash**:
           1.  Open .zshrc for editing:
 
               ```
               nano ~/.zshrc
               ```
 
-          2.  Set the prompt to mimic Bash:
+          2.  Set the prompt to mimic **Bash**:
 
               ```
               PROMPT='%n@%m:%~%# '
@@ -178,17 +179,17 @@
 
           3.  Save, exit, and apply the changes.
 
-  3.  Enable Access to Zsh from Windows Command Prompt and PowerShell
+  3.  Enable Access to **Zsh** from **Windows Command Prompt** and **PowerShell**
       -   For Command Prompt:
           -   Create a batch file for `zsh`:
-              Open PowerShell as Administrator:
+              Open **PowerShell** <u>as administrator</u>:
 
               ```
               echo @wsl zsh > C:\Windows\System32\zsh.bat
               ```
 
-      -   For PowerShell:
-          1.  Open PowerShell as Administrator.
+      -   For **PowerShell**:
+          1.  Open **PowerShell** <u>as administrator</u>.
           2.  First you should run the following command to change the execution policy to allow scripts or you'll get an error on the next steps:
 
               ```
@@ -196,7 +197,7 @@
               ```
 
               > RemoteSigned: This allows local scripts to run without being signed, but scripts downloaded from the internet will need to be signed.<br>
-              > CurrentUser: This only changes the execution policy for the current user (which will be Admin), not globally (which is useful).
+              > CurrentUser: This only changes the execution policy for the current user (which will be "admin"), not globally (which is useful).
 
           3.  When prompted, type `Y` and press `Enter` to confirm.
           4.  Open your profile:
@@ -205,7 +206,7 @@
               notepad $PROFILE
               ```
 
-          5.  Add the following function to the file, save it, and restart PowerShell.
+          5.  Add the following function to the file, save it, and restart **PowerShell**.
 
               ```
               function zsh { wsl zsh }
@@ -224,19 +225,19 @@
           whoami
           ```
 
-      -   Switch to Bash:
+      -   Switch to **Bash**:
 
           ```
           bash
           ```
 
-      -   Switch to Zsh:
+      -   Switch to **Zsh**:
 
           ```
           zsh
           ```
 
-      -   Exit WSL to return to Windows Terminal (it may take a few tries as you might have more than one shell open):
+      -   Exit **WSL** to return to **Windows Terminal** (it may take a few tries as you might have more than one shell open):
 
           ```
           exit
@@ -246,6 +247,13 @@
   </details>
 
   ### 3.  Download and install [**Visual Studio Code**](https://code.visualstudio.com/Download)
+
+  **Extensions** (check extensions):
+  -   https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl
+  -   https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack
+  -   https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers
+  -   https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-docker
+
   ### 4.  Download and install [**Docker Desktop**](https://www.docker.com/products/docker-desktop/)
   ### 5.  Download and install <span title="Convenient for everyday GitHub tasks.">[**GitHub Desktop**](https://desktop.github.com/download/)</span> ([GUI](https://docs.github.com/en/desktop)) and <span title="Useful for advanced GitHub procedures.">[GitHub CLI](https://cli.github.com/)</span> ([CLI](https://cli.github.com/manual/gh))
   ### 6.  Download and install [**PuTTY**](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) [*Windows only*]
@@ -263,6 +271,10 @@
   </summary>
 
   ### Configure Docker to run essential services, such as the web server and database
+
+  Check extensions:
+  [#](https://hots.dev/setup-wsl-and-docker-on-windows/) · 
+  [#](https://docker-docs.uclv.cu/docker-for-windows/wsl/)
 
   Passaggi tecnici e installazioni:  
   Ambiente di sviluppo
@@ -477,39 +489,39 @@
   > <sub>The hyperlinks in the following section contain a basic explanation upon `hover`.</sub>
 
   1.  **Local access**
-      -   Use [`clone`][clone] in **GitHub Desktop** to make the [*repo*][repository] available locally if it's your *first time* with a new project.
-          > <sub>Working locally allows each team member to develop independently without affecting the main project until changes are reviewed and *merged*.</sub>
+      -   Use [`clone`][clone] in **GitHub Desktop** to make the [*repository*][repository] available locally if it's your *first time* with a new project.
+          > <sub>Operating locally allows each team member to develop independently without affecting the main project until changes are reviewed and *merged*.</sub>
 
-  2.  **Work on your local changes**
+  2.  **Work on your local installation**
       -   Continue coding and saving locally.<br>
-          After saving, you'll see both the old and new code side by side in **GitHub Desktop**, allowing you to review the differences from the *cloned* files to your *changed* ones.
+          After saving, you'll see both the old and new code side by side in **GitHub Desktop**, allowing you to compare the discrepancies from the *cloned* files to your changed ones.
 
   3.  **Sync with the latest changes**
-      -   If you're collaborating with other team members and expect significant updates <u>before</u> [*committing*][commit], perform [`fetch`][fetch] to check for updates:
-          -   If no changes are found after [`fetch`][fetch], you're up-to-date.
-          -   If changes are found, perform [`pull`][pull] to integrate the latest changes into your local [`branch`][branch].
+      -   If you're collaborating with other team members and need their latest adjustments <u>before</u> [*committing*][commit], perform [`fetch`][fetch] to check for updates:
+          -   If no variations are found after [`fetch`][fetch], you're up-to-date.
+          -   If differences are found, you'll need to solve them so you can proceed to perform [`pull`][pull] and integrate the latest changes into your local [`branch`][branch].
 
   4.  **[`commit`][commit] or [`stash`][stash] your changes**:
-      -   *If you have unfinished work* and need to switch [*branches*][branch] or [*repositories*][repository], [`stash`][stash] your work; <u>otherwise, it will be lost</u>.
-      -   *Once you're ready*, create a [`commit`][commit] to save your local modifications.
+      -   *If you have unfinished tasks* and need to switch [*branches*][branch] or [*repositories*][repository], [`stash`][stash] your modifications; <u>otherwise, your progress will be lost</u>.
+      -   *Once you're ready*, create a [`commit`][commit] to save your local activity.
           > <sub>*Changes should always be [**committed**][commit] in the local environment* as doing so directly on **GitHub** website's interface <u>may lead to conflicts or unintended errors</u>.</sub><br>
-      -   *After [**committing**][commit]*, always [`fetch`][fetch] and [`pull`][pull] to ensure you have the latest changes made by others and to avoid conflicts.
-          -   If no conflicts arise, the changes will be [*merged*][merge] automatically.
+      -   *After [**committing**][commit]*, always [`fetch`][fetch] and [`pull`][pull] to ensure you have the latest changes made by others and avoid conflicts.
+          -   If there are no conflicts, the changes will be [*merged*][merge] automatically.
           -   If conflicts occur, you'll need to resolve them manually.
 
   5.  **[`push`][push] your changes to *GitHub***:
       -   After [*committing*][commit], [`push`][push] your changes to the remote [*repository*][repository] to make them available to other team members.
       -   Applying specific [*commits*][commit] from one [`branch`][branch] to another can be achieved by [*cherry-picking*][cherry-picking].
-      -   If anything goes wrong after changes are [*pushed*][push] and [*merged*][merge], **GitHub** allows you to rollback ([`reset`][reset]/[`revert`][revert]) and undo the changes.
+      -   Should any issues arise after changes are [*pushed*][push] and [*merged*][merge], **GitHub** allows you to rollback ([`reset`][reset]/[`revert`][revert]) and undo the changes.
 
-  [repository]:     # "A repository stores your project's files and history, usually on platforms like 𝗚𝗶𝘁𝗛𝘂𝗯."
-  [clone]:          # "𝐶𝑙𝑜𝑛𝑖𝑛𝑔 brings a full copy of a repository from 𝗚𝗶𝘁𝗛𝘂𝗯 to your local machine."
+  [repository]:     # "A 𝑟𝑒𝑝𝑜𝑠𝑖𝑡𝑜𝑟𝑦 stores your project's files and history, usually on platforms like 𝗚𝗶𝘁𝗛𝘂𝗯."
+  [clone]:          # "𝐶𝑙𝑜𝑛𝑖𝑛𝑔 brings a full copy of a 𝑟𝑒𝑝𝑜𝑠𝑖𝑡𝑜𝑟𝑦 from 𝗚𝗶𝘁𝗛𝘂𝗯 to your local machine."
   [branch]:         # 'A 𝚋𝚛𝚊𝚗𝚌𝚑 is a separate "line" of development that you can create for working on large changes, like a new feature.'
   [stash]:          # "𝑆𝑡𝑎𝑠ℎ𝑖𝑛𝑔 allows you to keep your changes temporarily without 𝑐𝑜𝑚𝑚𝑖𝑡𝑡𝑖𝑛𝑔."
   [commit]:         # "A 𝚌𝚘𝚖𝚖𝚒𝚝 records a snapshot of your changes."
-  [fetch]:          # "𝐹𝑒𝑡𝑐ℎ𝑖𝑛𝑔 checks if there are any changes in the remote repository (on 𝗚𝗶𝘁𝗛𝘂𝗯) compared to your local copy."
-  [pull]:           # "𝑃𝑢𝑙𝑙𝑖𝑛𝑔 integrates updates from the remote repository into your local repository."
-  [push]:           # "𝑃𝑢𝑠ℎ𝑖𝑛𝑔 transfers your 𝑐𝑜𝑚𝑚𝑖𝑡𝑡𝑒𝑑 changes from your local machine to the 𝗚𝗶𝘁𝗛𝘂𝗯 repository."
+  [fetch]:          # "𝐹𝑒𝑡𝑐ℎ𝑖𝑛𝑔 checks if there are any changes in the remote 𝑟𝑒𝑝𝑜𝑠𝑖𝑡𝑜𝑟𝑦 (on 𝗚𝗶𝘁𝗛𝘂𝗯) compared to your local copy."
+  [pull]:           # "𝑃𝑢𝑙𝑙𝑖𝑛𝑔 integrates updates from the remote 𝑟𝑒𝑝𝑜𝑠𝑖𝑡𝑜𝑟𝑦 into your local 𝑟𝑒𝑝𝑜𝑠𝑖𝑡𝑜𝑟𝑦."
+  [push]:           # "𝑃𝑢𝑠ℎ𝑖𝑛𝑔 transfers your 𝑐𝑜𝑚𝑚𝑖𝑡𝑡𝑒𝑑 changes from your local machine to the 𝗚𝗶𝘁𝗛𝘂𝗯 𝑟𝑒𝑝𝑜𝑠𝑖𝑡𝑜𝑟𝑦."
   [merge]:          # "𝑀𝑒𝑟𝑔𝑖𝑛𝑔 is the process of integrating changes from one 𝚋𝚛𝚊𝚗𝚌𝚑 into another."
   [cherry-picking]: # "𝐶ℎ𝑒𝑟𝑟𝑦-𝑝𝑖𝑐𝑘𝑖𝑛𝑔 allows you to manually select specific 𝑐𝑜𝑚𝑚𝑖𝑡𝑠 to integrate into another 𝚋𝚛𝚊𝚗𝚌𝚑."
   [reset]:          # "Moves your project back to an earlier 𝚌𝚘𝚖𝚖𝚒𝚝, erasing later changes. It's like undoing work."
