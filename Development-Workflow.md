@@ -34,7 +34,7 @@
   1.  Open **Windows Terminal** (**PowerShell** or **Command Prompt**) <u>as administrator</u> (and leave it open for subsequent steps).
   2.  Install **WSL**:
 
-      For this setup, *where only CLI access is needed*, [**Debian**](https://www.microsoft.com/store/productId/9MSVKQC78PK6?ocid=pdpshare) is a good lightweight option with standard features. [#](https://www.debian.org/)<br>
+      For this setup, *where only CLI access is needed*, [**Debian**](https://www.debian.org/) is a good lightweight option with standard features. [#](https://www.microsoft.com/store/productId/9MSVKQC78PK6?ocid=pdpshare)<br>
       It's minimal, fast, and consumes fewer resources, perfect for just using **WSL** features without needing a full OS.
 
       Run the following streamlined command: [#](https://learn.microsoft.com/en-us/windows/wsl/install-manual)
