@@ -13,12 +13,17 @@
   This is not required for WSL1, but WSL2 depends on it.
 
   1.  Restart your computer.
-  1.  During startup, press the `BIOS/UEFI` key (typically `Delete`, `F2`, `F10`, or `Esc`, depending on your motherboard/brand).
+  1.  During startup, press the `BIOS/UEFI` key (typically [`Delete`][Delete], [`F2`][F2], [`F10`][F10], or [`F1`][F1], depending on your motherboard/brand).
   1.  Once in the `BIOS/UEFI` menu, navigate to the **Advanced or CPU Configuration** settings (*this varies by manufacturer*).
   1.  Look for an option called **Intel VT-x** (*for **Intel***) or *AMD-V* (*for **AMD***) and enable it.
   1.  Save your changes and exit the `BIOS/UEFI` (*usually* by pressing `F10` and confirming).
 
       > After rebooting, virtualization will be enabled.
+
+  [Delete]: # "Used by 𝗔𝗦𝗨𝗦, 𝗠𝗦𝗜, 𝗚𝗶𝗴𝗮𝗯𝘆𝘁𝗲, and 𝗔𝗰𝗲𝗿 (𝑜𝑐𝑐𝑎𝑠𝑖𝑜𝑛𝑎𝑙𝑙𝑦)."
+  [F2]:     # "Commonly used by 𝗔𝗰𝗲𝗿, 𝗔𝗦𝗨𝗦 (pre-built systems), 𝗗𝗲𝗹𝗹, 𝗟𝗲𝗻𝗼𝘃𝗼 (𝑙𝑎𝑝𝑡𝑜𝑝𝑠), 𝗧𝗼𝘀𝗵𝗶𝗯𝗮, and 𝗦𝗮𝗺𝘀𝘂𝗻𝗴."
+  [F10]:    # "Used by 𝗛𝗣 for direct 𝙱𝙸𝙾𝚂/𝚄𝙴𝙵𝙸 access (𝙴𝚜𝚌 opens the startup menu)."
+  [F1]:     # "Used by 𝗟𝗲𝗻𝗼𝘃𝗼 for direct 𝙱𝙸𝙾𝚂/𝚄𝙴𝙵𝙸 access on 𝑑𝑒𝑠𝑘𝑡𝑜𝑝𝑠."
 
   ### 2.  Activate [**Windows Subsystem for Linux (WSL)**](https://learn.microsoft.com/en-us/windows/wsl/) [*Windows only*]
 
@@ -462,47 +467,52 @@
   2.  Create a new project by clicking "Use this template" > "Create a new repository" (top right).
   3.  Configuration/Settings:
       -   Set it to "Private".
-      -   Under Owner: humanbit-dev-org.
+      -   Under "Owner": "humanbit-dev-org".
       -   Leave "Include all branches" unchecked.
 
-  ### GitHub Basics
+  ### *GitHub* Basics
 
-  Never [`commit`][commit] changes directly from the GitHub website interface.<br>
-  Instead, use your local environment to prevent issues.
+  [**GitHub**](https://github.com/) is one of the most popular and fully-featured [**Git**](https://git-scm.com/) clients.<br>
+
+  > <sub>The hyperlinks in the following section contain a basic explanation upon `hover`.</sub>
 
   1.  **Local access**
-      -   Use [`clone`][clone] in **GitHub Desktop** to make the repo available locally if it's your *first time* with a new project.
-          > Working locally allows each team member to develop independently without affecting the main project until changes are reviewed and merged.
+      -   Use [`clone`][clone] in **GitHub Desktop** to make the [*repo*][repository] available locally if it's your *first time* with a new project.
+          > <sub>Working locally allows each team member to develop independently without affecting the main project until changes are reviewed and *merged*.</sub>
 
   2.  **Work on your local changes**
-      -   Continue coding and saving locally. After saving, you'll see both the old and new code side by side in **GitHub Desktop**, allowing you to review the differences from the cloned files to your changed ones.
+      -   Continue coding and saving locally.<br>
+          After saving, you'll see both the old and new code side by side in **GitHub Desktop**, allowing you to review the differences from the *cloned* files to your *changed* ones.
 
   3.  **Sync with the latest changes**
-      -   If you're collaborating with other team members and expect significant updates before committing, perform [`fetch`][fetch] to check for updates:
+      -   If you're collaborating with other team members and expect significant updates <u>before</u> [*committing*][commit], perform [`fetch`][fetch] to check for updates:
           -   If no changes are found after [`fetch`][fetch], you're up-to-date.
-          -   If changes are found, perform [`pull`][pull] to integrate the latest changes into your local [branch][branch].
+          -   If changes are found, perform [`pull`][pull] to integrate the latest changes into your local [`branch`][branch].
 
   4.  **[`commit`][commit] or [`stash`][stash] your changes**:
-      -   *If you have unfinished work* and need to switch [branches][branch] or repositories, [`stash`][stash] your work; <u>otherwise, it will be lost</u>.
+      -   *If you have unfinished work* and need to switch [*branches*][branch] or [*repositories*][repository], [`stash`][stash] your work; <u>otherwise, it will be lost</u>.
       -   *Once you're ready*, create a [`commit`][commit] to save your local modifications.
-      -   *After committing*, always [`fetch`][fetch] and [`pull`][pull] to ensure you have the latest changes made by others and to avoid conflicts.
-          -   If no conflicts arise, the changes will be [merged][merge] automatically.
-          -   If conflicts occur, you'll need to resolve them manually ([*cherry-picking*][cherry-picking]).
+          > <sub>*Changes should always be [**committed**][commit] in the local environment* as doing so directly on **GitHub** website's interface <u>may lead to conflicts or unintended errors</u>.</sub><br>
+      -   *After [**committing**][commit]*, always [`fetch`][fetch] and [`pull`][pull] to ensure you have the latest changes made by others and to avoid conflicts.
+          -   If no conflicts arise, the changes will be [*merged*][merge] automatically.
+          -   If conflicts occur, you'll need to resolve them manually.
 
-  5.  **[`push`][push] your changes to GitHub**:
-      -   After committing, [`push`][push] your changes to the remote repository to make them available to other team members.
-      -   If something goes wrong after changes are [pushed][push] and [merged][merge], GitHub allows you to rollback ([`reset`][reset]/[`revert`][revert]) and undo the changes.
+  5.  **[`push`][push] your changes to *GitHub***:
+      -   After [*committing*][commit], [`push`][push] your changes to the remote [*repository*][repository] to make them available to other team members.
+      -   Applying specific [*commits*][commit] from one [`branch`][branch] to another can be achieved by [*cherry-picking*][cherry-picking].
+      -   If anything goes wrong after changes are [*pushed*][push] and [*merged*][merge], **GitHub** allows you to rollback ([`reset`][reset]/[`revert`][revert]) and undo the changes.
 
-  [clone]:          # "Cloning brings a full copy of a repository from GitHub to your local machine."
-  [branch]:         # 'A branch is a separate "line" of development that you can create for working on large changes, like a new feature.'
-  [stash]:          # "Stashing allows you to keep your changes temporarily without committing."
-  [commit]:         # "A commit records a snapshot of your changes."
-  [fetch]:          # "Fetching checks if there are any changes in the remote repository (on GitHub) compared to your local copy."
-  [pull]:           # "Pulling integrates updates from the remote repository into your local repository."
-  [push]:           # "Pushing transfers your committed changes from your local machine to the GitHub repository."
-  [merge]:          # "Merging is the process of integrating changes from one branch into another."
-  [cherry-picking]: # "Cherry-picking allows you to manually select specific commits to integrate into another branch."
-  [reset]:          # "Moves your project back to an earlier commit, erasing later changes. It's like undoing work."
-  [revert]:         # "Makes a new commit that undoes changes from a previous commit, without erasing history."
+  [repository]:     # "A repository stores your project's files and history, usually on platforms like 𝗚𝗶𝘁𝗛𝘂𝗯."
+  [clone]:          # "𝐶𝑙𝑜𝑛𝑖𝑛𝑔 brings a full copy of a repository from 𝗚𝗶𝘁𝗛𝘂𝗯 to your local machine."
+  [branch]:         # 'A 𝚋𝚛𝚊𝚗𝚌𝚑 is a separate "line" of development that you can create for working on large changes, like a new feature.'
+  [stash]:          # "𝑆𝑡𝑎𝑠ℎ𝑖𝑛𝑔 allows you to keep your changes temporarily without 𝑐𝑜𝑚𝑚𝑖𝑡𝑡𝑖𝑛𝑔."
+  [commit]:         # "A 𝚌𝚘𝚖𝚖𝚒𝚝 records a snapshot of your changes."
+  [fetch]:          # "𝐹𝑒𝑡𝑐ℎ𝑖𝑛𝑔 checks if there are any changes in the remote repository (on 𝗚𝗶𝘁𝗛𝘂𝗯) compared to your local copy."
+  [pull]:           # "𝑃𝑢𝑙𝑙𝑖𝑛𝑔 integrates updates from the remote repository into your local repository."
+  [push]:           # "𝑃𝑢𝑠ℎ𝑖𝑛𝑔 transfers your 𝑐𝑜𝑚𝑚𝑖𝑡𝑡𝑒𝑑 changes from your local machine to the 𝗚𝗶𝘁𝗛𝘂𝗯 repository."
+  [merge]:          # "𝑀𝑒𝑟𝑔𝑖𝑛𝑔 is the process of integrating changes from one 𝚋𝚛𝚊𝚗𝚌𝚑 into another."
+  [cherry-picking]: # "𝐶ℎ𝑒𝑟𝑟𝑦-𝑝𝑖𝑐𝑘𝑖𝑛𝑔 allows you to manually select specific 𝑐𝑜𝑚𝑚𝑖𝑡𝑠 to integrate into another 𝚋𝚛𝚊𝚗𝚌𝚑."
+  [reset]:          # "Moves your project back to an earlier 𝚌𝚘𝚖𝚖𝚒𝚝, erasing later changes. It's like undoing work."
+  [revert]:         # "Makes a new 𝚌𝚘𝚖𝚖𝚒𝚝 that undoes changes from a previous 𝚌𝚘𝚖𝚖𝚒𝚝, without erasing history."
 
 </details>
