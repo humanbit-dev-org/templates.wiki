@@ -7,47 +7,37 @@
     <h3><em>Setup</em></h3>
   </summary>
 
-  ### 1.  Steps to Enable Virtualization (VT-x/AMD-V) in BIOS/UEFI [*macOS excluded*]
+  ### 1.  Steps to Enable *Virtualization (VT-x/AMD-V)* in *BIOS/UEFI* [*macOS excluded*]
 
-  Enabling Virtualization (VT-x/AMD-V) in the BIOS/UEFI is mandatory for **WSL 2**, as it uses virtualization technology to run the Linux kernel.<br>
-  This is not required for **WSL 1**, but **WSL 2** depends on it.
+  Enabling **Virtualization (VT-x/AMD-V)** in the **BIOS/UEFI** interface is mandatory for **WSL 2** because it relies on virtualization technology to run the **Linux** kernel.<br>
+  Without it, **WSL 2** will fail to start, restricting the system to **WSL 1** or leading to error messages.<br>
+  Although **WSL 1** can function without this, enabling virtualization ensures compatibility with **WSL 2** for better performance and features.
 
-  1.  Restart your computer.
-  1.  During startup, press the `BIOS/UEFI` key (typically [`Delete`][Delete], [`F2`][F2], [`F10`][F10], or [`F1`][F1], depending on your motherboard/brand).
-  1.  Once in the `BIOS/UEFI` menu, navigate to the **Advanced or CPU Configuration** settings (*this varies by manufacturer*).
-  1.  Look for an option called **Intel VT-x** (*for **Intel***) or *AMD-V* (*for **AMD***) and enable it.
-  1.  Save your changes and exit the `BIOS/UEFI` (*usually* by pressing `F10` and confirming).
+  1.  Restart your computer and press the relevant **BIOS/UEFI** interface key.
+  1.  During startup, press the **BIOS/UEFI** interface key (typically [`Delete`][Delete], [`F2`][F2], [`F10`][F10], or [`F1`][F1], depending on your motherboard/brand).
+  1.  Once in the **BIOS/UEFI** interface, navigate to the **Advanced or CPU Configuration** settings (*this varies by manufacturer*).
+  1.  Look for an option called **Intel VT-x** (*for **Intel***) or **AMD-V** (*for **AMD***) and enable it.
+  1.  Save your changes and exit the **BIOS/UEFI** interface (*usually* by pressing `F10` and confirming).
 
       > <sub>After rebooting, virtualization will be enabled.</sub>
 
   [Delete]: # "Used by 𝗔𝗦𝗨𝗦, 𝗠𝗦𝗜, 𝗚𝗶𝗴𝗮𝗯𝘆𝘁𝗲, and 𝗔𝗰𝗲𝗿 (𝑜𝑐𝑐𝑎𝑠𝑖𝑜𝑛𝑎𝑙𝑙𝑦)."
   [F2]:     # "Commonly used by 𝗔𝗰𝗲𝗿, 𝗔𝗦𝗨𝗦 (pre-built systems), 𝗗𝗲𝗹𝗹, 𝗟𝗲𝗻𝗼𝘃𝗼 (𝑙𝑎𝑝𝑡𝑜𝑝𝑠), 𝗧𝗼𝘀𝗵𝗶𝗯𝗮, and 𝗦𝗮𝗺𝘀𝘂𝗻𝗴."
-  [F10]:    # "Used by 𝗛𝗣 for direct 𝙱𝙸𝙾𝚂/𝚄𝙴𝙵𝙸 access (𝙴𝚜𝚌 opens the startup menu)."
-  [F1]:     # "Used by 𝗟𝗲𝗻𝗼𝘃𝗼 for direct 𝙱𝙸𝙾𝚂/𝚄𝙴𝙵𝙸 access on 𝑑𝑒𝑠𝑘𝑡𝑜𝑝𝑠."
+  [F10]:    # "Used by 𝗛𝗣 for direct 𝗕𝗜𝗢𝗦/𝗨𝗘𝗙𝗜 interface access (𝙴𝚜𝚌 opens the startup menu)."
+  [F1]:     # "Used by 𝗟𝗲𝗻𝗼𝘃𝗼 for direct 𝗕𝗜𝗢𝗦/𝗨𝗘𝗙𝗜 interface access on 𝑑𝑒𝑠𝑘𝑡𝑜𝑝𝑠."
 
-  ### 2.  Activate [**Windows Subsystem for Linux (WSL)**](https://learn.microsoft.com/en-us/windows/wsl/) [*Windows only*]
+  ### 2.  Activate [*Windows Subsystem for Linux* (*WSL*)](https://learn.microsoft.com/en-us/windows/wsl/) [*Windows only*]
 
   **WSL** enables the feature that allows [**Linux**](https://www.linux.org/) to run on [**Windows**](https://www.microsoft.com/).<br>
   You'll need a [**Linux** distribution](https://distrowatch.com/) to access the command line, where the [kernel](https://en.wikipedia.org/wiki/Kernel_(operating_system)) (the operating system's core) operates.<br>
 
-  To check if you have any **Linux WSL** distributions installed, follow these steps in **Windows Terminal** or **Command Prompt**:
+  1.  Open **Windows Terminal** (**PowerShell** or **Command Prompt**) <u>as administrator</u> (and leave it open for subsequent steps).
+  2.  Install **WSL**:
 
-  1.  Open **Windows Terminal** or **Command Prompt** <u>as administrator</u> (and leave it open for subsequent steps).
-  2.  Run the following command:
+      For this setup, *where only CLI access is needed*, [**Debian**](https://www.microsoft.com/store/productId/9MSVKQC78PK6?ocid=pdpshare) is a good lightweight option with standard features. [#](https://www.debian.org/)<br>
+      It's minimal, fast, and consumes fewer resources, perfect for just using **WSL** features without needing a full OS.
 
-      ```
-      wsl --list --verbose
-      ```
-
-      This will display a list of all installed **WSL** distributions along with their status and version (**WSL 1** or **WSL 2**).<br>
-      If no distributions are installed, it will show an empty list.
-
-  3.  Install **WSL**:
-
-      For this setup, *where only CLI access is needed*, [**Debian**](https://distrowatch.com/) is a good lightweight option with standard features.<br>
-      It's minimal, fast, and consumes fewer resources, perfect for just using WSL features without needing a full OS.
-
-      In the terminal, run the following command:
+      Run the following streamlined command: [#](https://learn.microsoft.com/en-us/windows/wsl/install-manual)
 
       ```
       wsl --install --distribution Debian
@@ -55,20 +45,7 @@
 
       > <sub>At the end of this step, you'll be prompted to create your **UNIX** user.</sub>
 
-  4.  Set defaults:
-      -   **WSL** version
-
-          WSL (Windows Subsystem for Linux) is the infrastructure that allows you to run Linux binaries directly on Windows.<br>
-          WSL 2 is a more advanced version of WSL, providing better performance and compatibility with Linux applications.<br>
-
-          WSL 1: Translates Linux system calls into Windows system calls.<br>
-          WSL 2: Runs a real Linux kernel in a lightweight VM on Windows (with better performance and compatibility).
-
-          ```
-          wsl --set-default-version 2
-          ```
-
-          > <sub>Since **Windows 10, version 2004**, and **Windows 11**, **WSL2** has become the default version when you install **WSL**, but we'll still run the `--set-default-version 2` command just as a precaution.</sub>
+  3.  Set default distribution for **WSL**:
 
       -   **WSL** integration
 
@@ -80,6 +57,44 @@
 
           > <sub>This ensures that Docker Desktop does not override the default distro with its own.
           [#](https://stackoverflow.com/questions/76817989/3wsl-358-error-createprocessparsecommon789-failed-to-translate-z/77000249#77000249)</sub>
+
+  <br>
+  <details>
+    <summary>
+      4.  <b>WSL</b> version [<em>REFERENCE</em>]
+    </summary>
+    <br>
+
+  **Windows Subsystem for Linux** (**WSL**) provides the infrastructure to run **Linux** binaries directly on **Windows**.<br>
+
+  > <sub>**WSL 1**: Translates **Linux** system calls into **Windows** system calls.</sub><br>
+  > <sub>**WSL 2**: Runs a full **Linux** kernel in a lightweight virtual machine (offering improved performance and compatibility).</sub>
+
+  -   To check which versions are installed, run:
+
+      ```
+      wsl --list --verbose
+      ```
+
+      > <sub>This will display all installed **WSL** distributions along with their status and version (**WSL 1** or **WSL 2**).</sub><br>
+      > <sub>If no distributions are installed, the list will be empty.</sub>
+
+  -   Convert an existing installation to **WSL 2**:
+
+      ```
+      wsl --set-version <distribution> 2
+      ```
+
+  -   Default future installations to **WSL 2**:
+
+      ```
+      wsl --set-default-version 2
+      ```
+
+      > <sub>Since **Windows 10 version 2004**, and **Windows 11**, **WSL 2** is the default version for new installations.</sub>
+
+  <br>
+  </details>
 
   <details>
     <summary>
