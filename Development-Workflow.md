@@ -374,38 +374,38 @@
         <br>
 
         ```
-        # PHP—`Apache` environment image
+        # Base image for the PHP and Apache environment
         FROM php:8.3-apache
 
-        # Setting the `workdir` for `Apache`
+        # Set the working directory for Apache
         WORKDIR /var/www/html
 
-        # Update and install additional libraries
+        # Update package lists and install required libraries for system utilities
         RUN apt update -y && \
             apt install -y libicu-dev unzip zip curl ca-certificates build-essential software-properties-common gnupg && \
             apt clean && \
             rm -rf /var/lib/apt/lists/*
 
-        # Install Node.js, npm, and pnpm from NodeSource (official repo for latest versions)
+        # Install Node.js, npm, and pnpm from NodeSource for the latest versions
         RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - && \
             apt install -y nodejs npm && \
             npm install -g pnpm && \
             rm -rf /var/lib/apt/lists/*
 
-        # Install PHP libraries
+        # Install PHP extensions for database and internationalization support
         RUN docker-php-ext-install gettext intl pdo_mysql mysqli && \
             docker-php-ext-enable mysqli
 
-        # Install composer
+        # Copy Composer from its latest version image
         COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-        # Set environment for Sass path
+        # Add Sass to the environment path for easy access
         ENV PATH=$PATH:/usr/local/dart-sass
 
-        # Enable Apache mod_rewrite
+        # Enable Apache's `mod_rewrite` module for URL rewriting
         RUN a2enmod rewrite
 
-        # Install Sass
+        # Install Sass for CSS preprocessing
         WORKDIR /usr/local
         ARG SASS_VERSION=1.74.1
         ARG SASS_URL="https://github.com/sass/dart-sass/releases/download/${SASS_VERSION}/dart-sass-${SASS_VERSION}-linux-x64.tar.gz"
@@ -413,10 +413,10 @@
             tar -xzf dart-sass-${SASS_VERSION}-linux-x64.tar.gz && \
             rm -rf dart-sass-${SASS_VERSION}-linux-x64.tar.gz
 
-        # Add SASS to the environment path
+        # Add Sass to the environment path again to ensure it's properly set
         ENV PATH=$PATH:/usr/local/dart-sass
 
-        # Reset the workdir
+        # Reset the working directory back to the default
         WORKDIR /var/www/html
         ```
       </details>
