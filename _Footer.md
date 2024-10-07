@@ -1,4 +1,4 @@
--   [Commits](https://github.com/g-silveri/ref-notes/wiki/Guidelines-for-Formatting-Commits)
+-   [Guidelines for Formatting Commits](https://github.com/g-silveri/ref-notes/wiki/Guidelines-for-Formatting-Commits)
 -   [GitHub](https://github.com/g-silveri/ref-notes/wiki/GitHub)
 -   [Markdown](https://github.com/g-silveri/ref-notes/wiki/Markdown)
 -   [Naming, Attribute and Formatting Conventions](https://github.com/g-silveri/ref-notes/wiki/Naming,-Attribute-and-Formatting-Conventions)
