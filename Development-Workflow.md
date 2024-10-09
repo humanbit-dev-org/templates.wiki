@@ -291,37 +291,23 @@
   [#](https://hots.dev/setup-wsl-and-docker-on-windows/) · 
   [#](https://docker-docs.uclv.cu/docker-for-windows/wsl/)
 
-  Passaggi tecnici e installazioni:  
-  Ambiente di sviluppo
-
-  Per sviluppare i progetti, ottenendo il massimo da github e dal versionamento, è necessario lavorare su un ambiente di sviluppo condiviso, indipendente dalla macchina con cui lavoriamo. Non è possibile (e nemmeno consigliato) lavorare direttamente sui nostri server linode, e questo per due motivi principali:
-
-  facendo così non avremmo la possibilità di lavorare contemporaneamente sullo stesso file;
-  questo approccio significherebbe lavorare direttamente in produzione, o comunque bypassando github, e non è ciò che vogliamo;
-
-  Per ottenere questo flusso, anche considerando il panorama attuale e la necessità di utilizzare tecnologie innovative, abbiamo pensato di utilizzare docker.
-
   Cos'è docker? Dal sito ufficiale:
 
   "Docker is an open platform for developing, shipping, and running applications. Docker enables you to separate your applications from your infrastructure so you can deliver software quickly. With Docker, you can manage your infrastructure in the same ways you manage your applications. By taking advantage of Docker's methodologies for shipping, testing, and deploying code, you can significantly reduce the delay between writing code and running it in production."
 
   Quando si parla di docker, è fondamentale avere coscienza di che cosa sono le seguenti componenti:
 
-  Container -> A container is an isolated environment for your code. This means that a container has no knowledge of your operating system, or your files. It runs on the environment provided to you by Docker Desktop. Containers have everything that your code needs in order to run, down to a base operating system.
-  Image -> Same as a container, but not running. You can share images on Docker Hub or your organization, and then run a container based on the image.
+  Container -> A container is an isolated environment for your code. This means that a container has no knowledge of your operating system, or your files. It runs on the environment provided to you by Docker Desktop. Containers have everything that your code needs in order to run, down to a base operating system.<br>
+  Image -> Same as a container, but not running. You can share images on Docker Hub or your organization, and then run a container based on the image.<br>
   Volumes -> They are used to store and persist data, even after you delete a container.
 
   ##########################
 
-  Per creare i container, utilizziamo i seguenti file:
-
-  docker-compose.yml -> defines services, networks, and volumes for a multi-container docker application, allowing you to manage multiple containers as a single application
-  Dockerfile -> defines the instructions for building a Docker image, specifying the base image, enviroment setup and dependencies installation (which is our use case) and runtime configuration.
-
   Step by step
 
-  1.  Prima di utilizzare docker, per i sistemi windows è necessario installare e abilitare il sottositema WSL2, poiché verrè utilizzato da docker successivamente per la virtualizzazione.
-  2.  Fatto ciò, definiamo all'interno del file [`docker-compose.yml`](https://drive.google.com/file/d/1buYeS4CSI2Bzsi5m5nuRwUTHhgrBR_yD/view?usp=drive_link) i servizi che abbiamo intenzione di utilizzare.
+  1.  Prima di utilizzare docker, per i sistemi windows è necessario installare e abilitare il sottosistema WSL2, poiché verrè utilizzato da docker successivamente per la virtualizzazione (come visto nello step precedente).
+  2.  Bisogna creare una directory dove contenere le configurazioni e i dati dei container virtualizzati (è essenziale che `docker-compose.yml` e `Dockerfile` siano nella stessa directory). Per creare i container, utilizziamo i seguenti file:
+  3.  Fatto ciò, definiamo all'interno del file [`docker-compose.yml`](https://drive.google.com/file/d/1buYeS4CSI2Bzsi5m5nuRwUTHhgrBR_yD/view?usp=drive_link) i servizi che abbiamo intenzione di utilizzare.
 
       <details>
         <summary>
@@ -365,7 +351,7 @@
 
       > `docker-compose.yml` -> defines services, networks, and volumes for a multi-container docker application, allowing you to manage multiple containers as a single application.
 
-  3.  Come specificato prima, per il servizio `php-apache` utilizziamo [`Dockerfile`](https://drive.google.com/file/d/1J8UCHyKfUe_MORMjPuTXsysDpBpYgEe4/view?usp=drive_link) per aggiungere delle dipendenze e configurare corretamente il container.<br>
+  4.  Come specificato prima, per il servizio `php-apache` utilizziamo [`Dockerfile`](https://drive.google.com/file/d/1J8UCHyKfUe_MORMjPuTXsysDpBpYgEe4/view?usp=drive_link) per aggiungere delle dipendenze e configurare corretamente il container.<br>
 
       <details>
         <summary>
@@ -423,15 +409,33 @@
 
       > `Dockerfile` -> defines the instructions for building a Docker image, specifying the base image, environment setup and dependencies installation (which is our use case) and runtime configuration.
 
-      > > <sub>Facciamo un apt-update e installiamo le librerie libicu-dev, unzip, zip, curl, ca-certificates, build-essential, software-properties-common e gnupg</sub><br>
-      > > <sub>Installiamo nodejs e npm</sub><br>
-      > > <sub>Installiamo come pacchetto node globale prettier, per la formattazione dei file, con il relativo plugin per php, e il pacchetto onchange per renderlo automatico</sub><br>
-      > > <sub>Installiamo dei pacchetti Docker per php, gettext, intl, pdo_mysql per far funzionare correttamente MySQL con Laravel</sub><br>
-      > > <sub>Installiamo composer</sub><br>
-      > > <sub>Installiamo Sass</sub>
+  5.  Una volta definiti i file per costruire le immagini e i relativi container, si esegue il comando `docker-compose up -d`, dove -d sta per "detached", ovvero che funziona in background. Questo commando si deve eseguire sul terminale sulla directory sulla quale i file precedenti sono stati messi.
+      1.  Usare quel commando (`docker-compose up -d`) la prima volta.
+      2.  Per tutte le volte dopo la prima si può far partire il container direttamente dalla interfaccia di Docker Desktop.
+  6.  Passare al VS Code, cliccare l'estensione Remote Explorer (che tramite l'estensione Dev Containers mostrerà i container creati) e selezionare container di php-apache. Questo sarà utilizzato anche per lavorare sul codice.
+      -   Per operare all'interno di un container DAL TERMINALE basta usare il comando `docker exec -it {id_container} bash`, dove al posto di `{id_container}`, senza parentesi graffe, ci va l'id del container a cui si vuole accedere. [OPTIONAL]
 
-  4.  Una volta definiti i file, per costruire le immagini e i relativi container, si esegue il comando `docker-compose up -d`, dove -d sta per "detached", ovvero che funziona in background.
-  5.  Finite le operazioni di compose, il container sarà gia pronto per essere utilizzato, e per operare al suo interno basta usare il comando `docker exec -it {id_container} bash`, dove al posto di `{id_container}`, senza parentesi graffe, ci va l'id del container a cui si vuole accedere.
+  ### Database
+
+  <details>
+    <summary>
+      Global
+    </summary>
+
+  Menta.
+
+  <br>
+  </details>
+
+  <details>
+    <summary>
+      Local
+    </summary>
+
+  Body.
+
+  <br>
+  </details>
 
   <br>
 </details>
@@ -491,6 +495,13 @@
   <summary>
     <h3><em>Version Control</em></h3>
   </summary>
+
+  Per sviluppare i progetti, ottenendo il massimo da github e dal versionamento, è necessario lavorare su un ambiente di sviluppo condiviso, indipendente dalla macchina con cui lavoriamo. Non è possibile (e nemmeno consigliato) lavorare direttamente sui nostri server linode, e questo per due motivi principali:
+
+  facendo così non avremmo la possibilità di lavorare contemporaneamente sullo stesso file;
+  questo approccio significherebbe lavorare direttamente in produzione, o comunque bypassando github, e non è ciò che vogliamo;
+
+  Per ottenere questo flusso, anche considerando il panorama attuale e la necessità di utilizzare tecnologie innovative, abbiamo pensato di utilizzare docker.
 
   ### Start a new project
 
