@@ -454,7 +454,7 @@
       -   il comando "composer create-project laravel/laravel project_name"
       -   il clone repo, "git clone <nome-repo>", come specificato nella parte iniziale della documentazione
   2.  `composer install` nella root
-  3.  copy `.env` from [`progetti apperti`](https://drive.google.com/file/d/1lha9WB1R3hQXlfBRMkeuujK6zAkNjIeQ/view?usp=drive_link)
+  3.  copy `.env` from [`progetti aperti`](https://drive.google.com/file/d/1lha9WB1R3hQXlfBRMkeuujK6zAkNjIeQ/view?usp=drive_link)
   4.  `php artisan key:generate`
   5.  Poi `php artisan migrate` per creare le tabelle nel db.
   6.  Infine `php artisan db:seed` per effettuare il seed all'interno del db, in modo da popolarlo con dati fittizzi. [*OPTIONAL*]
