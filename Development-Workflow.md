@@ -412,7 +412,7 @@
   5.  Una volta definiti i file per costruire le immagini e i relativi container, si esegue il comando `docker-compose up -d`, dove -d sta per "detached", ovvero che funziona in background. Questo commando si deve eseguire sul terminale sulla directory sulla quale i file precedenti sono stati messi.
       1.  Usare quel commando (`docker-compose up -d`) la prima volta.
       2.  Per tutte le volte dopo la prima si può far partire il container direttamente dalla interfaccia di Docker Desktop.
-  6.  Passare al VS Code, cliccare l'estensione Remote Explorer (che tramite l'estensione Dev Containers mostrerà i container creati) e selezionare container di php-apache. Questo sarà utilizzato anche per lavorare sul codice.
+  6.  Passare a VS Code, aprire l'estensione Remote Explorer a sinistra (che tramite l'estensione Dev Containers mostrerà i container creati) e selezionare container di php-apache. Questo sarà utilizzato anche per lavorare sul codice.
       -   Per operare all'interno di un container DAL TERMINALE basta usare il comando `docker exec -it {id_container} bash`, dove al posto di `{id_container}`, senza parentesi graffe, ci va l'id del container a cui si vuole accedere. [OPTIONAL]
 
   ### Database
@@ -421,18 +421,115 @@
     <summary>
       Global
     </summary>
+    <br>
 
-  Menta.
+  All the following operations are run only once PER SERVER.
+
+  1.  Abilitare la conessione al database da qualsiasi IP: [#](https://www.digitalocean.com/community/tutorials/how-to-allow-remote-access-to-mysql)
+      -   Aprire il file `mysqld.cnf` (o dal server  del database [E NON IL CONTAINER], o via `sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf`) e cambiare `bind-address` with EITHER ONE of the three following values:
+      ```
+      bind-address            = *
+      bind-address            = ::
+      bind-address            = 0.0.0.0
+      ```
+
+  2.  Creare un'utenza MySQL `'webuser'@'%'` (che vuol dire che c'è un'utenza webuser di cui non viene specificato l'host):
+  [#] (https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql)
+      1.  Per entrare all'interno di MySQL come root con la password dell'OS:
+
+      ```
+      sudo mysql
+      ```
+
+      2.  Per entrare all'interno di MySQL come root con la password di MySQL:
+
+      ```
+      mysql -u root -p
+      ```
+
+      3.  Commando per creare utenza con la password:
+
+      ```
+      CREATE USER 'webuser'@'%' IDENTIFIED BY '<password>';
+      ```
+
+      > Where "<password>" stands for the actual password you'd like to use.
+
+  All the following operations are run only once PER PROJECT.
+
+  1.  Creare il database con codifica UTF-8:
+
+  ```
+  CREATE DATABASE <database-name> CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci
+  ```
+
+  > Where <database-name> stands for the actual database name.
+
+  2.  Dare all'utenza creata i privilegi per operare sul database:
+
+  ```
+  GRANT ALL PRIVILEGES ON <database-name>.* TO 'webuser'@'%';
+  ```
+
+  3.  Refresh all privileges:
+
+  ```
+  FLUSH PRIVILEGES;
+  ```
 
   <br>
   </details>
 
   <details>
     <summary>
-      Local
+      Local [*OPTIONAL*]
     </summary>
+    <br>
 
-  Body.
+  All the following operations are run only once PER PROJECT.
+
+  1.  Passare a VS Code, aprire l'estensione Remote Explorer a sinistra (che tramite l'estensione Dev Containers mostrerà i container creati) e selezionare container di "db". Questo sarà utilizzato anche per lavorare sul codice.
+      -   Per operare all'interno di un container DAL TERMINALE basta usare il comando `docker exec -it {id_container} bash`, dove al posto di `{id_container}`, senza parentesi graffe, ci va l'id del container a cui si vuole accedere. [OPTIONAL]
+
+  1.  Per entrare all'interno di MySQL come root con la password dell'OS: (DA TESTARE)
+
+  ```
+  sudo mysql
+  ```
+
+  2.  Per entrare all'interno di MySQL come root con la password di MySQL:
+
+  ```
+  mysql -u root -p
+  ```
+
+  3.  Commando per creare utenza con la password:
+
+  ```
+  CREATE USER 'webuser'@'localhost' IDENTIFIED BY '<password>';
+  ```
+
+  > Where "<password>" stands for the actual password you'd like to use.
+
+  1.  Creare il database con codifica UTF-8:
+
+  ```
+  CREATE DATABASE <database-name> CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci
+  ```
+
+  > Where <database-name> stands for the actual database name.
+
+  2.  Dare all'utenza creata i privilegi per operare sul database:
+
+  ```
+  GRANT ALL PRIVILEGES ON <database-name>.* TO 'webuser'@'%';
+  ```
+
+  3.  Refresh all privileges:
+
+  ```
+  FLUSH PRIVILEGES;
+  ```
 
   <br>
   </details>
@@ -451,20 +548,50 @@
 
   A quel punto, dopo il clone, basterà eseguire il comando "composer install" per installare le dipendenze necessarie a laravel e inizializzare il progetto.
   Successivamente il comando "npm install" per installare le dipendenze di node.
-  Poi "cp .env.example .env" per copiare la configurazione di esempio e settare i parametri del db.
   Anche "php artisan key:generate" per generare le chiavi dell'applicazione.
 
+  X. FARE TUTTI I PROSSIMI STEP SUL TERMINAL DE VS CODE
+  Nota: quando si fa partire il terminal di php-apache da VS Code, si parte dalla directory var/www/html di default perché è stato impostato in questo modo sul `docker-compose.yml`:
+
+  ```
+  volumes:
+      - ./src:/var/www/html
+  ```
+
+  1.  Da root.
   1.  Da qui in poi è possibile inizializzare un progetto Laravel con:
-      -   il comando "composer create-project laravel/laravel project_name"
-      -   il clone repo, "git clone <nome-repo>", come specificato nella parte iniziale della documentazione
-  2.  `composer install` nella root
-  3.  copy `.env` from [`progetti aperti`](https://drive.google.com/file/d/1lha9WB1R3hQXlfBRMkeuujK6zAkNjIeQ/view?usp=drive_link)
+      -   Il comando `composer create-project laravel/laravel <project_name>` [SE VUOI PARTIRE DAL ZERO E NON DA UN CLONE DI GITHUB]
+      -   Il clone repo, "git clone <nome-repo>", come specificato nella parte iniziale della documentazione
+          1.  Go to the repo [templates](https://github.com/humanbit-dev-org/templates).
+          2.  Create a new project by clicking "Use this template" > "Create a new repository" (top right).
+          3.  Configuration/Settings:
+          -   Set it to "Private".
+          -   Under "Owner": "humanbit-dev-org".
+          -   Leave "Include all branches" unchecked.
+  2.  `composer install` nella root [che è il nome del progetto]
+  3.  copy `.env` from [`progetti aperti`](https://drive.google.com/file/d/1lha9WB1R3hQXlfBRMkeuujK6zAkNjIeQ/view?usp=drive_link) e lo incolli sulla root (nome del progetto).
+      -   Se vuoi utilizzare il db globale, va impostato come host l'IP del server.
+      -   Se vuoi utilizzare il db locale, va impostato come host il nome del container (nel nostro caso è `db`).
+
+      ```
+      db:
+        container_name: db
+      ```
+
+  >  Poi "cp .env.example .env" per copiare la configurazione di esempio e settare i parametri del db.
+
   4.  `php artisan key:generate`
   5.  Poi `php artisan migrate` per creare le tabelle nel db.
   6.  Infine `php artisan db:seed` per effettuare il seed all'interno del db, in modo da popolarlo con dati fittizzi. [*OPTIONAL*]
-  7.  `cd frontend/`
+  > Per i punti 5 e 6 è necessario fare delle considerazioni.<br>
+  > Queste operazioni vanno eseguite solo la prima volta all'installazione del progetto, e "n" volte per modifiche di Migrations, Factories, Seeders.<br>
+  >> DATABASE GLOBALE (va fatto da un solo componente del team)<br>
+  >> DATABASE LOCALE (va fatto per ogni componente del team)
+
+  7.  `cd frontend/` -> far sempre (ogni volta che parte il container)
   8.  `pnpm install`
-  9.  `pnpm dev`
+      -   If you encounter an error for lack of npm installation, resort to following command: `npm install -g pnpm`.
+  9.  `pnpm dev` -> far sempre (ogni volta che parte il container)
 
   ### Prettier
 
@@ -472,19 +599,28 @@
   Quindi forziamo il container a catturare gli eventi.<br>
   Copiare i file `.prettierignore` e `.prettierrc.json` nella directory del progetto, eseguire il comando `npm install --save-dev prettier onchange @prettier/plugin-php` e all'interno del `package.json` definire il seguente script `prettier-watch": "onchange \"**/*\" --poll 1000 -- prettier --write --ignore-unknown {{changed}}`, così da poter eseguire poi `pnpm run prettier-watch` per catturare le modifiche dei file e quindi eseguire la loro formattazione.
 
-  ### Utility commands (used after modifying configuration or route files)
+  ### Sass
+
+  ```
+  sass --watch assets/sass:assets/css --poll
+  ```
+
+  ### Install Backpack for Laravel (database utility)
+
+  Va fatto nella root.
+
+  1.  Since we are inside Docker, the application's port 80, internally, is already exposed on port 80, not port 8080 (which is used to access the container externally). We must therefore temporarily modify the `.env` file as follows: `APP_URL=http://localhost:80/templates/public`
+  2.  `composer require backpack/crud`
+  3.  `php artisan backpack:install` following the prompt.
+  4.  `chmod -R 775 storage/` and `chown -R www-data:www-data storage`
+  5.  We must revert the `.env` file as follows: `APP_URL=http://localhost:8080/templates/public`
+  5.  The admin panel will now be accessible here: `http://localhost:8080/templates/public/admin`
+
+  ### Utility commands (used after modifying configuration or route files) [*TROUBLESHOOTING*]
 
   1.  `php artisan cache:clear`
   2.  `php artisan route:clear`
   3.  `php artisan config:clear`
-
-  ### Install Backpack for Laravel (database utility)
-
-  1.  Since we are inside Docker, the application's port 80, internally, is already exposed on port 80, not port 8080 (which is used to access the container externally). We must therefore temporarily modify the `.env` file as follows: `APP_URL=http://localhost:80/templates/public`
-  2.  `composer require backpack/crud`
-  3.  `php artisan backpack:install` following the prompt
-  4.  `chmod -R 775 storage/` and `chown -R www-data:www-data storage`
-  5.  The admin panel will now be accessible here: `http://localhost:8080/templates/public/admin`
 
   <br>
 </details>
