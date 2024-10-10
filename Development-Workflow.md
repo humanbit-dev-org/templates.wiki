@@ -471,7 +471,7 @@
   GRANT ALL PRIVILEGES ON <database-name>.* TO 'webuser'@'%';
   ```
 
-  3.  Refresh all privileges:
+  3.  Refresh all privileges: [#](https://www.atlassian.com/data/admin/how-to-grant-all-privileges-on-a-database-in-mysql)
 
   ```
   FLUSH PRIVILEGES;
