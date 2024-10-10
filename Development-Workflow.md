@@ -434,7 +434,7 @@
       ```
 
   2.  Creare un'utenza MySQL `'webuser'@'%'` (che vuol dire che c'è un'utenza webuser di cui non viene specificato l'host):
-  [#] (https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql)
+  [#](https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql)
       1.  Per entrare all'interno di MySQL come root con la password dell'OS:
 
       ```
@@ -457,7 +457,7 @@
 
   All the following operations are run only once PER PROJECT.
 
-  1.  Creare il database con codifica UTF-8:
+  1.  Creare il database con codifica UTF-8: [#](https://dba.stackexchange.com/questions/76788/create-a-mysql-database-with-charset-utf-8/76789#76789)
 
   ```
   CREATE DATABASE <database-name> CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci
