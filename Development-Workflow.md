@@ -293,19 +293,19 @@ Bootstrap a boilerplate for new projects.
 
   Docker is a platform for building, shipping, and running applications in containers.
 
-  Key Concepts:
+  -   Key Concepts:
 
-  -   Containers: Lightweight, isolated environments that include everything needed to run an app.
-  -   Images: Read-only templates used to create containers. They can be shared via **Docker Hub**.
-  -   Volumes: Store persistent data that remains even after a container is deleted.
+      -   Containers: Lightweight, isolated environments that include everything needed to run an app.
+      -   Images: Read-only templates used to create containers. They can be shared via **Docker Hub**.
+      -   Volumes: Store persistent data that remains even after a container is deleted.
 
-  Docker Hub:
+  -   Docker Hub:
 
-  A public repository for storing and sharing Docker images. Free accounts have limitations (e.g., 1 private repo, 100 GB storage, pull rate limits).
+      A public repository for storing and sharing Docker images. Free accounts have limitations (e.g., 1 private repo, 100 GB storage, pull rate limits).
 
   <details>
     <summary>
-      <b>Pushing to Docker Hub (Tutorial):</b>
+  ●•   Docker Hub
     </summary>
     <br>
 
@@ -348,10 +348,11 @@ Bootstrap a boilerplate for new projects.
   <br>
   </details>
 
-  ### Limits:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A public repository for storing and sharing Docker images. Free accounts have limitations (e.g., 1 private repo, 100 GB storage, pull rate limits).
 
-  -   No fixed container limit, but resource use depends on your system (CPU, RAM).
-  -   Docker's free tier limits anonymous image pulls to 100 every 6 hours.
+  -   Limits:
+      -   No fixed container limit, but resource use depends on your system (CPU, RAM).
+      -   Docker's free tier limits anonymous image pulls to 100 every 6 hours.
 
   When you run docker-compose.yml, each service (like `php-apache`, `db`, `phpmyadmin`) is started as an individual container, and they are grouped under a label based on the folder name where `docker-compose.yml` is located.
 
