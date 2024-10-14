@@ -291,17 +291,69 @@ Bootstrap a boilerplate for new projects.
   [#](https://hots.dev/setup-wsl-and-docker-on-windows/) · 
   [#](https://docker-docs.uclv.cu/docker-for-windows/wsl/)
 
-  Cos'è docker? Dal sito ufficiale:
+  Docker is a platform for building, shipping, and running applications in containers.
 
-  "Docker is an open platform for developing, shipping, and running applications. Docker enables you to separate your applications from your infrastructure so you can deliver software quickly. With Docker, you can manage your infrastructure in the same ways you manage your applications. By taking advantage of Docker's methodologies for shipping, testing, and deploying code, you can significantly reduce the delay between writing code and running it in production."
+  Key Concepts:
 
-  Quando si parla di docker, è fondamentale avere coscienza di che cosa sono le seguenti componenti:
+  -   Containers: Lightweight, isolated environments that include everything needed to run an app.
+  -   Images: Read-only templates used to create containers. They can be shared via **Docker Hub**.
+  -   Volumes: Store persistent data that remains even after a container is deleted.
 
-  Container -> A container is an isolated environment for your code. This means that a container has no knowledge of your operating system, or your files. It runs on the environment provided to you by Docker Desktop. Containers have everything that your code needs in order to run, down to a base operating system.<br>
-  Image -> Same as a container, but not running. You can share images on Docker Hub or your organization, and then run a container based on the image.<br>
-  Volumes -> They are used to store and persist data, even after you delete a container.
+  Docker Hub:
 
-  ##########################
+  A public repository for storing and sharing Docker images. Free accounts have limitations (e.g., 1 private repo, 100 GB storage, pull rate limits).
+
+  <details>
+    <summary>
+      <b>Pushing to Docker Hub (Tutorial):</b>
+    </summary>
+    <br>
+
+  This process doesn't involve a GUI on the **Docker Hub** interface; it's all done via the terminal.
+
+  1.  Log in to **Docker Hub** from the terminal:
+
+      ```
+      docker login
+      ```
+
+      > <sub>Enter your Docker Hub username and password when prompted.</sub>
+
+  2.  Tag your image with your Docker Hub username:
+
+      ```
+      docker tag <image-name> <your-dockerhub-username>/<repository-name>:<tag>
+      ```
+
+      Example:
+
+      ```
+      docker tag my-app:latest yourusername/my-app:latest
+      ```
+
+  3.  Push the image to Docker Hub:
+
+      ```
+      docker push <your-dockerhub-username>/<repository-name>:<tag>
+      ```
+
+      Example:
+
+      ```
+      docker push yourusername/my-app:latest
+      ```
+
+  Your image will now be available on **Docker Hub** under your account.
+
+  <br>
+  </details>
+
+  ### Limits:
+
+  -   No fixed container limit, but resource use depends on your system (CPU, RAM).
+  -   Docker's free tier limits anonymous image pulls to 100 every 6 hours.
+
+  When you run docker-compose.yml, each service (like `php-apache`, `db`, `phpmyadmin`) is started as an individual container, and they are grouped under a label based on the folder name where `docker-compose.yml` is located.
 
   ### Step by step
 
