@@ -303,7 +303,7 @@ Bootstrap a boilerplate for new projects.
 
   ##########################
 
-  Step by step
+  ### Step by step
 
   1.  Prima di utilizzare docker, per i sistemi windows è necessario installare e abilitare il sottosistema WSL2, poiché verrè utilizzato da docker successivamente per la virtualizzazione (come visto nello step precedente).
   2.  Bisogna creare una directory dove contenere le configurazioni e i dati dei container virtualizzati (è essenziale che `docker-compose.yml` e `Dockerfile` siano nella stessa directory). Per creare i container, utilizziamo i seguenti file:
@@ -430,10 +430,11 @@ Bootstrap a boilerplate for new projects.
 
   5.  Once the files for building the images and containers are defined, run the command `docker-compose up -d`. The `-d` stands for "detached," meaning it runs in the background. This command should be executed in the terminal from the directory where the previous files were placed.
       1.  Use this command (`docker-compose up -d`) the first time.
-      2.  For subsequent runs, you can start the container directly from the Docker Desktop interface.
+      2.  For subsequent runs, you can start the container directly from the **Docker Desktop** interface.
   
-  6.  Switch to VS Code, open the Remote Explorer extension on the left (using the Dev Containers extension, which shows the created containers), and select the `php-apache` container. This will be used for working on the code.
-      -   To operate inside a container FROM THE TERMINAL, use the command `docker exec -it {container_id} bash`, where you replace `{container_id}` (without braces) with the ID of the container you want to access. [*OPTIONAL*]
+  6.  Switch to **VS Code**, open the **Remote Explorer** extension on the left (using the **Dev Containers** extension, which shows the created containers), and select the `php-apache` container. This will be used for working on the code.
+      -   To operate inside a container *from the CLI*, use the command `docker exec -it {container_id} bash`. [*OPTIONAL*]
+          > <sub>Replace `{container_id}` with the ID of the container you want to access.</sub>
 
   <br>
 
@@ -499,7 +500,7 @@ Bootstrap a boilerplate for new projects.
       GRANT ALL PRIVILEGES ON <database-name>.* TO 'webuser'@'%';
       ```
 
-      > <sub>Replace `<database-name>` with the name you chose on the previous step.</sub>
+      > <sub>Replace `<database-name>` with the name you set on the previous step.</sub>
 
   5.  Refresh privileges: [#](https://www.atlassian.com/data/admin/how-to-grant-all-privileges-on-a-database-in-mysql)
 
@@ -514,7 +515,7 @@ Bootstrap a boilerplate for new projects.
       EXIT;
       ```
 
-      > This closes the connection and completes the process.
+      > <sub>This closes the connection and completes the process.</sub>
 
   <br>
   </details>
@@ -528,9 +529,10 @@ Bootstrap a boilerplate for new projects.
   **All of the following operations are run *only once* <u>per project</u>.**
 
   1.  Switch to **VS Code**, open the **Remote Explorer** extension on the left (using the **Dev Containers** extension, which shows the created containers), and select the "db" container. This will also be used for working on the code.
-      -   To operate inside a container FROM THE TERMINAL, use the command `docker exec -it {id_container} bash`, replacing `{id_container}` (without curly braces) with the ID of the container you want to access. [*OPTIONAL*]
+      -   To operate inside a container *from the terminal*, use the command `docker exec -it {container_id} bash`. [*OPTIONAL*]
+          > <sub>Replace `{container_id}` with the ID of the container you want to access.</sub>
 
-  2.  Log into **MySQL** as root using the OS password: (TO BE TESTED)
+  2.  Log into **MySQL** as root using the OS password: (TODO: TESTING)
 
       ```
       sudo mysql
@@ -564,7 +566,7 @@ Bootstrap a boilerplate for new projects.
       GRANT ALL PRIVILEGES ON <database-name>.* TO 'webuser'@'localhost';
       ```
 
-      > <sub>Replace `<database-name>` with the name you chose on the previous step.</sub>
+      > <sub>Replace `<database-name>` with the name you set on the previous step.</sub>
 
   7.  Refresh privileges:
 
@@ -579,7 +581,7 @@ Bootstrap a boilerplate for new projects.
       EXIT;
       ```
 
-      > This closes the connection and completes the process.
+      > <sub>This closes the connection and completes the process.</sub>
 
   <br>
   </details>
