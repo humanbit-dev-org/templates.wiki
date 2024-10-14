@@ -1,10 +1,10 @@
 # Creating a *Next.js* app with a *Laravel* backend API using Docker
 
-## Bootstrap a boilerplate for new projects
+Bootstrap a boilerplate for new projects.
 
 <details>
   <summary>
-    <h3><em>Setup</em></h3>
+    <h2>Setup</h2>
   </summary>
 
   ### 1.  Steps to Enable *Virtualization (VT-x/AMD-V)* in *BIOS/UEFI* [*macOS excluded*]
@@ -282,7 +282,7 @@
 
 <details>
   <summary>
-    <h3><em>Environment</em></h3>
+    <h2>Environment</h2>
   </summary>
 
   ### Configure Docker to run essential services, such as the web server and database
@@ -316,40 +316,58 @@
         <br>
 
         ```
-        version: '8.3' // versione di docker
+        version: '3.9'  # Optional, used for backward compatibility
+        ```
 
+        ```
         services:
-
           php-apache:
-              container_name: php-apache // nome del container
-              build: . // per questo servizio utilizziamo il file Dockerfile poiché abbiamo necessità di configurare librerie e pacchetti aggiuntivi
-              volumes:
-                  ./src:/var/www/html // andiamo a definire un volume che crea un collegamento tra la nostra directory src locale e la directory /var/www/html all'interno del container, in questo modo non perderemo i dati
-              ports:
-                  8080:80 // mettiamo in ascolto il servizio sulla porta 8080
+            container_name: php-apache  # Name of the container
+            build: .  # Build using the Dockerfile in the current directory
+            volumes:
+              - ./src:/var/www/html  # Map local `src` to `/var/www/html` in the container
+            ports:
+              - 8080:80  # Expose container port 80 on host port 8080
           db:
-              container_name: db
-              image: mysql:latest // andiamo a fare il pull dell'immagine ufficiale di mysql, con la direttiva latest in modo da avere quella più aggiornata
-              enviroment:
-                  MYSQL_ROOT_PASSWORD: *** // definiamo la password di root
-                  MYSQL_USER: webuser // creiamo l'utenza webuser a cui poi potremo successivamente assegnare i privilegi
-                  MYSQL_PASSWORD: *** // definiamo la password per l'utenza webuser
-              volumes:
-                  ./db-data:/var/lib/mysql
-          phpmyadmin:
-              container_name: phpmyadmin
-              image: phpmyadmin/phpmyadmin:latest
-              enviroment:
-                  PMA_HOST: db // definiamo l'host del servizio db (ovvero db)
-                  PMA_POST: 3306 // la porta utilizzata da db
-              ports:
-                  8079:80
-              depends_on:
-                  db // questo servizio dipende dal servizio db
+            container_name: db  # Name of the container
+            image: mysql:latest  # Use the latest MySQL image
+            environment:
+              MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}  # Set MySQL root password
+              MYSQL_USER: webuser  # Create MySQL user `webuser`
+              MYSQL_PASSWORD: ${MYSQL_PASSWORD}  # Password for `webuser`
+            volumes:
+              - ./db-data:/var/lib/mysql  # Persist database data
+            ports:
+              - 3306:3306  # Expose MySQL port
+          phpmyadmin_global:
+            container_name: phpmyadmin_global  # Name of the container
+            image: phpmyadmin/phpmyadmin:latest  # Use the latest phpMyAdmin image
+            platform: linux/amd64  # Specify platform architecture
+            environment:
+              PMA_HOST: ${PMA_HOST}  # Remote database host
+              PMA_USER: webuser  # Database user
+              PMA_PASSWORD: ${PMA_PASSWORD}  # Password for `webuser`
+              PMA_PORT: 3306  # Database port
+            ports:
+              - 8078:80  # Expose container port 80 on host port 8078
+          phpmyadmin_local:
+            container_name: phpmyadmin_local  # Name of the container
+            image: phpmyadmin/phpmyadmin:latest  # Use the latest phpMyAdmin image
+            platform: linux/amd64  # Specify platform architecture
+            environment:
+              PMA_HOST: db  # Connect to the `db` service
+              PMA_USER: webuser  # Database user
+              PMA_PASSWORD: ${PMA_PASSWORD}  # Password for `webuser`
+              PMA_PORT: 3306  # Database port
+            ports:
+              - 8079:80  # Expose container port 80 on host port 8079
+            depends_on:
+              - db  # This service depends on `db`
         ```
         </details>
 
-      > `docker-compose.yml` -> defines services, networks, and volumes for a multi-container docker application, allowing you to manage multiple containers as a single application.
+      > `docker-compose.yml` -> defines services, networks, and volumes for a multi-container docker application, allowing you to manage multiple containers as a single application.<br>
+      > <sub>**NOTE**: In [**YAML**](https://yaml.org/) files (like `docker-compose.yml`), a hyphen indicates an item in a list.</sub>
 
   4.  Come specificato prima, per il servizio `php-apache` utilizziamo [`Dockerfile`](https://drive.google.com/file/d/1J8UCHyKfUe_MORMjPuTXsysDpBpYgEe4/view?usp=drive_link) per aggiungere delle dipendenze e configurare corretamente il container.<br>
 
@@ -362,6 +380,7 @@
         ```
         # Base image for the PHP and Apache environment
         FROM php:8.3-apache
+        # FROM php:apache  # Use to always pull the latest Apache version
 
         # Set the working directory for Apache
         WORKDIR /var/www/html
@@ -399,7 +418,7 @@
             tar -xzf dart-sass-${SASS_VERSION}-linux-x64.tar.gz && \
             rm -rf dart-sass-${SASS_VERSION}-linux-x64.tar.gz
 
-        # Add Sass to the environment path again to ensure it's properly set
+        # Add Sass to the environment `PATH` again to ensure it's properly set
         ENV PATH=$PATH:/usr/local/dart-sass
 
         # Reset the working directory back to the default
@@ -409,11 +428,14 @@
 
       > `Dockerfile` -> defines the instructions for building a Docker image, specifying the base image, environment setup and dependencies installation (which is our use case) and runtime configuration.
 
-  5.  Una volta definiti i file per costruire le immagini e i relativi container, si esegue il comando `docker-compose up -d`, dove -d sta per "detached", ovvero che funziona in background. Questo commando si deve eseguire sul terminale sulla directory sulla quale i file precedenti sono stati messi.
-      1.  Usare quel commando (`docker-compose up -d`) la prima volta.
-      2.  Per tutte le volte dopo la prima si può far partire il container direttamente dalla interfaccia di Docker Desktop.
-  6.  Passare a VS Code, aprire l'estensione Remote Explorer a sinistra (che tramite l'estensione Dev Containers mostrerà i container creati) e selezionare container di php-apache. Questo sarà utilizzato anche per lavorare sul codice.
-      -   Per operare all'interno di un container DAL TERMINALE basta usare il comando `docker exec -it {id_container} bash`, dove al posto di `{id_container}`, senza parentesi graffe, ci va l'id del container a cui si vuole accedere. [OPTIONAL]
+  5.  Once the files for building the images and containers are defined, run the command `docker-compose up -d`. The `-d` stands for "detached," meaning it runs in the background. This command should be executed in the terminal from the directory where the previous files were placed.
+      1.  Use this command (`docker-compose up -d`) the first time.
+      2.  For subsequent runs, you can start the container directly from the Docker Desktop interface.
+  
+  6.  Switch to VS Code, open the Remote Explorer extension on the left (using the Dev Containers extension, which shows the created containers), and select the `php-apache` container. This will be used for working on the code.
+      -   To operate inside a container FROM THE TERMINAL, use the command `docker exec -it {container_id} bash`, where you replace `{container_id}` (without braces) with the ID of the container you want to access. [*OPTIONAL*]
+
+  <br>
 
   ### Database
 
@@ -423,113 +445,119 @@
     </summary>
     <br>
 
-  All the following operations are run only once PER SERVER.
+  **All of the following operations are run *only once* <u>per server</u>.**
 
-  1.  Abilitare la conessione al database da qualsiasi IP: [#](https://www.digitalocean.com/community/tutorials/how-to-allow-remote-access-to-mysql)
-      -   Aprire il file `mysqld.cnf` (o dal server  del database [E NON IL CONTAINER], o via `sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf`) e cambiare `bind-address` with EITHER ONE of the three following values:
+  1.  Enable database connection from any IP: [#](https://www.digitalocean.com/community/tutorials/how-to-allow-remote-access-to-mysql)
+      -   Open the `mysqld.cnf` file (either on the database server [NOT THE CONTAINER], or with `sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf`) and set `bind-address` to one of the following:
+
+          ```
+          bind-address            = *
+          ```
+
+          ```
+          bind-address            = ::
+          ```
+
+          ```
+          bind-address            = 0.0.0.0
+          ```
+
+  2.  Create a MySQL user `'webuser'@'%'` (indicating a webuser account with no specified host): [#](https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql)
+      1.  Log into MySQL as root using the OS password:
+
+          ```
+          sudo mysql
+          ```
+
+      2.  Log into MySQL as root using the MySQL password:
+
+          ```
+          mysql -u root -p
+          ```
+
+      3.  Create the user with a password:
+
+          ```
+          CREATE USER 'webuser'@'%' IDENTIFIED BY '<password>';
+          ```
+
+          > <sub>Replace `<password>` with the desired password.</sub>
+
+  **All of the following operations are run *only once* <u>per project</u>.**
+
+  3.  Create the database with UTF-8 encoding: [#](https://dba.stackexchange.com/questions/76788/create-a-mysql-database-with-charset-utf-8/76789#76789)
+
       ```
-      bind-address            = *
-      bind-address            = ::
-      bind-address            = 0.0.0.0
+      CREATE DATABASE <database-name> CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
       ```
 
-  2.  Creare un'utenza MySQL `'webuser'@'%'` (che vuol dire che c'è un'utenza webuser di cui non viene specificato l'host):
-  [#](https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql)
-      1.  Per entrare all'interno di MySQL come root con la password dell'OS:
+      > <sub>Replace `<database-name>` with the actual database name.</sub>
+
+  4.  Grant the user privileges to operate on the database:
 
       ```
-      sudo mysql
+      GRANT ALL PRIVILEGES ON <database-name>.* TO 'webuser'@'%';
       ```
 
-      2.  Per entrare all'interno di MySQL come root con la password di MySQL:
+  5.  Refresh privileges: [#](https://www.atlassian.com/data/admin/how-to-grant-all-privileges-on-a-database-in-mysql)
 
       ```
-      mysql -u root -p
+      FLUSH PRIVILEGES;
       ```
-
-      3.  Commando per creare utenza con la password:
-
-      ```
-      CREATE USER 'webuser'@'%' IDENTIFIED BY '<password>';
-      ```
-
-      > Where "<password>" stands for the actual password you'd like to use.
-
-  All the following operations are run only once PER PROJECT.
-
-  1.  Creare il database con codifica UTF-8: [#](https://dba.stackexchange.com/questions/76788/create-a-mysql-database-with-charset-utf-8/76789#76789)
-
-  ```
-  CREATE DATABASE <database-name> CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci
-  ```
-
-  > Where <database-name> stands for the actual database name.
-
-  2.  Dare all'utenza creata i privilegi per operare sul database:
-
-  ```
-  GRANT ALL PRIVILEGES ON <database-name>.* TO 'webuser'@'%';
-  ```
-
-  3.  Refresh all privileges: [#](https://www.atlassian.com/data/admin/how-to-grant-all-privileges-on-a-database-in-mysql)
-
-  ```
-  FLUSH PRIVILEGES;
-  ```
 
   <br>
   </details>
 
   <details>
     <summary>
-      Local [*OPTIONAL*]
+      Local [<i>OPTIONAL</i>]
     </summary>
     <br>
 
-  All the following operations are run only once PER PROJECT.
+  **All of the following operations are run *only once* <u>per project</u>.**
 
-  1.  Passare a VS Code, aprire l'estensione Remote Explorer a sinistra (che tramite l'estensione Dev Containers mostrerà i container creati) e selezionare container di "db". Questo sarà utilizzato anche per lavorare sul codice.
-      -   Per operare all'interno di un container DAL TERMINALE basta usare il comando `docker exec -it {id_container} bash`, dove al posto di `{id_container}`, senza parentesi graffe, ci va l'id del container a cui si vuole accedere. [OPTIONAL]
+  1.  Switch to **VS Code**, open the **Remote Explorer** extension on the left (using the **Dev Containers** extension, which shows the created containers), and select the "db" container. This will also be used for working on the code.
+      -   To operate inside a container FROM THE TERMINAL, use the command `docker exec -it {id_container} bash`, replacing `{id_container}` (without curly braces) with the ID of the container you want to access. [*OPTIONAL*]
 
-  1.  Per entrare all'interno di MySQL come root con la password dell'OS: (DA TESTARE)
+  2.  Log into *MySQL* as root using the OS password: (TO BE TESTED)
 
-  ```
-  sudo mysql
-  ```
+      ```
+      sudo mysql
+      ```
 
-  2.  Per entrare all'interno di MySQL come root con la password di MySQL:
+  3.  Log into *MySQL* as root using the *MySQL* password:
 
-  ```
-  mysql -u root -p
-  ```
+      ```
+      mysql -u root -p
+      ```
 
-  3.  Commando per creare utenza con la password:
+  4.  Create a user with a password:
 
-  ```
-  CREATE USER 'webuser'@'localhost' IDENTIFIED BY '<password>';
-  ```
+      ```
+      CREATE USER 'webuser'@'localhost' IDENTIFIED BY '<password>';
+      ```
 
-  > Where "<password>" stands for the actual password you'd like to use.
+      > <sub>Replace `<password>` with the desired password.</sub>
 
-  1.  Creare il database con codifica UTF-8:
+  5.  Create the database with *UTF-8* encoding:
 
-  ```
-  CREATE DATABASE <database-name> CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci
-  ```
+      ```
+      CREATE DATABASE <database-name> CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+      ```
 
-  > Where <database-name> stands for the actual database name.
+      > <sub>Replace `<database-name>` with the actual database name.</sub>
 
-  2.  Dare all'utenza creata i privilegi per operare sul database:
+  6.  Grant the user privileges to operate on the database:
 
-  ```
-  GRANT ALL PRIVILEGES ON <database-name>.* TO 'webuser'@'%';
-  ```
+      ```
+      GRANT ALL PRIVILEGES ON <database-name>.* TO 'webuser'@'localhost';
+      ```
 
-  3.  Refresh all privileges:
+  7.  Refresh privileges:
 
-  ```
-  FLUSH PRIVILEGES;
-  ```
+      ```
+      FLUSH PRIVILEGES;
+      ```
 
   <br>
   </details>
@@ -541,7 +569,7 @@
 
 <details>
   <summary>
-    <h3><em>Application</em></h3>
+    <h2>Application</h2>
   </summary>
 
   ### Install dependencies, configure environment variables, and initialize the **Next.js** frontend
@@ -629,7 +657,7 @@
 
 <details>
   <summary>
-    <h3><em>Version Control</em></h3>
+    <h2>Version Control</h2>
   </summary>
 
   Per sviluppare i progetti, ottenendo il massimo da github e dal versionamento, è necessario lavorare su un ambiente di sviluppo condiviso, indipendente dalla macchina con cui lavoriamo. Non è possibile (e nemmeno consigliato) lavorare direttamente sui nostri server linode, e questo per due motivi principali:
