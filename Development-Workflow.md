@@ -491,7 +491,7 @@ Bootstrap a boilerplate for new projects.
       CREATE DATABASE <database-name> CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
       ```
 
-      > <sub>Replace `<database-name>` with the actual database name.</sub>
+      > <sub>Replace `<database-name>` with the actual database name (use lowercase with no spaces nor hyphens for best practice).</sub>
 
   4.  Grant the user privileges to operate on the database:
 
@@ -499,11 +499,22 @@ Bootstrap a boilerplate for new projects.
       GRANT ALL PRIVILEGES ON <database-name>.* TO 'webuser'@'%';
       ```
 
+      > <sub>Replace `<database-name>` with the name you chose on the previous step.</sub>
+
   5.  Refresh privileges: [#](https://www.atlassian.com/data/admin/how-to-grant-all-privileges-on-a-database-in-mysql)
 
       ```
       FLUSH PRIVILEGES;
       ```
+
+  6.  Exit **MySQL**:
+
+
+      ```
+      EXIT;
+      ```
+
+      > This closes the connection and completes the process.
 
   <br>
   </details>
@@ -519,13 +530,13 @@ Bootstrap a boilerplate for new projects.
   1.  Switch to **VS Code**, open the **Remote Explorer** extension on the left (using the **Dev Containers** extension, which shows the created containers), and select the "db" container. This will also be used for working on the code.
       -   To operate inside a container FROM THE TERMINAL, use the command `docker exec -it {id_container} bash`, replacing `{id_container}` (without curly braces) with the ID of the container you want to access. [*OPTIONAL*]
 
-  2.  Log into *MySQL* as root using the OS password: (TO BE TESTED)
+  2.  Log into **MySQL** as root using the OS password: (TO BE TESTED)
 
       ```
       sudo mysql
       ```
 
-  3.  Log into *MySQL* as root using the *MySQL* password:
+  3.  Log into **MySQL** as root using the **MySQL** password:
 
       ```
       mysql -u root -p
@@ -539,13 +550,13 @@ Bootstrap a boilerplate for new projects.
 
       > <sub>Replace `<password>` with the desired password.</sub>
 
-  5.  Create the database with *UTF-8* encoding:
+  5.  Create the database with **UTF-8** encoding:
 
       ```
       CREATE DATABASE <database-name> CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
       ```
 
-      > <sub>Replace `<database-name>` with the actual database name.</sub>
+      > <sub>Replace `<database-name>` with the actual database name (use lowercase with no spaces nor hyphens for best practice).</sub>
 
   6.  Grant the user privileges to operate on the database:
 
@@ -553,11 +564,22 @@ Bootstrap a boilerplate for new projects.
       GRANT ALL PRIVILEGES ON <database-name>.* TO 'webuser'@'localhost';
       ```
 
+      > <sub>Replace `<database-name>` with the name you chose on the previous step.</sub>
+
   7.  Refresh privileges:
 
       ```
       FLUSH PRIVILEGES;
       ```
+
+  8.  Exit **MySQL**:
+
+
+      ```
+      EXIT;
+      ```
+
+      > This closes the connection and completes the process.
 
   <br>
   </details>
