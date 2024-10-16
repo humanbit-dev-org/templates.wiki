@@ -291,21 +291,17 @@ Bootstrap a boilerplate for new projects.
   [#](https://hots.dev/setup-wsl-and-docker-on-windows/) · 
   [#](https://docker-docs.uclv.cu/docker-for-windows/wsl/)
 
-  Docker is a platform for building, shipping, and running applications in containers.
+  **Docker** is a platform for building, shipping, and running applications in containers.
 
-  -   Key Concepts:
+  -   **Key Concepts**:
 
-      -   Containers: Lightweight, isolated environments that include everything needed to run an app.
-      -   Images: Read-only templates used to create containers. They can be shared via **Docker Hub**.
-      -   Volumes: Store persistent data that remains even after a container is deleted.
-
-  -   Docker Hub:
-
-      A public repository for storing and sharing Docker images. Free accounts have limitations (e.g., 1 private repo, 100 GB storage, pull rate limits).
+      +   *Containers*: Lightweight, isolated environments that include everything needed to run an app.
+      +   *Images*: Read-only templates used to create containers. They can be shared via **Docker Hub**.
+      +   *Volumes*: Store persistent data that remains even after a container is deleted.
 
   <details>
     <summary>
-  ●•   Docker Hub
+      •&nbsp;&nbsp;<b>Docker Hub</b>:
     </summary>
     <br>
 
@@ -343,22 +339,23 @@ Bootstrap a boilerplate for new projects.
       docker push yourusername/my-app:latest
       ```
 
-  Your image will now be available on **Docker Hub** under your account.
+  > <sub>Your image will now be available on **Docker Hub** under your account.</sub>
 
   <br>
   </details>
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A public repository for storing and sharing Docker images. Free accounts have limitations (e.g., 1 private repo, 100 GB storage, pull rate limits).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9702;&nbsp;&nbsp;A public repository for storing and sharing Docker images. Free accounts have limitations (e.g., 1 private repo, 100 GB storage, pull rate limits).
 
-  -   Limits:
-      -   No fixed container limit, but resource use depends on your system (CPU, RAM).
-      -   Docker's free tier limits anonymous image pulls to 100 every 6 hours.
+  -   **Limits**:
 
-  When you run docker-compose.yml, each service (like `php-apache`, `db`, `phpmyadmin`) is started as an individual container, and they are grouped under a label based on the folder name where `docker-compose.yml` is located.
+      +   No fixed container limit, but resource use depends on your system (CPU, RAM).
+      +   Docker's free tier limits anonymous image pulls to 100 every 6 hours.
+
+  When you run `docker-compose.yml`, each *service* (such as `php-apache`, `db`, `phpmyadmin`) is started as an individual *container*, and they are grouped together under a label based on the folder name where `docker-compose.yml` is located.
 
   ### Step by step
 
-  1.  Prima di utilizzare docker, per i sistemi windows è necessario installare e abilitare il sottosistema WSL2, poiché verrè utilizzato da docker successivamente per la virtualizzazione (come visto nello step precedente).
+  1.  Before using Docker on Windows, install and enable **WSL2**, as Docker relies on it for virtualization (as explained in the [Setup](./Setup) section).
   2.  Bisogna creare una directory dove contenere le configurazioni e i dati dei container virtualizzati (è essenziale che `docker-compose.yml` e `Dockerfile` siano nella stessa directory). Per creare i container, utilizziamo i seguenti file:
   3.  Fatto ciò, definiamo all'interno del file [`docker-compose.yml`](https://drive.google.com/file/d/1buYeS4CSI2Bzsi5m5nuRwUTHhgrBR_yD/view?usp=drive_link) i servizi che abbiamo intenzione di utilizzare.
 
@@ -697,6 +694,7 @@ Bootstrap a boilerplate for new projects.
   8.  `pnpm install`
       -   If you encounter an error for lack of npm installation, resort to following command: `npm install -g pnpm`.
   9.  `pnpm dev` -> far sempre (ogni volta che parte il container)
+  10. Per installare pacchetti? New plugins? New libraries?
 
   ### Prettier
 
