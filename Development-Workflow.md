@@ -312,7 +312,9 @@ Bootstrap a boilerplate for new projects.
   [#](https://hots.dev/setup-wsl-and-docker-on-windows/) · 
   [#](https://docker-docs.uclv.cu/docker-for-windows/wsl/)
 
-  **Docker** is a platform for building, shipping, and running applications in containers.
+  ### Docker
+
+  **Docker** is a platform for building, shipping, and running applications in *containers*.
 
   -   **Key Concepts**:
 
@@ -320,13 +322,19 @@ Bootstrap a boilerplate for new projects.
       +   *Images*: Read-only templates used to create containers. They can be shared via **Docker Hub**.
       +   *Volumes*: Store persistent data that remains even after a container is deleted.
 
+  -   **Limits**:
+
+      +   No fixed container limit, but resource use depends on your system (CPU, RAM).
+      +   Docker's free tier limits anonymous image pulls to 100 every 6 hours.
+
   <details>
     <summary>
-      •&nbsp;&nbsp;<b>Docker Hub</b>:
+      <b>Docker Hub</b> is a public repository for storing and sharing Docker images.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Free accounts have limitations (e.g., 1 private repo, 100 GB storage, pull rate limits).
     </summary>
     <br>
 
-  This process doesn't involve a GUI on the **Docker Hub** interface; it's all done via the terminal.
+&nbsp;&nbsp;&nbsp;&nbsp;This process doesn't involve a GUI on the **Docker Hub** interface; it's all done via the terminal.
 
   1.  Log in to **Docker Hub** from the terminal:
 
@@ -360,23 +368,14 @@ Bootstrap a boilerplate for new projects.
       docker push yourusername/my-app:latest
       ```
 
-  > <sub>Your image will now be available on **Docker Hub** under your account.</sub>
+&nbsp;&nbsp;&nbsp;&nbsp;Your image will now be available on **Docker Hub** under your account.
 
   <br>
   </details>
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9702;&nbsp;&nbsp;A public repository for storing and sharing Docker images. Free accounts have limitations (e.g., 1 private repo, 100 GB storage, pull rate limits).
+  ### Configure Docker to run essential services
 
-  -   **Limits**:
-
-      +   No fixed container limit, but resource use depends on your system (CPU, RAM).
-      +   Docker's free tier limits anonymous image pulls to 100 every 6 hours.
-
-  When you run `docker-compose.yml`, each *service* (such as `php-apache`, `db`, `phpmyadmin`) is started as an individual *container*, and they are grouped together under a label based on the folder name where `docker-compose.yml` is located.
-
-  ### Configure Docker to run essential services, such as the web server and database
-
-  1.  Before using Docker on Windows, install and enable **WSL2**, as Docker relies on it for virtualization (as explained in the [Setup](./Setup) section).
+  1.  Before using **Docker** on **Windows**, install and enable **WSL2**, as **Docker** relies on it for virtualization (as explained in the [Setup](./Setup) section).
 
   2.  Create a directory to store configuration files and data for the virtualized containers, ensuring both `docker-compose.yml` and `Dockerfile` are placed in it, as these will be used to set up the containers.
 
@@ -388,11 +387,11 @@ Bootstrap a boilerplate for new projects.
 
         Next, define the services you intend to use within the [`docker-compose.yml`](https://drive.google.com/file/d/1buYeS4CSI2Bzsi5m5nuRwUTHhgrBR_yD/view?usp=drive_link) file.
 
-        ```
+        ```yaml
         version: '3.9'  # Optional, used for backward compatibility
         ```
 
-        ```
+        ```yaml
         services:
           php-apache:
             container_name: php-apache  # Name of the container
@@ -444,6 +443,9 @@ Bootstrap a boilerplate for new projects.
       <br>
       </details>
 
+      > <sub>When you run `docker-compose.yml`, each *service* (such as `php-apache`, `db`, `phpmyadmin`) is started as an individual *container*,<br>
+      and they are grouped together under a label based on the folder name where `docker-compose.yml` is located.</sub>
+
       <details>
         <summary>
           <code><b>Dockerfile</b></code>
@@ -452,7 +454,7 @@ Bootstrap a boilerplate for new projects.
 
         As previously mentioned, use the [`Dockerfile`](https://drive.google.com/file/d/1J8UCHyKfUe_MORMjPuTXsysDpBpYgEe4/view?usp=drive_link) for the `php-apache` service to add dependencies and properly configure the container.
 
-        ```
+        ```dockerfile
         # Base image for the PHP and Apache environment
         FROM php:8.3-apache
         # FROM php:apache  # Use to always pull the latest Apache version
@@ -509,13 +511,11 @@ Bootstrap a boilerplate for new projects.
       -   First time run: Use this command (`docker-compose up -d`)
       -   Subsequent runs: you can start the container directly from the **Docker Desktop** interface.
 
-  <br>
-
   ### Database
 
   <details>
     <summary>
-      Global
+      <b>Global</b>
     </summary>
     <br>
 
@@ -595,7 +595,7 @@ Bootstrap a boilerplate for new projects.
 
   <details>
     <summary>
-      Local [<i>OPTIONAL</i>]
+      <b>Local [<i>OPTIONAL</i>]</b>
     </summary>
     <br>
 
@@ -682,15 +682,15 @@ Bootstrap a boilerplate for new projects.
 
   ### Install dependencies and configure environment variables
 
-  1.  From the root directory you can initialize a Laravel project with:
-      -   The command `composer create-project laravel/laravel <project_name>` [IF YOU WANT TO START FROM SCRATCH RATHER THAN A GITHUB CLONE]
-      -   Cloning the repository with `git clone <repo-name>`, as outlined at the beginning of this documentation
-          1.  Go to the repo [templates](https://github.com/humanbit-dev-org/templates).
-          2.  Create a new project by clicking "Use this template" > "Create a new repository" (top right).
+  1.  You can initialize a Laravel project with either:
+      -   The command `composer create-project laravel/laravel <project_name>` from the root directory, if you want to start from scratch rather than a from the **GitHub** [`clone`][clone].
+      -   <u>Or</u> by [*cloning*][clone] the [*repository*][repository] with `git clone <repo-name>`:
+          1.  Go to the [*repo*][repository] [templates](https://github.com/humanbit-dev-org/templates).
+          2.  Create a new project by clicking "Use this template" > "Create a new [*repository*][repository]" (top right).
           3.  Configuration/Settings:
               -   Set it to "Private".
               -   Under "Owner": "humanbit-dev-org".
-              -   Leave "Include all branches" unchecked.
+              -   Leave "Include all [*branches*][branch]" unchecked.
   2.  Run `composer install` in the root directory (the project's name).
   3.  Download the `.env` file from [`progetti aperti`](https://drive.google.com/file/d/1lha9WB1R3hQXlfBRMkeuujK6zAkNjIeQ/view?usp=drive_link) and paste it into the root directory (the project's name).
       -   If you want to use the global database, set the host to the server's IP.
@@ -776,12 +776,12 @@ Bootstrap a boilerplate for new projects.
 
   ### Start a new project
 
-  1.  Go to the repo [templates](https://github.com/humanbit-dev-org/templates).
-  2.  Create a new project by clicking "Use this template" > "Create a new repository" (top right).
+  1.  Go to the [*repo*][repository] [templates](https://github.com/humanbit-dev-org/templates).
+  2.  Create a new project by clicking "Use this template" > "Create a new [*repository*][repository]" (top right).
   3.  Configuration/Settings:
       -   Set it to "Private".
       -   Under "Owner": "humanbit-dev-org".
-      -   Leave "Include all branches" unchecked.
+      -   Leave "Include all [*branches*][branch]" unchecked.
 
   ### *GitHub* Basics
 
