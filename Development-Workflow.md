@@ -160,7 +160,7 @@ Bootstrap a boilerplate for new projects.
 
   2.  Install **Zsh** and **Oh My Zsh**, and Make **Zsh** Like **Bash** [*Windows only*]
 
-      If you're looking for a stable, standard shell for scripting and don’t need advanced features, Bash is great.<br>
+      If you're looking for a stable, standard shell for scripting and don't need advanced features, Bash is great.<br>
       If you want advanced customization, powerful features, and an enhanced user experience, Zsh is worth exploring.<br>
 
       1.  Open your Linux distribution (e.g., `Debian`) from the Start menu or by running `wsl` in a Windows Terminal.
@@ -704,48 +704,13 @@ Bootstrap a boilerplate for new projects.
       -   Then run `cp .env.example .env` to copy the example configuration and set the database parameters.
 
   4.  `php artisan key:generate`
-  5. Next, run `php artisan migrate` to create the tables in the database.
-  6. Finally, run `php artisan db:seed` to seed the database with sample data. [*OPTIONAL*]
+  5.  Next, run `php artisan migrate` to create the tables in the database.
+  6.  Finally, run `php artisan db:seed` to seed the database with sample data. [*OPTIONAL*]
 
-  > Note for steps 5 and 6:<br>
-  > These operations should be performed only once during initial project setup, and then as needed for updates to Migrations, Factories, or Seeders.
-  > -   **Global Database**: This should be done by only one team member.
-  > -   **Local Database**: This should be done by each team member.
-
-  ### Initialize the **Next.js** frontend (run each time the container starts)
-
-  7.  `cd frontend/`
-  8.  `pnpm install`
-      -   If you encounter an error for lack of npm installation, resort to following command: `npm install -g pnpm`.
-  9.  `pnpm dev`
-  10. `sass --watch assets/sass:assets/css --poll`
-  11. To install packages, new plugins, or libraries?
-
-  ### Sass
-
-  ```
-  sass --watch assets/sass:assets/css --poll
-  ```
-
-  ### Prettier
-
-  Since we're in a virtualized environment that stores files on the host OS, file changes aren’t detected on save.<br>
-  To force the container to capture these events:
-
-  1.  Copy the `.prettierignore` and `.prettierrc.json` files into the project directory.
-  2.  Run the following command to install Prettier and its plugins:
-
-      ```bash
-      npm install --save-dev prettier onchange @prettier/plugin-php
-      ```
-
-  3. In `package.json`, define the following script:
-
-      ```json
-      "prettier-watch": "onchange \"**/*\" --poll 1000 -- prettier --write --ignore-unknown {{changed}}"
-      ```
-
-  This setup allows you to run `pnpm run prettier-watch` to detect file changes and format them automatically.
+      > Note for steps 5 and 6:<br>
+      > These operations should be performed only once during initial project setup, and then as needed for updates to Migrations, Factories, or Seeders.
+      > -   **Global Database**: This should be done by only one team member.
+      > -   **Local Database**: This should be done by each team member.
 
   ### Install Backpack for Laravel (database utility)
 
@@ -758,11 +723,47 @@ Bootstrap a boilerplate for new projects.
   5.  We must revert the `.env` file as follows: `APP_URL=http://localhost:8080/templates/public`
   6.  The admin panel will now be accessible here: `http://localhost:8080/templates/public/admin`
 
+  ### Sass
+
+  ```
+  sass --watch assets/sass:assets/css --poll
+  ```
+
+  ### Prettier
+
+  Since we're in a virtualized environment that stores files on the host OS, file changes aren't detected on save.<br>
+  To force the container to capture these events:
+
+  1.  Copy the `.prettierignore` and `.prettierrc.json` files into the project directory.
+  2.  Run the following command to install Prettier and its plugins:
+
+      ```bash
+      npm install --save-dev prettier onchange @prettier/plugin-php concurrently
+      ```
+
+  3.  In `package.json`, define the following script:
+
+      ```json
+      "prettier-watch": "onchange \"**/*\" --poll 1000 -- prettier --write --ignore-unknown {{changed}}"
+      "watch-all": "concurrently \"onchange \\\"**/*\\\" --poll 1000 -- prettier --write --ignore-unknown {{changed}}\" \"sass --watch assets/sass:assets/css --poll\""
+      ```
+
+  This setup allows you to run `pnpm run prettier-watch` to detect file changes and format them automatically.
+
   ### Utility commands (used after modifying configuration or route files) [*TROUBLESHOOTING*]
 
   1.  `php artisan cache:clear`
   2.  `php artisan route:clear`
   3.  `php artisan config:clear`
+
+  ### Initialize the **Next.js** frontend (run each time the container starts)
+
+  7.  `cd frontend/`
+  8.  `pnpm install`
+      -   If you encounter an error for lack of npm installation, resort to following command: `npm install -g pnpm`.
+  9.  `pnpm dev`
+  10. `sass --watch assets/sass:assets/css --poll`
+  11. To install packages, new plugins, or libraries?
 
   <br>
 </details>
