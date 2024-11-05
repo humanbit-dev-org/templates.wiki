@@ -308,8 +308,6 @@ Bootstrap a boilerplate for new projects.
     <h2>Environment (DOCKER / DB INFRA)</h2>
   </summary>
 
-  ### Configure Docker to run essential services, such as the web server and database
-
   Check extensions:
   [#](https://hots.dev/setup-wsl-and-docker-on-windows/) · 
   [#](https://docker-docs.uclv.cu/docker-for-windows/wsl/)
@@ -376,17 +374,19 @@ Bootstrap a boilerplate for new projects.
 
   When you run `docker-compose.yml`, each *service* (such as `php-apache`, `db`, `phpmyadmin`) is started as an individual *container*, and they are grouped together under a label based on the folder name where `docker-compose.yml` is located.
 
-  ### Step by step
+  ### Configure Docker to run essential services, such as the web server and database
 
   1.  Before using Docker on Windows, install and enable **WSL2**, as Docker relies on it for virtualization (as explained in the [Setup](./Setup) section).
-  2.  Bisogna creare una directory dove contenere le configurazioni e i dati dei container virtualizzati (è essenziale che `docker-compose.yml` e `Dockerfile` siano nella stessa directory). Per creare i container, utilizziamo i seguenti file:
-  3.  Fatto ciò, definiamo all'interno del file [`docker-compose.yml`](https://drive.google.com/file/d/1buYeS4CSI2Bzsi5m5nuRwUTHhgrBR_yD/view?usp=drive_link) i servizi che abbiamo intenzione di utilizzare.
+
+  2.  Create a directory to store configuration files and data for the virtualized containers, ensuring both `docker-compose.yml` and `Dockerfile` are placed in it, as these will be used to set up the containers.
 
       <details>
         <summary>
           <code><b>docker-compose.yml</b></code>
         </summary>
         <br>
+
+        Next, define the services you intend to use within the [`docker-compose.yml`](https://drive.google.com/file/d/1buYeS4CSI2Bzsi5m5nuRwUTHhgrBR_yD/view?usp=drive_link) file.
 
         ```
         version: '3.9'  # Optional, used for backward compatibility
@@ -437,18 +437,20 @@ Bootstrap a boilerplate for new projects.
             depends_on:
               - db  # This service depends on `db`
         ```
-        </details>
 
-      > `docker-compose.yml` -> defines services, networks, and volumes for a multi-container docker application, allowing you to manage multiple containers as a single application.<br>
-      > <sub>**NOTE**: In [**YAML**](https://yaml.org/) files (like `docker-compose.yml`), a hyphen indicates an item in a list.</sub>
+        > `docker-compose.yml` -> defines services, networks, and volumes for a multi-container docker application, allowing you to manage multiple containers as a single application.<br>
+        > <sub>**NOTE**: In [**YAML**](https://yaml.org/) files (like `docker-compose.yml`), a hyphen indicates an item in a list.</sub>
 
-  4.  Come specificato prima, per il servizio `php-apache` utilizziamo [`Dockerfile`](https://drive.google.com/file/d/1J8UCHyKfUe_MORMjPuTXsysDpBpYgEe4/view?usp=drive_link) per aggiungere delle dipendenze e configurare corretamente il container.<br>
+      <br>
+      </details>
 
       <details>
         <summary>
           <code><b>Dockerfile</b></code>
         </summary>
         <br>
+
+        As previously mentioned, use the [`Dockerfile`](https://drive.google.com/file/d/1J8UCHyKfUe_MORMjPuTXsysDpBpYgEe4/view?usp=drive_link) for the `php-apache` service to add dependencies and properly configure the container.
 
         ```
         # Base image for the PHP and Apache environment
@@ -497,17 +499,15 @@ Bootstrap a boilerplate for new projects.
         # Reset the working directory back to the default
         WORKDIR /var/www/html
         ```
+
+        > `Dockerfile` -> defines the instructions for building a **Docker** image, specifying the base image, environment setup and dependencies installation (which is our use case) and runtime configuration.
+
+      <br>
       </details>
 
-      > `Dockerfile` -> defines the instructions for building a Docker image, specifying the base image, environment setup and dependencies installation (which is our use case) and runtime configuration.
-
-  5.  Once the files for building the images and containers are defined, run the command `docker-compose up -d`. The `-d` stands for "detached," meaning it runs in the background. This command should be executed in the terminal from the directory where the previous files were placed.
-      1.  Use this command (`docker-compose up -d`) the first time.
-      2.  For subsequent runs, you can start the container directly from the **Docker Desktop** interface.
-  
-  6.  Switch to **VS Code**, open the **Remote Explorer** extension on the left (using the **Dev Containers** extension, which shows the created containers), and select the `php-apache` container. This will be used for working on the code.
-      -   To operate inside a container *from the CLI*, use the command `docker exec -it {container_id} bash`. [*OPTIONAL*]
-          > <sub>Replace `{container_id}` with the ID of the container you want to access.</sub>
+  5.  Once the files for building the images and containers are defined, run the command `docker-compose up -d`, where `-d` stands for "detached", meaning that it runs in the background. This command should be executed in the terminal from the directory where the previous files were placed.
+      -   First time run: Use this command (`docker-compose up -d`)
+      -   Subsequent runs: you can start the container directly from the **Docker Desktop** interface.
 
   <br>
 
@@ -669,61 +669,57 @@ Bootstrap a boilerplate for new projects.
     <h2>Application (NEXT.JS / DB INIT / BACKPACK / SASS / PRETTIER / ESLINT)</h2>
   </summary>
 
-  ### Install dependencies, configure environment variables, and initialize the **Next.js** frontend
+  From this point on, switch to **VS Code**, open the **Remote Explorer** extension on the left (using the **Dev Containers** extension, which shows the created containers), and select the `php-apache` container. This will be used for working on the code.
+  -   To operate inside a container *from the CLI*, use the command `docker exec -it {container_id} bash`. [*OPTIONAL*]
+      > <sub>Replace `{container_id}` with the ID of the container you want to access.</sub>
 
-  A quel punto, dopo il clone, basterà eseguire il comando "composer install" per installare le dipendenze necessarie a laravel e inizializzare il progetto.
-  Successivamente il comando "npm install" per installare le dipendenze di node.
-  Anche "php artisan key:generate" per generare le chiavi dell'applicazione.
-
-  X. FARE TUTTI I PROSSIMI STEP SUL TERMINAL DE VS CODE
-  Nota: quando si fa partire il terminal di php-apache da VS Code, si parte dalla directory var/www/html di default perché è stato impostato in questo modo sul `docker-compose.yml`:
+  **NOTE**: When starting the `php-apache` terminal from **VS Code**, it defaults to the `var/www/html` directory because this is set in `docker-compose.yml`:
 
   ```
   volumes:
       - ./src:/var/www/html
   ```
 
-  1.  Da root.
-  1.  Da qui in poi è possibile inizializzare un progetto Laravel con:
-      -   Il comando `composer create-project laravel/laravel <project_name>` [SE VUOI PARTIRE DAL ZERO E NON DA UN CLONE DI GITHUB]
-      -   Il clone repo, "git clone <nome-repo>", come specificato nella parte iniziale della documentazione
+  ### Install dependencies and configure environment variables
+
+  1.  From the root directory you can initialize a Laravel project with:
+      -   The command `composer create-project laravel/laravel <project_name>` [IF YOU WANT TO START FROM SCRATCH RATHER THAN A GITHUB CLONE]
+      -   Cloning the repository with `git clone <repo-name>`, as outlined at the beginning of this documentation
           1.  Go to the repo [templates](https://github.com/humanbit-dev-org/templates).
           2.  Create a new project by clicking "Use this template" > "Create a new repository" (top right).
           3.  Configuration/Settings:
-          -   Set it to "Private".
-          -   Under "Owner": "humanbit-dev-org".
-          -   Leave "Include all branches" unchecked.
-  2.  `composer install` nella root [che è il nome del progetto]
-  3.  copy `.env` from [`progetti aperti`](https://drive.google.com/file/d/1lha9WB1R3hQXlfBRMkeuujK6zAkNjIeQ/view?usp=drive_link) e lo incolli sulla root (nome del progetto).
-      -   Se vuoi utilizzare il db globale, va impostato come host l'IP del server.
-      -   Se vuoi utilizzare il db locale, va impostato come host il nome del container (nel nostro caso è `db`).
+              -   Set it to "Private".
+              -   Under "Owner": "humanbit-dev-org".
+              -   Leave "Include all branches" unchecked.
+  2.  Run `composer install` in the root directory (the project's name).
+  3.  Download the `.env` file from [`progetti aperti`](https://drive.google.com/file/d/1lha9WB1R3hQXlfBRMkeuujK6zAkNjIeQ/view?usp=drive_link) and paste it into the root directory (the project's name).
+      -   If you want to use the global database, set the host to the server's IP.
+      -   If you want to use the local database, set the host to the container name (in this case, `db`).
 
-      ```
-      db:
-        container_name: db
-      ```
+          ```
+          db:
+            container_name: db
+          ```
 
-  >  Poi "cp .env.example .env" per copiare la configurazione di esempio e settare i parametri del db.
+      -   Then run `cp .env.example .env` to copy the example configuration and set the database parameters.
 
   4.  `php artisan key:generate`
-  5.  Poi `php artisan migrate` per creare le tabelle nel db.
-  6.  Infine `php artisan db:seed` per effettuare il seed all'interno del db, in modo da popolarlo con dati fittizzi. [*OPTIONAL*]
-  > Per i punti 5 e 6 è necessario fare delle considerazioni.<br>
-  > Queste operazioni vanno eseguite solo la prima volta all'installazione del progetto, e "n" volte per modifiche di Migrations, Factories, Seeders.<br>
-  >> DATABASE GLOBALE (va fatto da un solo componente del team)<br>
-  >> DATABASE LOCALE (va fatto per ogni componente del team)
+  5. Next, run `php artisan migrate` to create the tables in the database.
+  6. Finally, run `php artisan db:seed` to seed the database with sample data. [*OPTIONAL*]
 
-  7.  `cd frontend/` -> far sempre (ogni volta che parte il container)
+  > Note for steps 5 and 6:<br>
+  > These operations should be performed only once during initial project setup, and then as needed for updates to Migrations, Factories, or Seeders.
+  > -   **Global Database**: This should be done by only one team member.
+  > -   **Local Database**: This should be done by each team member.
+
+  ### Initialize the **Next.js** frontend (run each time the container starts)
+
+  7.  `cd frontend/`
   8.  `pnpm install`
       -   If you encounter an error for lack of npm installation, resort to following command: `npm install -g pnpm`.
-  9.  `pnpm dev` -> far sempre (ogni volta che parte il container)
-  10. Per installare pacchetti? New plugins? New libraries?
-
-  ### Prettier
-
-  Siccome siamo su un'ambiente virtualizzato che memorizza i file sul OS, non vengono catturati cambiamenti all salvataggio dei file.<br>
-  Quindi forziamo il container a catturare gli eventi.<br>
-  Copiare i file `.prettierignore` e `.prettierrc.json` nella directory del progetto, eseguire il comando `npm install --save-dev prettier onchange @prettier/plugin-php` e all'interno del `package.json` definire il seguente script `prettier-watch": "onchange \"**/*\" --poll 1000 -- prettier --write --ignore-unknown {{changed}}`, così da poter eseguire poi `pnpm run prettier-watch` per catturare le modifiche dei file e quindi eseguire la loro formattazione.
+  9.  `pnpm dev`
+  10. `sass --watch assets/sass:assets/css --poll`
+  11. To install packages, new plugins, or libraries?
 
   ### Sass
 
@@ -731,16 +727,36 @@ Bootstrap a boilerplate for new projects.
   sass --watch assets/sass:assets/css --poll
   ```
 
+  ### Prettier
+
+  Since we're in a virtualized environment that stores files on the host OS, file changes aren’t detected on save.<br>
+  To force the container to capture these events:
+
+  1.  Copy the `.prettierignore` and `.prettierrc.json` files into the project directory.
+  2.  Run the following command to install Prettier and its plugins:
+
+      ```bash
+      npm install --save-dev prettier onchange @prettier/plugin-php
+      ```
+
+  3. In `package.json`, define the following script:
+
+      ```json
+      "prettier-watch": "onchange \"**/*\" --poll 1000 -- prettier --write --ignore-unknown {{changed}}"
+      ```
+
+  This setup allows you to run `pnpm run prettier-watch` to detect file changes and format them automatically.
+
   ### Install Backpack for Laravel (database utility)
 
-  Va fatto nella root.
+  The following steps should be done in the root directory.
 
   1.  Since we are inside Docker, the application's port 80, internally, is already exposed on port 80, not port 8080 (which is used to access the container externally). We must therefore temporarily modify the `.env` file as follows: `APP_URL=http://localhost:80/templates/public`
   2.  `composer require backpack/crud`
   3.  `php artisan backpack:install` following the prompt.
   4.  `chmod -R 775 storage/` and `chown -R www-data:www-data storage`
   5.  We must revert the `.env` file as follows: `APP_URL=http://localhost:8080/templates/public`
-  5.  The admin panel will now be accessible here: `http://localhost:8080/templates/public/admin`
+  6.  The admin panel will now be accessible here: `http://localhost:8080/templates/public/admin`
 
   ### Utility commands (used after modifying configuration or route files) [*TROUBLESHOOTING*]
 
@@ -758,13 +774,6 @@ Bootstrap a boilerplate for new projects.
     <h2>Version Control (GITHUB)</h2>
   </summary>
 
-  Per sviluppare i progetti, ottenendo il massimo da github e dal versionamento, è necessario lavorare su un ambiente di sviluppo condiviso, indipendente dalla macchina con cui lavoriamo. Non è possibile (e nemmeno consigliato) lavorare direttamente sui nostri server linode, e questo per due motivi principali:
-
-  facendo così non avremmo la possibilità di lavorare contemporaneamente sullo stesso file;
-  questo approccio significherebbe lavorare direttamente in produzione, o comunque bypassando github, e non è ciò che vogliamo;
-
-  Per ottenere questo flusso, anche considerando il panorama attuale e la necessità di utilizzare tecnologie innovative, abbiamo pensato di utilizzare docker.
-
   ### Start a new project
 
   1.  Go to the repo [templates](https://github.com/humanbit-dev-org/templates).
@@ -776,7 +785,7 @@ Bootstrap a boilerplate for new projects.
 
   ### *GitHub* Basics
 
-  [**GitHub**](https://github.com/) is one of the most popular and fully-featured [**Git**](https://git-scm.com/) clients.<br>
+  [**GitHub**](https://github.com/) is arguably the most popular and fully-featured [**Git**](https://git-scm.com/) clients.<br>
 
   > <sub>The hyperlinks in the following section contain a basic explanation upon `hover`.</sub>
 
