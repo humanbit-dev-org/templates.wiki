@@ -723,32 +723,31 @@ Bootstrap a boilerplate for new projects.
   5.  We must revert the `.env` file as follows: `APP_URL=http://localhost:8080/templates/public`
   6.  The admin panel will now be accessible here: `http://localhost:8080/templates/public/admin`
 
-  ### Sass
+  ### Sass and Prettier Watch
 
-  ```
-  sass --watch assets/sass:assets/css --poll
-  ```
-
-  ### Prettier
-
-  Since we're in a virtualized environment that stores files on the host OS, file changes aren't detected on save.<br>
+  Since this virtualized environment stores files on the host OS, file changes aren't detected on save.<br>
   To force the container to capture these events:
 
   1.  Copy the `.prettierignore` and `.prettierrc.json` files into the project directory.
-  2.  Run the following command to install Prettier and its plugins:
+  2.  Install the necessary packages:
 
       ```bash
-      npm install --save-dev prettier onchange @prettier/plugin-php concurrently
+      pnpm install --save-dev prettier onchange @prettier/plugin-php concurrently
       ```
 
-  3.  In `package.json`, define the following script:
+  3.  In `package.json`, define the following script to watch both **Prettier** and **Sass** changes in parallel:
 
       ```json
-      "prettier-watch": "onchange \"**/*\" --poll 1000 -- prettier --write --ignore-unknown {{changed}}"
       "watch-all": "concurrently \"onchange \\\"**/*\\\" --poll 1000 -- prettier --write --ignore-unknown {{changed}}\" \"sass --watch assets/sass:assets/css --poll\""
       ```
 
-  This setup allows you to run `pnpm run prettier-watch` to detect file changes and format them automatically.
+  4.  Run the combined watch script with:
+
+      ```bash
+      pnpm run watch-all
+      ```
+
+  This setup will simultaneously watch for changes in both Sass and Prettier, automatically compiling and formatting as needed.
 
   ### Utility commands (used after modifying configuration or route files) [*TROUBLESHOOTING*]
 
