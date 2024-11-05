@@ -4,7 +4,7 @@ Bootstrap a boilerplate for new projects.
 
 <details>
   <summary>
-    <h2>Setup</h2>
+    <h2>Setup (VIRTUALIZATION / WSL / SHELLS / APPS)</h2>
   </summary>
 
   ### 1.  Steps to Enable *Virtualization (VT-x/AMD-V)* in *BIOS/UEFI* [*macOS excluded*]
@@ -96,10 +96,16 @@ Bootstrap a boilerplate for new projects.
   <br>
   </details>
 
+
+  ### 3.  Suggested Shell Adjustments for Simplified Navigation [<em>OPTIONAL</em>]
+
   <details>
     <summary>
-      5.  Configuration for Root, <b>Zsh</b>, and Shell Access [<em>OPTIONAL</em>]
+      <b>Configuration for Root, <i>Zsh</i>, and Shell Access</b>
     </summary>
+    <br>
+
+  To streamline this setup and avoid repeated password prompts, first configure root access and passwordless sudo.
 
   1.  Make Root User Default and Passwordless
       1.  Set root as the default user:
@@ -152,7 +158,8 @@ Bootstrap a boilerplate for new projects.
               2.  Press `Enter` to confirm.
               3.  Press `Ctrl + X` to exit.
 
-  2.  Install **Zsh** and **Oh My Zsh**, and Make **Zsh** Like **Bash**
+  2.  Install **Zsh** and **Oh My Zsh**, and Make **Zsh** Like **Bash** [*Windows only*]
+
       If you're looking for a stable, standard shell for scripting and don’t need advanced features, Bash is great.<br>
       If you want advanced customization, powerful features, and an enhanced user experience, Zsh is worth exploring.<br>
 
@@ -194,7 +201,8 @@ Bootstrap a boilerplate for new projects.
 
           3.  Save, exit, and apply the changes.
 
-  3.  Enable Access to **Zsh** from **Windows Command Prompt** and **PowerShell**
+  3.  Enable Access to **Zsh** from **Windows Command Prompt** and **PowerShell** [*Windows only*]
+
       -   For Command Prompt:
           -   Create a batch file for `zsh`:
               Open **PowerShell** <u>as administrator</u>:
@@ -205,6 +213,7 @@ Bootstrap a boilerplate for new projects.
 
       -   For **PowerShell**:
           1.  Open **PowerShell** <u>as administrator</u>.
+
           2.  First you should run the following command to change the execution policy to allow scripts or you'll get an error on the next steps:
 
               ```
@@ -215,6 +224,7 @@ Bootstrap a boilerplate for new projects.
               > CurrentUser: This only changes the execution policy for the current user (which will be "admin"), not globally (which is useful).
 
           3.  When prompted, type `Y` and press `Enter` to confirm.
+
           4.  Open your profile:
 
               ```
@@ -228,6 +238,7 @@ Bootstrap a boilerplate for new projects.
               ```
 
   4.  Switch between shells
+
       -   Return the name of the current shell:
 
           ```
@@ -252,7 +263,7 @@ Bootstrap a boilerplate for new projects.
           zsh
           ```
 
-      -   Exit **WSL** to return to **Windows Terminal** (it may take a few tries as you might have more than one shell open):
+      -   Exit **WSL** to return to **Windows Terminal** (it may take a few tries as you might have more than one shell open): [*Windows only*]
 
           ```
           exit
@@ -261,7 +272,10 @@ Bootstrap a boilerplate for new projects.
   <br>
   </details>
 
-  ### 3.  Download and install [**Visual Studio Code**](https://code.visualstudio.com/Download)
+  >  <sub>**NOTE**: Initial commands here require sudo access to install packages. After completing the setup, you can configure root access to run commands without sudo in the steps below.</sub>
+
+
+  ### 4.  Download and install [**Visual Studio Code**](https://code.visualstudio.com/Download)
 
   **Extensions** (check extensions):
   -   https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl
@@ -269,11 +283,20 @@ Bootstrap a boilerplate for new projects.
   -   https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers
   -   https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-docker
 
-  ### 4.  Download and install [**Docker Desktop**](https://www.docker.com/products/docker-desktop/)
-  ### 5.  Download and install <span title="Convenient for everyday GitHub tasks.">[**GitHub Desktop**](https://desktop.github.com/download/)</span> ([GUI](https://docs.github.com/en/desktop)) and <span title="Useful for advanced GitHub procedures.">[GitHub CLI](https://cli.github.com/)</span> ([CLI](https://cli.github.com/manual/gh))
-  ### 6.  Download and install [**PuTTY**](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) [*Windows only*]
-  ### 7.  Download and install [**WinSCP**](https://winscp.net/eng/index.php) [*Windows only*]
-  ### 8.  Download and install [**Cyberduck**](https://cyberduck.io/download/) [*macOS only*]
+
+  ### 5.  Download and install [**Docker Desktop**](https://www.docker.com/products/docker-desktop/)
+
+
+  ### 6.  Download and install <span title="Convenient for everyday GitHub tasks.">[**GitHub Desktop**](https://desktop.github.com/download/)</span> ([GUI](https://docs.github.com/en/desktop)) and <span title="Useful for advanced GitHub procedures.">[GitHub CLI](https://cli.github.com/)</span> ([CLI](https://cli.github.com/manual/gh))
+
+
+  ### 7.  Download and install [**PuTTY**](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) [*Windows only*]
+
+
+  ### 8.  Download and install [**WinSCP**](https://winscp.net/eng/index.php) [*Windows only*]
+
+
+  ### 9.  Download and install [**Cyberduck**](https://cyberduck.io/download/) [*macOS only*]
 
   <br>
 </details>
@@ -282,7 +305,7 @@ Bootstrap a boilerplate for new projects.
 
 <details>
   <summary>
-    <h2>Environment</h2>
+    <h2>Environment (DOCKER / DB INFRA)</h2>
   </summary>
 
   ### Configure Docker to run essential services, such as the web server and database
@@ -643,7 +666,7 @@ Bootstrap a boilerplate for new projects.
 
 <details>
   <summary>
-    <h2>Application</h2>
+    <h2>Application (NEXT.JS / DB INIT / BACKPACK / SASS / PRETTIER / ESLINT)</h2>
   </summary>
 
   ### Install dependencies, configure environment variables, and initialize the **Next.js** frontend
@@ -732,7 +755,7 @@ Bootstrap a boilerplate for new projects.
 
 <details>
   <summary>
-    <h2>Version Control</h2>
+    <h2>Version Control (GITHUB)</h2>
   </summary>
 
   Per sviluppare i progetti, ottenendo il massimo da github e dal versionamento, è necessario lavorare su un ambiente di sviluppo condiviso, indipendente dalla macchina con cui lavoriamo. Non è possibile (e nemmeno consigliato) lavorare direttamente sui nostri server linode, e questo per due motivi principali:
