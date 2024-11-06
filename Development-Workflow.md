@@ -7,6 +7,8 @@ Bootstrap a boilerplate for new projects.
     <h2>Setup (VIRTUALIZATION / WSL / SHELLS / APPS)</h2>
   </summary>
 
+  <br>
+
   ### 1.  Steps to Enable *Virtualization (VT-x/AMD-V)* in *BIOS/UEFI* [*macOS excluded*]
 
   Enabling **Virtualization (VT-x/AMD-V)** in the **BIOS/UEFI** interface is mandatory for **WSL 2** because it relies on virtualization technology to run the **Linux** kernel.<br>
@@ -25,6 +27,8 @@ Bootstrap a boilerplate for new projects.
   [F2]:     # "Commonly used by 𝗔𝗰𝗲𝗿, 𝗔𝗦𝗨𝗦 (pre-built systems), 𝗗𝗲𝗹𝗹, 𝗟𝗲𝗻𝗼𝘃𝗼 (𝑙𝑎𝑝𝑡𝑜𝑝𝑠), 𝗧𝗼𝘀𝗵𝗶𝗯𝗮, and 𝗦𝗮𝗺𝘀𝘂𝗻𝗴."
   [F10]:    # "Used by 𝗛𝗣 for direct 𝗕𝗜𝗢𝗦/𝗨𝗘𝗙𝗜 interface access (𝙴𝚜𝚌 opens the startup menu)."
   [F1]:     # "Used by 𝗟𝗲𝗻𝗼𝘃𝗼 for direct 𝗕𝗜𝗢𝗦/𝗨𝗘𝗙𝗜 interface access on 𝑑𝑒𝑠𝑘𝑡𝑜𝑝𝑠."
+
+  <br>
 
   ### 2.  Activate [*Windows Subsystem for Linux* (*WSL*)](https://learn.microsoft.com/en-us/windows/wsl/) [*Windows only*]
 
@@ -96,6 +100,7 @@ Bootstrap a boilerplate for new projects.
   <br>
   </details>
 
+  <br>
 
   ### 3.  Suggested Shell Adjustments for Simplified Navigation [<em>OPTIONAL</em>]
 
@@ -274,6 +279,7 @@ Bootstrap a boilerplate for new projects.
 
   >  <sub>**NOTE**: Initial commands here require sudo access to install packages. After completing the setup, you can configure root access to run commands without sudo in the steps below.</sub>
 
+  <br>
 
   ### 4.  Download and install [**Visual Studio Code**](https://code.visualstudio.com/Download)
 
@@ -286,15 +292,19 @@ Bootstrap a boilerplate for new projects.
 
   ### 5.  Download and install [**Docker Desktop**](https://www.docker.com/products/docker-desktop/)
 
+  <br>
 
   ### 6.  Download and install <span title="Convenient for everyday GitHub tasks.">[**GitHub Desktop**](https://desktop.github.com/download/)</span> ([GUI](https://docs.github.com/en/desktop)) and <span title="Useful for advanced GitHub procedures.">[GitHub CLI](https://cli.github.com/)</span> ([CLI](https://cli.github.com/manual/gh))
 
+  <br>
 
   ### 7.  Download and install [**PuTTY**](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) [*Windows only*]
 
+  <br>
 
   ### 8.  Download and install [**WinSCP**](https://winscp.net/eng/index.php) [*Windows only*]
 
+  <br>
 
   ### 9.  Download and install [**Cyberduck**](https://cyberduck.io/download/) [*macOS only*]
 
@@ -307,6 +317,8 @@ Bootstrap a boilerplate for new projects.
   <summary>
     <h2>Environment (DOCKER / DB INFRA)</h2>
   </summary>
+
+  <br>
 
   Check extensions:
   [#](https://hots.dev/setup-wsl-and-docker-on-windows/) · 
@@ -511,6 +523,8 @@ Bootstrap a boilerplate for new projects.
       -   First time run: Use this command (`docker-compose up -d`)
       -   Subsequent runs: you can start the container directly from the **Docker Desktop** interface.
 
+  <br>
+
   ### Database
 
   <details>
@@ -669,6 +683,8 @@ Bootstrap a boilerplate for new projects.
     <h2>Application (NEXT.JS / DB INIT / BACKPACK / SASS / PRETTIER / ESLINT)</h2>
   </summary>
 
+  <br>
+
   From this point on, switch to **VS Code**, open the **Remote Explorer** extension on the left (using the **Dev Containers** extension, which shows the created containers), and select the `php-apache` container. This will be used for working on the code.
   -   To operate inside a container *from the CLI*, use the command `docker exec -it {container_id} bash` from the root directory. [*OPTIONAL*]
       > <sub>Replace `{container_id}` with the ID of the container you want to access.</sub>
@@ -776,6 +792,8 @@ Bootstrap a boilerplate for new projects.
   5.  We must revert the `.env` file as follows: `APP_URL=http://localhost:8080/templates/public`
   6.  The admin panel will now be accessible here: `http://localhost:8080/templates/public/admin`
 
+  <br>
+
   ### Sass and Prettier Watch
 
   Since this virtualized environment stores files on the host OS, file changes aren't detected on save.<br>
@@ -802,11 +820,15 @@ Bootstrap a boilerplate for new projects.
 
   This setup will simultaneously watch for changes in both Sass and Prettier, automatically compiling and formatting as needed.
 
+  <br>
+
   ### Utility commands (used after modifying configuration or route files) [*TROUBLESHOOTING*]
 
   1.  `php artisan cache:clear`
   2.  `php artisan route:clear`
   3.  `php artisan config:clear`
+
+  <br>
 
   ### Initialize the **Next.js** frontend (run each time the container starts)
 
@@ -827,6 +849,8 @@ Bootstrap a boilerplate for new projects.
     <h2>Version Control (GITHUB)</h2>
   </summary>
 
+  <br>
+
   ### Start a new project
 
   1.  Go to the [*repo*][repository] [templates](https://github.com/humanbit-dev-org/templates).
@@ -835,6 +859,8 @@ Bootstrap a boilerplate for new projects.
       -   Set it to "Private".
       -   Under "Owner": "humanbit-dev-org".
       -   Leave "Include all [*branches*][branch]" unchecked.
+
+  <br>
 
   ### *GitHub* Basics
 
