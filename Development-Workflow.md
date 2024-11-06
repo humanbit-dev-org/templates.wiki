@@ -670,12 +670,12 @@ Bootstrap a boilerplate for new projects.
   </summary>
 
   From this point on, switch to **VS Code**, open the **Remote Explorer** extension on the left (using the **Dev Containers** extension, which shows the created containers), and select the `php-apache` container. This will be used for working on the code.
-  -   To operate inside a container *from the CLI*, use the command `docker exec -it {container_id} bash`. [*OPTIONAL*]
+  -   To operate inside a container *from the CLI*, use the command `docker exec -it {container_id} bash` from the root directory. [*OPTIONAL*]
       > <sub>Replace `{container_id}` with the ID of the container you want to access.</sub>
 
   **NOTE**: When starting the `php-apache` terminal from **VS Code**, it defaults to the `var/www/html` directory because this is set in `docker-compose.yml`:
 
-  ```
+  ```yaml
   volumes:
       - ./src:/var/www/html
   ```
@@ -691,28 +691,36 @@ Bootstrap a boilerplate for new projects.
               -   Set it to "Private".
               -   Under "Owner": "humanbit-dev-org".
               -   Leave "Include all [*branches*][branch]" unchecked.
-  2.  Run `composer install` in the root directory (the project's name).
-  3.  Download the `.env` file from [`progetti aperti`](https://drive.google.com/file/d/1lha9WB1R3hQXlfBRMkeuujK6zAkNjIeQ/view?usp=drive_link) and paste it into the root directory (the project's name).
+  2.  Run `composer install` in the root directory (the one named after the project).
+  3.  Download the `.env` file from [`progetti aperti`](https://drive.google.com/file/d/1lha9WB1R3hQXlfBRMkeuujK6zAkNjIeQ/view?usp=drive_link) and paste it into the root directory (the one named after the project).
       -   If you want to use the global database, set the host to the server's IP.
       -   If you want to use the local database, set the host to the container name (in this case, `db`).
 
-          ```
+          ```yaml
           db:
             container_name: db
           ```
 
       -   Then run `cp .env.example .env` to copy the example configuration and set the database parameters.
 
-  4.  `php artisan key:generate`
+  4.  Run `php artisan key:generate` to create a unique application key for security.
+
+      ```zsh
+      php artisan key:generate
+      ```
+
   5.  Next, run `php artisan migrate` to create the tables in the database.
   6.  Finally, run `php artisan db:seed` to seed the database with sample data. [*OPTIONAL*]
 
-      > Note for steps 5 and 6:<br>
-      > These operations should be performed only once during initial project setup, and then as needed for updates to Migrations, Factories, or Seeders.
-      > -   **Global Database**: This should be done by only one team member.
-      > -   **Local Database**: This should be done by each team member.
+      > Note regarding steps <u>**5**</u> and <u>**6**</u> above:<br>
+      >
+      > These operations should be performed *only once* during <u>initial project setup</u>,<br>
+      > and then *as needed* for <u>updates</u> to **Migrations**, **Factories**, or **Seeders**.
+      >
+      > -   **Global Database**: This should be done by *only one* team member (<u>cloud</u>).
+      > -   **Local Database**: This should be done by *each individual* team member (<u>local</u>).
 
-  ### Install Backpack for Laravel (database utility)
+  ### Install [Backpack](https://backpackforlaravel.com/) for *Laravel* (database utility)
 
   The following steps should be done in the root directory.
 
