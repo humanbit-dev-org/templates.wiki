@@ -673,17 +673,28 @@ Bootstrap a boilerplate for new projects.
   -   To operate inside a container *from the CLI*, use the command `docker exec -it {container_id} bash` from the root directory. [*OPTIONAL*]
       > <sub>Replace `{container_id}` with the ID of the container you want to access.</sub>
 
-  **NOTE**: When starting the `php-apache` terminal from **VS Code**, it defaults to the `var/www/html` directory because this is set in `docker-compose.yml`:
+  <details>
+    <summary>
+      <b>NOTE</b>: When starting the <code>php-apache</code> terminal from <b>VS Code</b>, it defaults to the <code>var/www/html</code> directory because this is set in <code>docker-compose.yml</code>.
+    </summary>
+    <br>
+
+  **ʀᴇꜰᴇʀᴇɴᴄᴇ**:
 
   ```yaml
   volumes:
-      - ./src:/var/www/html
+    - ./src:/var/www/html
   ```
+  </details>
+
+  <br>
 
   ### Install dependencies and configure environment variables
 
+  The following steps should be done in the <u>root directory</u> (the one named after the project).
+
   1.  You can initialize a Laravel project with either:
-      -   The command `composer create-project laravel/laravel <project_name>` from the root directory, if you want to start from scratch rather than a from the **GitHub** [`clone`][clone].
+      -   The command `composer create-project laravel/laravel <project_name>`, if you want to start from scratch rather than a from the **GitHub** [`clone`][clone].
       -   <u>Or</u> by [*cloning*][clone] the [*repository*][repository] with `git clone <repo-name>`:
           1.  Go to the [*repo*][repository] [templates](https://github.com/humanbit-dev-org/templates).
           2.  Create a new project by clicking "Use this template" > "Create a new [*repository*][repository]" (top right).
@@ -691,38 +702,71 @@ Bootstrap a boilerplate for new projects.
               -   Set it to "Private".
               -   Under "Owner": "humanbit-dev-org".
               -   Leave "Include all [*branches*][branch]" unchecked.
-  2.  Run `composer install` in the root directory (the one named after the project).
-  3.  Download the `.env` file from [`progetti aperti`](https://drive.google.com/file/d/1lha9WB1R3hQXlfBRMkeuujK6zAkNjIeQ/view?usp=drive_link) and paste it into the root directory (the one named after the project).
+
+  2.  Run `composer install`:
+
+      ```zsh
+      composer install
+      ```
+
+  3.  Download the `.env` file from [`progetti aperti`](https://drive.google.com/file/d/1lha9WB1R3hQXlfBRMkeuujK6zAkNjIeQ/view?usp=drive_link) and paste it into the root directory.
       -   If you want to use the global database, set the host to the server's IP.
       -   If you want to use the local database, set the host to the container name (in this case, `db`).
+
+          <details>
+            <summary>
+              <b>ʀᴇꜰᴇʀᴇɴᴄᴇ</b>
+            </summary>
+          <br>
 
           ```yaml
           db:
             container_name: db
           ```
 
+          <br>
+          </details>
+
       -   Then run `cp .env.example .env` to copy the example configuration and set the database parameters.
 
-  4.  Run `php artisan key:generate` to create a unique application key for security.
+          ```zsh
+          cp .env.example .env
+          ```
+
+  4.  Run this command to create a unique application key for security:
 
       ```zsh
       php artisan key:generate
       ```
 
-  5.  Next, run `php artisan migrate` to create the tables in the database.
-  6.  Finally, run `php artisan db:seed` to seed the database with sample data. [*OPTIONAL*]
+  5.  Next, run this command to create the tables in the database:
 
-      > Note regarding steps <u>**5**</u> and <u>**6**</u> above:<br>
+      ```zsh
+      php artisan migrate
+      ```
+
+  6.  Finally, run this command to seed the database with sample data: [*OPTIONAL*]
+
+      ```zsh
+      php artisan db:seed
+      ```
+
+      <br>
+
+      > <b>Note regarding steps <u>5</u> and <u>6</u> above</b>:<br>
       >
       > These operations should be performed *only once* during <u>initial project setup</u>,<br>
       > and then *as needed* for <u>updates</u> to **Migrations**, **Factories**, or **Seeders**.
       >
-      > -   **Global Database**: This should be done by *only one* team member (<u>cloud</u>).
-      > -   **Local Database**: This should be done by *each individual* team member (<u>local</u>).
+      > > <sub>**Global Database**: This should be done by *only one* team member (<u>cloud</u>).</sub>
+      >
+      > > <sub>**Local Database**: This should be done by *each individual* team member (<u>local</u>).</sub>
+
+      <br>
 
   ### Install [Backpack](https://backpackforlaravel.com/) for *Laravel* (database utility)
 
-  The following steps should be done in the root directory.
+  The following steps should be done in the <u>root directory</u> (the one named after the project).
 
   1.  Since we are inside Docker, the application's port 80, internally, is already exposed on port 80, not port 8080 (which is used to access the container externally). We must therefore temporarily modify the `.env` file as follows: `APP_URL=http://localhost:80/templates/public`
   2.  `composer require backpack/crud`
