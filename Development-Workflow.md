@@ -691,11 +691,12 @@ Bootstrap a boilerplate for new projects.
 
   ### Install dependencies and configure environment variables
 
-  The following steps should be done in the <u>root directory</u> (the one named after the project).
+  The following steps should be done in the <u>root directory</u> (*the one named after the project*).
 
-  1.  You can initialize a Laravel project with either:
+  1.  You can initialize a **Laravel** project with either:
       -   The command `composer create-project laravel/laravel <project_name>`, if you want to start from scratch rather than a from the **GitHub** [`clone`][clone].
-      -   <u>Or</u> by [*cloning*][clone] the [*repository*][repository] with `git clone <repo-name>`:
+      -   <u>Or</u> by [*cloning*][clone] the [*repository*][repository] from the CLI with `git clone <repo-name>` <u>or</u> (*and the following will be the preferred method for this project*):
+
           1.  Go to the [*repo*][repository] [templates](https://github.com/humanbit-dev-org/templates).
           2.  Create a new project by clicking "Use this template" > "Create a new [*repository*][repository]" (top right).
           3.  Configuration/Settings:
