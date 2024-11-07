@@ -14,3 +14,5 @@
 6.  **Cost Management**:
     -   **Cost Explorer**: Tips on tracking and optimizing costs.
     -   **Reserved Instances/Savings Plans**: Overview of cost-saving measures.
+
+Connettere tramite SSH to Bastion, sempre con SSH si può connetere alla macchina che contiene PHP dev e database.
