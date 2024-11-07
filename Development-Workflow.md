@@ -693,7 +693,7 @@ Bootstrap a boilerplate for new projects.
     <summary>
       <b>NOTE</b>: When starting the <code>php-apache</code> terminal from <b>VS Code</b>, it defaults to the <code>var/www/html</code> directory because this is set in <code>docker-compose.yml</code>.
     </summary>
-    <br>
+  <br>
 
   **ʀᴇꜰᴇʀᴇɴᴄᴇ**:
 
@@ -781,11 +781,11 @@ Bootstrap a boilerplate for new projects.
 
       <br>
 
-  ### Install [Backpack](https://backpackforlaravel.com/) for *Laravel* (database utility)
+  ### Install [*Backpack for Laravel*](https://backpackforlaravel.com/) (database utility)
 
   The following steps should be done in the <u>root directory</u> (the one named after the project).
 
-  1.  Since we are inside Docker, the application's port 80, internally, is already exposed on port 80, not port 8080 (which is used to access the container externally). We must therefore temporarily modify the `.env` file as follows: `APP_URL=http://localhost:80/templates/public`
+  1.  Since we are inside **Docker**, the application's port 80, internally, is already exposed on port 80, not port 8080 (which is used to access the container externally). We must therefore temporarily modify the `.env` file as follows: `APP_URL=http://localhost:80/templates/public`
   2.  `composer require backpack/crud`
   3.  `php artisan backpack:install` following the prompt.
   4.  `chmod -R 775 storage/` and `chown -R www-data:www-data storage`
@@ -800,6 +800,7 @@ Bootstrap a boilerplate for new projects.
   To force the container to capture these events:
 
   1.  Copy the `.prettierignore` and `.prettierrc.json` files into the project directory.
+
   2.  Install the necessary packages:
 
       ```bash
@@ -809,35 +810,95 @@ Bootstrap a boilerplate for new projects.
   3.  In `package.json`, define the following script to watch both **Prettier** and **Sass** changes in parallel:
 
       ```json
-      "watch-all": "concurrently \"onchange \\\"**/*\\\" --poll 1000 -- prettier --write --ignore-unknown {{changed}}\" \"sass --watch assets/sass:assets/css --poll\""
+      "watch-all": "concurrently \"onchange \\\"**/*\\\" --poll 1000 -- prettier --write --ignore-unknown {{changed}}\" \"sass --watch src/styles/scss/:src/styles/css/ --poll\""
       ```
 
   4.  Run the combined watch script with:
 
-      ```bash
+      ```zsh
       pnpm run watch-all
       ```
 
-  This setup will simultaneously watch for changes in both Sass and Prettier, automatically compiling and formatting as needed.
+  This setup will simultaneously watch for changes in both **Sass** and **Prettier**, automatically compiling and formatting as needed.
 
   <br>
 
   ### Utility commands (used after modifying configuration or route files) [*TROUBLESHOOTING*]
 
-  1.  `php artisan cache:clear`
-  2.  `php artisan route:clear`
-  3.  `php artisan config:clear`
+  <details>
+    <summary>
+      <b>ʀᴇꜰᴇʀᴇɴᴄᴇ</b>
+    </summary>
+  <br>
+
+  ```zsh
+  php artisan cache:clear
+  ```
+
+  ```zsh
+  php artisan route:clear
+  ```
+
+  ```zsh
+  php artisan config:clear
+  ```
+  </details>
 
   <br>
 
   ### Initialize the **Next.js** frontend (run each time the container starts)
 
-  7.  `cd frontend/`
-  8.  `pnpm install`
-      -   If you encounter an error for lack of npm installation, resort to following command: `npm install -g pnpm`.
-  9.  `pnpm dev`
-  10. `sass --watch assets/sass:assets/css --poll`
-  11. To install packages, new plugins, or libraries?
+  Follow these steps to set up and start the **Next.js** frontend within the container.<br>
+  Make sure to execute these commands each time the container restarts:
+
+  1.  **Navigate to the frontend directory**:
+
+      Change into the frontend directory, where all the Next.js frontend code is located.
+
+      ```zsh
+      cd frontend/
+      ```
+
+  2.  **Install dependencies with `pnpm`**:
+
+      Run `pnpm install` to ensure all project dependencies are installed.
+
+      ```zsh
+      pnpm install
+      ```
+
+      -   If you encounter an error due to missing `pnpm`, install it globally with:
+
+          ```zsh
+          npm install -g pnpm
+          ```
+
+  3.  **Start the development server**:
+
+      Run the **Next.js** development server, allowing you to view your application locally.
+
+      ```zsh
+      pnpm dev
+      ```
+
+  4.  **Compile Sass files**:
+
+      Start Sass in watch mode to automatically compile Sass files to CSS whenever changes are made.<br>
+      This command will keep the Sass compiler running and watching for changes in the `assets/sass` directory, outputting the CSS to `assets/css`.
+
+      ```zsh
+      sass --watch assets/sass:assets/css --poll
+      ```
+
+  5.  **Adding packages, plugins, or libraries**:
+
+      To install new packages, plugins, or libraries, use `pnpm` with the appropriate package name. For example:
+
+      ```zsh
+      pnpm add <package-name>
+      ```
+
+  This will add the package to the project and make it available for use within your **Next.js** application.
 
   <br>
 </details>
