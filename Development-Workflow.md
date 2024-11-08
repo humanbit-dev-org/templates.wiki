@@ -351,7 +351,7 @@ Bootstrap a boilerplate for new projects.
     </summary>
     <br>
 
-&nbsp;&nbsp;&nbsp;&nbsp;This process doesn't involve a [**GUI**][GUI] on the **Docker Hub** interface; it's all done via the terminal.
+&nbsp;&nbsp;&nbsp;&nbsp;This process doesn't involve a [*GUI*][GUI] on the **Docker Hub** interface; it's all done via the terminal.
 
   1.  Log in to **Docker Hub** from the terminal:
 
@@ -527,8 +527,8 @@ Bootstrap a boilerplate for new projects.
       </details>
 
   5.  Once the files for building the images and containers are defined, run the command `docker-compose up -d`, where `-d` stands for "detached", meaning that it runs in the background. This command should be executed in the terminal from the directory where the previous files were placed.
-      -   First time run: Use this command (`docker-compose up -d`)
-      -   Subsequent runs: you can start the container directly from the **Docker Desktop** interface.
+      -   First time run: Use the `docker-compose up -d` command.
+      -   Subsequent runs: You can start the container directly from the **Docker Desktop** interface.
 
   <br>
 
@@ -543,7 +543,15 @@ Bootstrap a boilerplate for new projects.
   **THE FOLLOWING OPERATIONS ARE RUN *ONLY ONCE* <u>PER SERVER</u>.**
 
   1.  Enable database connection from any IP: [#](https://www.digitalocean.com/community/tutorials/how-to-allow-remote-access-to-mysql)
-      -   Open the `mysqld.cnf` file (either on the database server [NOT THE CONTAINER], or with `sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf`) and set `bind-address` to one of the following:
+      -   Open the `mysqld.cnf` file either "physically" via [*GUI*][GUI] on the database server (that is <u>NOT</u> in the container) or<br>
+          by running `sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf` from the terminal (can be executed anywhere).<br>
+          Then, set `bind-address` to whichever *one out of the three* following options:
+
+          <details>
+            <summary>
+              <code>mysqld.cnf</code>
+            </summary>
+          <br>
 
           ```
           bind-address            = *
@@ -557,20 +565,32 @@ Bootstrap a boilerplate for new projects.
           bind-address            = 0.0.0.0
           ```
 
-  2.  Create a MySQL user `'webuser'@'%'` (indicating a webuser account with no specified host): [#](https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql)
-      1.  Log into MySQL as root using the OS password:
+          <br>
+          </details>
+
+  2.  Create a **MySQL** user `'webuser'@'%'` (indicating a `webuser` account with no specified host): [#](https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql)
+
+      <details>
+        <summary>
+          i.  Login options:
+        </summary>
+
+      -   Log into **MySQL** as root using the OS password:
 
           ```
           sudo mysql
           ```
 
-      2.  Log into MySQL as root using the MySQL password:
+      -   Log into **MySQL** as root using the **MySQL** password:
 
           ```
           mysql -u root -p
           ```
 
-      3.  Create the user with a password:
+      <br>
+      </details>
+
+      2.  Create the user with a password:
 
           ```
           CREATE USER 'webuser'@'%' IDENTIFIED BY '<password>';
@@ -580,7 +600,7 @@ Bootstrap a boilerplate for new projects.
 
   **THE FOLLOWING OPERATIONS ARE RUN *ONLY ONCE* <u>PER PROJECT</u>.**
 
-  3.  Create the database with UTF-8 encoding: [#](https://dba.stackexchange.com/questions/76788/create-a-mysql-database-with-charset-utf-8/76789#76789)
+  3.  Create the database with **UTF-8** encoding: [#](https://dba.stackexchange.com/questions/76788/create-a-mysql-database-with-charset-utf-8/76789#76789)
 
       ```
       CREATE DATABASE <database-name> CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
@@ -622,29 +642,13 @@ Bootstrap a boilerplate for new projects.
 
   **THE FOLLOWING OPERATIONS ARE RUN *ONLY ONCE* <u>PER PROJECT</u>.**
 
-  At this point, switch to **VS Code**.
-
-  1.  Open the [**Remote Explorer**](https://marketplace.visualstudio.com/items?itemName=ms-vscode.remote-explorer) extension on the left, and ensure "Dev Containers" is selected in the dropdown at the top.<br>
-      In the "DEV CONTAINERS" section just below (visible due to the [**Dev Containers**](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension installed [earlier](#4--download-and-install-visual-studio-code)), expand it to see a list of all containers.<br>
-      Select the `db` container — this is <u>*NOT*</u> the one used for working on the code.
-      -   To operate inside a container *from the CLI*, use the command `docker exec -it {container_id} bash` from the directory containing the **Docker** setup files. [*OPTIONAL*]
-          > <sub>Replace `{container_id}` with the ID of the container you want to access.</sub>
-
-      <details>
-        <summary>
-          <b>NOTE</b>: When starting the <code>db</code> terminal (container?) from <b>VS Code</b>, it defaults to the <code>var/www/html</code> directory because this is set in <code>docker-compose.yml</code>.
-        </summary>
-      <br>
-
-      **ʀᴇꜰᴇʀᴇɴᴄᴇ**:
-
-      ```yaml
-      volumes:
-        - ./src:/var/www/html
-      ```
-
-      <br>
-      </details>
+  1.  At this point, switch to **VS Code**:
+      1.  Open the [**Remote Explorer**](https://marketplace.visualstudio.com/items?itemName=ms-vscode.remote-explorer) extension on the left, and ensure "Dev Containers" is selected in the dropdown at the top.<br>
+      2.  In the "DEV CONTAINERS" section just below (visible due to the [**Dev Containers**](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension installed [earlier](#4--download-and-install-visual-studio-code)), expand it to see a list of all containers.<br>
+      3.  Select the `db` container — this is <u>*NOT*</u> the one used for working on the code.
+          -   To operate inside a container *from the CLI*, use the command `docker exec -it {container_id} bash`<br>
+              from the directory containing the **Docker** setup files. [*OPTIONAL*]
+              > <sub>Replace `{container_id}` with the ID of the container you want to access.</sub>
 
   2.  Log into **MySQL** as root using the OS password: (<u>**TODO**: TESTING</u>)
 
@@ -712,27 +716,27 @@ Bootstrap a boilerplate for new projects.
 
   <br>
 
-  If you haven't already, switch to **VS Code**.
+  1.  If you haven't already, switch to **VS Code**.
+      1.  Open the [**Remote Explorer**](https://marketplace.visualstudio.com/items?itemName=ms-vscode.remote-explorer) extension on the left, and ensure "Dev Containers" is selected in the dropdown at the top.<br>
+      2.  In the "DEV CONTAINERS" section just below (visible due to the [**Dev Containers**](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension installed [earlier](#4--download-and-install-visual-studio-code)), expand it to see a list of all containers.<br>
+      3.  Select the `php-apache` container — <u>this is the one used for working on the code</u>.
+          -   To operate inside a container *from the CLI*, use the command `docker exec -it {container_id} bash`<br>
+              from the directory containing the **Docker** setup files. [*OPTIONAL*]
+              > <sub>Replace `{container_id}` with the ID of the container you want to access.</sub>
 
-  Open the [**Remote Explorer**](https://marketplace.visualstudio.com/items?itemName=ms-vscode.remote-explorer) extension on the left, and ensure "Dev Containers" is selected in the dropdown at the top.<br>
-  In the "DEV CONTAINERS" section just below (visible due to the [**Dev Containers**](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension installed [earlier](#4--download-and-install-visual-studio-code)), expand it to see a list of all containers.<br>
-  Select the `php-apache` container — <u>this is the one used for working on the code</u>.
-  -   To operate inside a container *from the CLI*, use the command `docker exec -it {container_id} bash` from the directory containing the **Docker** setup files. [*OPTIONAL*]
-      > <sub>Replace `{container_id}` with the ID of the container you want to access.</sub>
+          <details>
+            <summary>
+                  <sub><b>NOTE</b>: When starting the <code>php-apache</code> container, it defaults to the <code>var/www/html</code> directory because this is set in <code>docker-compose.yml</code>.</sub>
+            </summary>
+          <br>
 
-  <details>
-    <summary>
-      <b>NOTE</b>: When starting the <code>php-apache</code> terminal (container?) from <b>VS Code</b>, it defaults to the <code>var/www/html</code> directory because this is set in <code>docker-compose.yml</code>.
-    </summary>
-  <br>
+          **ʀᴇꜰᴇʀᴇɴᴄᴇ**:
 
-  **ʀᴇꜰᴇʀᴇɴᴄᴇ**:
-
-  ```yaml
-  volumes:
-    - ./src:/var/www/html
-  ```
-  </details>
+          ```yaml
+          volumes:
+            - ./src:/var/www/html
+          ```
+          </details>
 
   <br>
 
@@ -742,7 +746,7 @@ Bootstrap a boilerplate for new projects.
 
   1.  You can initialize a **Laravel** project with either:
       -   The command `composer create-project laravel/laravel <project_name>`, if you want to start from scratch rather than a from the **GitHub** [`clone`][clone].
-      -   <u>Or</u> by [*cloning*][clone] the [*repository*][repository] *from the [**CLI**][CLI]* with `git clone <repo-name>` <u>or</u> (*and the following will be the preferred method for this project*):
+      -   <u>Or</u> by [*cloning*][clone] the [*repository*][repository] from the [*CLI*][CLI] with `git clone <repo-name>` <u>or</u> (*and the following will be the preferred method for this project*):
 
           1.  Go to the [*repo*][repository] [templates](https://github.com/humanbit-dev-org/templates).
           2.  Create a new project by clicking "Use this template" > "Create a new [*repository*][repository]" (top right).
@@ -775,7 +779,7 @@ Bootstrap a boilerplate for new projects.
           <br>
           </details>
 
-      -   Then, run `cp .env.example .env` to copy the example configuration and set the database parameters.
+          > Alternatively, run `cp .env.example .env` to copy the example configuration and set the database parameters to start from scratch.
 
           ```zsh
           cp .env.example .env
@@ -793,6 +797,9 @@ Bootstrap a boilerplate for new projects.
       php artisan migrate
       ```
 
+      > <sub>For table drop and recreation: run `php artisan migrate:fresh`.</sub><br>
+      > <sub>For table drop, recreation and seeding: run `php artisan migrate:fresh --seed`.</sub>
+
   6.  Finally, run this command to seed the database with sample data: [*OPTIONAL*]
 
       ```zsh
@@ -806,11 +813,11 @@ Bootstrap a boilerplate for new projects.
       > These operations should be performed *only once* during <u>initial project setup</u>,<br>
       > and then *as needed* for <u>updates</u> to **Migrations**, **Factories**, or **Seeders**.
       >
-      > > <sub>**Global Database**: This should be done by *only one* team member (<u>cloud</u>).</sub>
+      > > <sub>**Global Database**: This should be done by *only one* team member. (<u>CLOUD</u>)</sub>
       >
-      > > <sub>**Local Database**: This should be done by *each individual* team member (<u>local</u>).</sub>
+      > > <sub>**Local Database**: This should be done by *each individual* team member. (<u>LOCAL</u>)</sub>
 
-      <br>
+  <br>
 
   ### Install *Backpack for Laravel* (database utility)
 
@@ -843,7 +850,8 @@ Bootstrap a boilerplate for new projects.
   3.  In `package.json`, define the following script to watch both **Prettier** and **Sass** changes in parallel:
 
       ```json
-      "watch-all": "concurrently \"onchange \\\"**/*\\\" --poll 1000 -- prettier --write --ignore-unknown {{changed}}\" \"sass --watch src/styles/scss/:src/styles/css/ --poll\""
+      "watch-all": "concurrently \"onchange \\\"../**/*\\\" --poll 1000 -- prettier --write --ignore-unknown {{changed}}\" \"sass --watch src/styles/scss/:src/styles/css/ --poll\""
+
       ```
 
   4.  Run the combined watch script with:
@@ -875,6 +883,7 @@ Bootstrap a boilerplate for new projects.
   ```zsh
   php artisan config:clear
   ```
+
   </details>
 
   <br>
