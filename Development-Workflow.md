@@ -9,6 +9,9 @@ Bootstrap a boilerplate for new projects.
 
   <br>
 
+  Since **Docker** relies on the real **Linux** kernel virtualization provided by **WSL 2** to run containers on **Windows**,<br>
+  all related procedures are covered before moving forward with processes involving external applications.
+
   ### 1.  Steps to Enable *Virtualization (VT-x/AMD-V)* in *BIOS/UEFI* [*macOS excluded*]
 
   Enabling **Virtualization (VT-x/AMD-V)** in the **BIOS/UEFI** interface is mandatory for **WSL 2** because it relies on virtualization technology to run the **Linux** kernel.<br>
@@ -320,9 +323,11 @@ Bootstrap a boilerplate for new projects.
 
   <br>
 
-  Check extensions:
+  <u>**TODO**</u>: CHECK EXTENSIONS >
   [#](https://hots.dev/setup-wsl-and-docker-on-windows/) · 
   [#](https://docker-docs.uclv.cu/docker-for-windows/wsl/)
+
+  <br>
 
   ### Docker
 
@@ -346,7 +351,7 @@ Bootstrap a boilerplate for new projects.
     </summary>
     <br>
 
-&nbsp;&nbsp;&nbsp;&nbsp;This process doesn't involve a GUI on the **Docker Hub** interface; it's all done via the terminal.
+&nbsp;&nbsp;&nbsp;&nbsp;This process doesn't involve a [**GUI**][GUI] on the **Docker Hub** interface; it's all done via the terminal.
 
   1.  Log in to **Docker Hub** from the terminal:
 
@@ -385,9 +390,11 @@ Bootstrap a boilerplate for new projects.
   <br>
   </details>
 
+  <br>
+
   ### Configure Docker to run essential services
 
-  1.  Before using **Docker** on **Windows**, install and enable **WSL2**, as **Docker** relies on it for virtualization (as explained in the [Setup](./Setup) section).
+  1.  Enabling **WSL 2** is a prerequisite to use **Docker**'s **Linux** kernel environment for containerization on **Windows** (covered in the [Setup](#setup-virtualization--wsl--shells--apps) section).
 
   2.  Create a directory to store configuration files and data for the virtualized containers, ensuring both `docker-compose.yml` and `Dockerfile` are placed in it, as these will be used to set up the containers.
 
@@ -531,9 +538,9 @@ Bootstrap a boilerplate for new projects.
     <summary>
       <b>Global</b>
     </summary>
-    <br>
+  <br>
 
-  **All of the following operations are run *only once* <u>per server</u>.**
+  **THE FOLLOWING OPERATIONS ARE RUN *ONLY ONCE* <u>PER SERVER</u>.**
 
   1.  Enable database connection from any IP: [#](https://www.digitalocean.com/community/tutorials/how-to-allow-remote-access-to-mysql)
       -   Open the `mysqld.cnf` file (either on the database server [NOT THE CONTAINER], or with `sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf`) and set `bind-address` to one of the following:
@@ -571,7 +578,7 @@ Bootstrap a boilerplate for new projects.
 
           > <sub>Replace `<password>` with the desired password.</sub>
 
-  **All of the following operations are run *only once* <u>per project</u>.**
+  **THE FOLLOWING OPERATIONS ARE RUN *ONLY ONCE* <u>PER PROJECT</u>.**
 
   3.  Create the database with UTF-8 encoding: [#](https://dba.stackexchange.com/questions/76788/create-a-mysql-database-with-charset-utf-8/76789#76789)
 
@@ -611,15 +618,35 @@ Bootstrap a boilerplate for new projects.
     <summary>
       <b>Local [<i>OPTIONAL</i>]</b>
     </summary>
-    <br>
+  <br>
 
-  **All of the following operations are run *only once* <u>per project</u>.**
+  **THE FOLLOWING OPERATIONS ARE RUN *ONLY ONCE* <u>PER PROJECT</u>.**
 
-  1.  Switch to **VS Code**, open the **Remote Explorer** extension on the left (using the **Dev Containers** extension, which shows the created containers), and select the "db" container. This will also be used for working on the code.
-      -   To operate inside a container *from the terminal*, use the command `docker exec -it {container_id} bash`. [*OPTIONAL*]
+  At this point, switch to **VS Code**.
+
+  1.  Open the [**Remote Explorer**](https://marketplace.visualstudio.com/items?itemName=ms-vscode.remote-explorer) extension on the left, and ensure "Dev Containers" is selected in the dropdown at the top.<br>
+      In the "DEV CONTAINERS" section just below (visible due to the [**Dev Containers**](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension installed [earlier](#4--download-and-install-visual-studio-code)), expand it to see a list of all containers.<br>
+      Select the `db` container — this is <u>*NOT*</u> the one used for working on the code.
+      -   To operate inside a container *from the CLI*, use the command `docker exec -it {container_id} bash` from the directory containing the **Docker** setup files. [*OPTIONAL*]
           > <sub>Replace `{container_id}` with the ID of the container you want to access.</sub>
 
-  2.  Log into **MySQL** as root using the OS password: (TODO: TESTING)
+      <details>
+        <summary>
+          <b>NOTE</b>: When starting the <code>db</code> terminal (container?) from <b>VS Code</b>, it defaults to the <code>var/www/html</code> directory because this is set in <code>docker-compose.yml</code>.
+        </summary>
+      <br>
+
+      **ʀᴇꜰᴇʀᴇɴᴄᴇ**:
+
+      ```yaml
+      volumes:
+        - ./src:/var/www/html
+      ```
+
+      <br>
+      </details>
+
+  2.  Log into **MySQL** as root using the OS password: (<u>**TODO**: TESTING</u>)
 
       ```
       sudo mysql
@@ -685,13 +712,17 @@ Bootstrap a boilerplate for new projects.
 
   <br>
 
-  From this point on, switch to **VS Code**, open the **Remote Explorer** extension on the left (using the **Dev Containers** extension, which shows the created containers), and select the `php-apache` container. This will be used for working on the code.
-  -   To operate inside a container *from the CLI*, use the command `docker exec -it {container_id} bash` from the root directory. [*OPTIONAL*]
+  If you haven't already, switch to **VS Code**.
+
+  Open the [**Remote Explorer**](https://marketplace.visualstudio.com/items?itemName=ms-vscode.remote-explorer) extension on the left, and ensure "Dev Containers" is selected in the dropdown at the top.<br>
+  In the "DEV CONTAINERS" section just below (visible due to the [**Dev Containers**](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension installed [earlier](#4--download-and-install-visual-studio-code)), expand it to see a list of all containers.<br>
+  Select the `php-apache` container — <u>this is the one used for working on the code</u>.
+  -   To operate inside a container *from the CLI*, use the command `docker exec -it {container_id} bash` from the directory containing the **Docker** setup files. [*OPTIONAL*]
       > <sub>Replace `{container_id}` with the ID of the container you want to access.</sub>
 
   <details>
     <summary>
-      <b>NOTE</b>: When starting the <code>php-apache</code> terminal from <b>VS Code</b>, it defaults to the <code>var/www/html</code> directory because this is set in <code>docker-compose.yml</code>.
+      <b>NOTE</b>: When starting the <code>php-apache</code> terminal (container?) from <b>VS Code</b>, it defaults to the <code>var/www/html</code> directory because this is set in <code>docker-compose.yml</code>.
     </summary>
   <br>
 
@@ -707,11 +738,11 @@ Bootstrap a boilerplate for new projects.
 
   ### Install dependencies and configure environment variables
 
-  The following steps should be done in the <u>root directory</u> (*the one named after the project*).
+  > <sub>The following steps should be done in the <u>root directory</u> (*the one named after the project*).</sub>
 
   1.  You can initialize a **Laravel** project with either:
       -   The command `composer create-project laravel/laravel <project_name>`, if you want to start from scratch rather than a from the **GitHub** [`clone`][clone].
-      -   <u>Or</u> by [*cloning*][clone] the [*repository*][repository] from the CLI with `git clone <repo-name>` <u>or</u> (*and the following will be the preferred method for this project*):
+      -   <u>Or</u> by [*cloning*][clone] the [*repository*][repository] *from the [**CLI**][CLI]* with `git clone <repo-name>` <u>or</u> (*and the following will be the preferred method for this project*):
 
           1.  Go to the [*repo*][repository] [templates](https://github.com/humanbit-dev-org/templates).
           2.  Create a new project by clicking "Use this template" > "Create a new [*repository*][repository]" (top right).
@@ -744,7 +775,7 @@ Bootstrap a boilerplate for new projects.
           <br>
           </details>
 
-      -   Then run `cp .env.example .env` to copy the example configuration and set the database parameters.
+      -   Then, run `cp .env.example .env` to copy the example configuration and set the database parameters.
 
           ```zsh
           cp .env.example .env
@@ -781,9 +812,11 @@ Bootstrap a boilerplate for new projects.
 
       <br>
 
-  ### Install [*Backpack for Laravel*](https://backpackforlaravel.com/) (database utility)
+  ### Install *Backpack for Laravel* (database utility)
 
-  The following steps should be done in the <u>root directory</u> (the one named after the project).
+  [**Backpack for Laravel**](https://backpackforlaravel.com/) is a tool to quickly set up and manage admin panels ([**CRUD**][CRUD] interfaces) for database records in **Laravel** apps.
+
+  > <sub>The following steps should be done in the <u>root directory</u> (*the one named after the project*).</sub>
 
   1.  Since we are inside **Docker**, the application's port 80, internally, is already exposed on port 80, not port 8080 (which is used to access the container externally). We must therefore temporarily modify the `.env` file as follows: `APP_URL=http://localhost:80/templates/public`
   2.  `composer require backpack/crud`
@@ -955,6 +988,11 @@ Bootstrap a boilerplate for new projects.
       -   Applying specific [*commits*][commit] from one [`branch`][branch] to another can be achieved by [*cherry-picking*][cherry-picking].
       -   Should any issues arise after changes are [*pushed*][push] and [*merged*][merge], **GitHub** allows you to rollback ([`reset`][reset]/[`revert`][revert]) and undo the changes.
 
+
+
+  [GUI]:            # "Graphical User Interface"
+  [CLI]:            # "Command-Line Interface"
+  [CRUD]:           # "Create, Read, Update, Delete"
   [repository]:     # "A 𝑟𝑒𝑝𝑜𝑠𝑖𝑡𝑜𝑟𝑦 stores your project's files and history, usually on platforms like 𝗚𝗶𝘁𝗛𝘂𝗯."
   [clone]:          # "𝐶𝑙𝑜𝑛𝑖𝑛𝑔 brings a full copy of a 𝑟𝑒𝑝𝑜𝑠𝑖𝑡𝑜𝑟𝑦 from 𝗚𝗶𝘁𝗛𝘂𝗯 to your local machine."
   [branch]:         # 'A 𝚋𝚛𝚊𝚗𝚌𝚑 is a separate "line" of development that you can create for working on large changes, like a new feature.'
