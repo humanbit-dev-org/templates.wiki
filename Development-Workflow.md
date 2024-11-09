@@ -107,6 +107,9 @@ Bootstrap a boilerplate for new projects.
 
   ### 3.  Suggested Shell Adjustments for Simplified Navigation [<em>OPTIONAL</em>]
 
+  Many commands require `sudo` access to install packages.<br>
+  Completing the procedure below allows these commands to run without needing a password.
+
   <details>
     <summary>
       <b>Configuration for Root, <i>Zsh</i>, and Shell Access</b>
@@ -280,18 +283,17 @@ Bootstrap a boilerplate for new projects.
   <br>
   </details>
 
-  >  <sub>**NOTE**: Initial commands here require sudo access to install packages. After completing the setup, you can configure root access to run commands without sudo in the steps below.</sub>
-
   <br>
 
   ### 4.  Download and install [**Visual Studio Code**](https://code.visualstudio.com/Download)
 
-  **Extensions** (check extensions):
-  -   https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl
-  -   https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack
-  -   https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers
-  -   https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-docker
+  **Extensions**:
 
+  -   [Remote Development](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack)
+  -   [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
+      > <sub>Although Docker's official [extension](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-docker) remains a solid option, the combination above offers greater flexibility in the long run.</sub>
+
+  <br>
 
   ### 5.  Download and install [**Docker Desktop**](https://www.docker.com/products/docker-desktop/)
 
@@ -320,12 +322,6 @@ Bootstrap a boilerplate for new projects.
   <summary>
     <h2>Environment (DOCKER / DB INFRA)</h2>
   </summary>
-
-  <br>
-
-  <u>**TODO**</u>: CHECK EXTENSIONS ➔
-  [#](https://hots.dev/setup-wsl-and-docker-on-windows/) · 
-  [#](https://docker-docs.uclv.cu/docker-for-windows/wsl/)
 
   <br>
 
@@ -395,6 +391,7 @@ Bootstrap a boilerplate for new projects.
   ### Configure Docker to run essential services
 
   1.  Enabling **WSL 2** is a prerequisite to use **Docker**'s **Linux** kernel environment for containerization on **Windows** (covered in the [Setup](#setup-virtualization--wsl--shells--apps) section).
+      [#](https://docker-docs.uclv.cu/docker-for-windows/wsl/) · [#](https://hots.dev/setup-wsl-and-docker-on-windows/)
 
   2.  Create a directory to store configuration files and data for the virtualized containers, ensuring both `docker-compose.yml` and `Dockerfile` are placed in it, as these will be used to set up the containers.
 
