@@ -323,7 +323,7 @@ Bootstrap a boilerplate for new projects.
 
   <br>
 
-  <u>**TODO**</u>: CHECK EXTENSIONS >
+  <u>**TODO**</u>: CHECK EXTENSIONS ➔
   [#](https://hots.dev/setup-wsl-and-docker-on-windows/) · 
   [#](https://docker-docs.uclv.cu/docker-for-windows/wsl/)
 
@@ -536,13 +536,13 @@ Bootstrap a boilerplate for new projects.
 
   <details>
     <summary>
-      <b>Global</b>
+      <b>Global (<u>shared</u>)</b>
     </summary>
   <br>
 
   **THE FOLLOWING OPERATIONS ARE RUN *ONLY ONCE* <u>PER SERVER</u>.**
 
-  1.  Enable database connection from any IP: [#](https://www.digitalocean.com/community/tutorials/how-to-allow-remote-access-to-mysql)
+  1.  Enable database connection from any IP. [#](https://www.digitalocean.com/community/tutorials/how-to-allow-remote-access-to-mysql)
       -   Open the `mysqld.cnf` file either "physically" via [*GUI*][GUI] on the database server (that is <u>NOT</u> in the container) or<br>
           by running `sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf` from the terminal (can be executed anywhere).<br>
           Then, set `bind-address` to whichever *one out of the three* following options:
@@ -568,20 +568,20 @@ Bootstrap a boilerplate for new projects.
           <br>
           </details>
 
-  2.  Create a **MySQL** user `'webuser'@'%'` (indicating a `webuser` account with no specified host): [#](https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql)
+  2.  Create a **MySQL** user `'webuser'@'%'` (indicating a `webuser` account accessible from any host). [#](https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql)
 
       <details>
         <summary>
-          i.  Login options:
+          i.  Choose a login option.
         </summary>
 
-      -   Log into **MySQL** as root using the OS password:
+      -   Log into **MySQL** as root using the OS password.
 
           ```
           sudo mysql
           ```
 
-      -   Log into **MySQL** as root using the **MySQL** password:
+      -   Log into **MySQL** as root using the **MySQL** password.
 
           ```
           mysql -u root -p
@@ -590,7 +590,7 @@ Bootstrap a boilerplate for new projects.
       <br>
       </details>
 
-      2.  Create the user with a password:
+      2.  Create a user with a password.
 
           ```
           CREATE USER 'webuser'@'%' IDENTIFIED BY '<password>';
@@ -600,7 +600,7 @@ Bootstrap a boilerplate for new projects.
 
   **THE FOLLOWING OPERATIONS ARE RUN *ONLY ONCE* <u>PER PROJECT</u>.**
 
-  3.  Create the database with **UTF-8** encoding: [#](https://dba.stackexchange.com/questions/76788/create-a-mysql-database-with-charset-utf-8/76789#76789)
+  3.  Create the database with **UTF-8** encoding. [#](https://dba.stackexchange.com/questions/76788/create-a-mysql-database-with-charset-utf-8/76789#76789)
 
       ```
       CREATE DATABASE <database-name> CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
@@ -608,7 +608,7 @@ Bootstrap a boilerplate for new projects.
 
       > <sub>Replace `<database-name>` with the actual database name (use lowercase with no spaces nor hyphens for best practice).</sub>
 
-  4.  Grant the user privileges to operate on the database:
+  4.  Grant the user privileges to operate on the database.
 
       ```
       GRANT ALL PRIVILEGES ON <database-name>.* TO 'webuser'@'%';
@@ -616,13 +616,13 @@ Bootstrap a boilerplate for new projects.
 
       > <sub>Replace `<database-name>` with the name you set on the previous step.</sub>
 
-  5.  Refresh privileges: [#](https://www.atlassian.com/data/admin/how-to-grant-all-privileges-on-a-database-in-mysql)
+  5.  Refresh privileges. [#](https://www.atlassian.com/data/admin/how-to-grant-all-privileges-on-a-database-in-mysql)
 
       ```
       FLUSH PRIVILEGES;
       ```
 
-  6.  Exit **MySQL**:
+  6.  Exit **MySQL**.
 
 
       ```
@@ -636,41 +636,51 @@ Bootstrap a boilerplate for new projects.
 
   <details>
     <summary>
-      <b>Local [<i>OPTIONAL</i>]</b>
+      <b>Local (<u>individual</u>) [<i>OPTIONAL</i>]</b>
     </summary>
   <br>
 
   **THE FOLLOWING OPERATIONS ARE RUN *ONLY ONCE* <u>PER PROJECT</u>.**
 
-  1.  At this point, switch to **VS Code**:
+  1.  At this point, switch to **VS Code**.
       1.  Open the [**Remote Explorer**](https://marketplace.visualstudio.com/items?itemName=ms-vscode.remote-explorer) extension on the left, and ensure "Dev Containers" is selected in the dropdown at the top.<br>
       2.  In the "DEV CONTAINERS" section just below (visible due to the [**Dev Containers**](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension installed [earlier](#4--download-and-install-visual-studio-code)), expand it to see a list of all containers.<br>
-      3.  Select the `db` container — this is <u>*NOT*</u> the one used for working on the code.
+      3.  Select the `db` container — this is <u>NOT</u> the one used for working on the code.
           -   To operate inside a container *from the CLI*, use the command `docker exec -it {container_id} bash`<br>
               from the directory containing the **Docker** setup files. [*OPTIONAL*]
               > <sub>Replace `{container_id}` with the ID of the container you want to access.</sub>
 
-  2.  Log into **MySQL** as root using the OS password: (<u>**TODO**: TESTING</u>)
+  2.  Create a **MySQL** user `'webuser'@'localhost'` (indicating a `webuser` account accessible only from `localhost`).
 
-      ```
-      sudo mysql
-      ```
+      <details>
+        <summary>
+          i.  Choose a login option.
+        </summary>
 
-  3.  Log into **MySQL** as root using the **MySQL** password:
+      -   Log into **MySQL** as root using the OS password. (<u>**TODO**: TESTING</u>)
 
-      ```
-      mysql -u root -p
-      ```
+          ```
+          sudo mysql
+          ```
 
-  4.  Create a user with a password:
+      -   Log into **MySQL** as root using the **MySQL** password.
 
-      ```
-      CREATE USER 'webuser'@'localhost' IDENTIFIED BY '<password>';
-      ```
+          ```
+          mysql -u root -p
+          ```
 
-      > <sub>Replace `<password>` with the desired password.</sub>
+      <br>
+      </details>
 
-  5.  Create the database with **UTF-8** encoding:
+      2.  Create a user with a password.
+
+          ```
+          CREATE USER 'webuser'@'localhost' IDENTIFIED BY '<password>';
+          ```
+
+          > <sub>Replace `<password>` with the desired password.</sub>
+
+  3.  Create the database with **UTF-8** encoding.
 
       ```
       CREATE DATABASE <database-name> CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
@@ -678,7 +688,7 @@ Bootstrap a boilerplate for new projects.
 
       > <sub>Replace `<database-name>` with the actual database name (use lowercase with no spaces nor hyphens for best practice).</sub>
 
-  6.  Grant the user privileges to operate on the database:
+  4.  Grant the user privileges to operate on the database.
 
       ```
       GRANT ALL PRIVILEGES ON <database-name>.* TO 'webuser'@'localhost';
@@ -686,13 +696,13 @@ Bootstrap a boilerplate for new projects.
 
       > <sub>Replace `<database-name>` with the name you set on the previous step.</sub>
 
-  7.  Refresh privileges:
+  5.  Refresh privileges.
 
       ```
       FLUSH PRIVILEGES;
       ```
 
-  8.  Exit **MySQL**:
+  6.  Exit **MySQL**.
 
 
       ```
@@ -726,7 +736,8 @@ Bootstrap a boilerplate for new projects.
 
           <details>
             <summary>
-                  <sub><b>NOTE</b>: When starting the <code>php-apache</code> container, it defaults to the <code>var/www/html</code> directory because this is set in <code>docker-compose.yml</code>.</sub>
+              <sub><b>NOTE</b>: When starting the <code>php-apache</code> container, it defaults to the
+              <code>var/www/html</code> directory because this is set in <code>docker-compose.yml</code>.</sub>
             </summary>
           <br>
 
@@ -762,14 +773,16 @@ Bootstrap a boilerplate for new projects.
       ```
 
   3.  Download the `.env` file from [`progetti aperti`](https://drive.google.com/file/d/1lha9WB1R3hQXlfBRMkeuujK6zAkNjIeQ/view?usp=drive_link) and paste it into the root directory.
-      -   If you want to use the global database, set the host to the server's IP.
-      -   If you want to use the local database, set the host to the container name (in this case, `db`).
+      -   If you want to use the global database (<u>shared</u>), set the host to the *server's IP*.
+      -   If you want to use the local database (<u>individual</u>), set the host to the *container name* (in this case, `db`).
 
           <details>
             <summary>
               <b>ʀᴇꜰᴇʀᴇɴᴄᴇ</b>
             </summary>
           <br>
+
+          `docker-compose.yml`
 
           ```yaml
           db:
@@ -779,11 +792,8 @@ Bootstrap a boilerplate for new projects.
           <br>
           </details>
 
-          > Alternatively, run `cp .env.example .env` to copy the example configuration and set the database parameters to start from scratch.
-
-          ```zsh
-          cp .env.example .env
-          ```
+          > <sub>**NOTE**: If starting from scratch, run <code>cp .env.example .env</code> to
+            copy the example configuration file and set the database parameters accordingly.</sub>
 
   4.  Run this command to create a unique application key for security:
 
@@ -797,8 +807,9 @@ Bootstrap a boilerplate for new projects.
       php artisan migrate
       ```
 
-      > <sub>For table drop and recreation: run `php artisan migrate:fresh`.</sub><br>
-      > <sub>For table drop, recreation and seeding: run `php artisan migrate:fresh --seed`.</sub>
+      > <sub>For table drop and recreation, run `php artisan migrate:fresh`.</sub>
+
+      > <sub>For table drop, recreation and seeding, run `php artisan migrate:fresh --seed`.</sub>
 
   6.  Finally, run this command to seed the database with sample data: [*OPTIONAL*]
 
@@ -808,14 +819,14 @@ Bootstrap a boilerplate for new projects.
 
       <br>
 
-      > <b>Note regarding steps <u>5</u> and <u>6</u> above</b>:<br>
+      > <b>Note regarding steps <u>5</u> and <u>6</u> above</b>:
       >
       > These operations should be performed *only once* during <u>initial project setup</u>,<br>
       > and then *as needed* for <u>updates</u> to **Migrations**, **Factories**, or **Seeders**.
       >
-      > > <sub>**Global Database**: This should be done by *only one* team member. (<u>CLOUD</u>)</sub>
+      > > <sub>**Global database (<u>shared</u>)**: This should be done by *only one* team member.</sub>
       >
-      > > <sub>**Local Database**: This should be done by *each individual* team member. (<u>LOCAL</u>)</sub>
+      > > <sub>**Local database (<u>individual</u>)**: This should be done by *each individual* team member.</sub>
 
   <br>
 
@@ -877,11 +888,11 @@ Bootstrap a boilerplate for new projects.
   ```
 
   ```zsh
-  php artisan route:clear
+  php artisan config:clear
   ```
 
   ```zsh
-  php artisan config:clear
+  php artisan route:clear
   ```
 
   </details>
