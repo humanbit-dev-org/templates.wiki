@@ -1,4 +1,4 @@
-# Create a *Next.js* application with an API-Only *Laravel* backend using *Docker*
+# Create a *Next.js* application with an API-only *Laravel* backend using *Docker*
 
 This guide aims to bootstrap a boilerplate for new projects in a practical fashion.
 
@@ -22,6 +22,8 @@ See each dedicated section for reference details.
   Without it, **WSL 2** will fail to start, restricting the system to **WSL 1** or leading to error messages.<br>
   Although **WSL 1** can function without this, enabling virtualization ensures compatibility with **WSL 2** for better performance and features.
 
+  > <sub>**NOTE**: The **BIOS/UEFI** interface is independent of the operating system and won't be affected by formatting the computer.</sub>
+
   1.  Restart your computer and press the relevant **BIOS/UEFI** interface key.
   1.  During startup, press the **BIOS/UEFI** interface key (typically [`Delete`][Delete], [`F2`][F2], [`F10`][F10], or [`F1`][F1], depending on your motherboard/brand).
   1.  Once in the **BIOS/UEFI** interface, navigate to the **Advanced or CPU Configuration** settings (*this varies by manufacturer*).
@@ -43,6 +45,7 @@ See each dedicated section for reference details.
   You'll need a [**Linux** distribution](https://distrowatch.com/) to access the command line, where the [kernel](https://en.wikipedia.org/wiki/Kernel_(operating_system)) (the operating system's core) operates.<br>
 
   1.  Open **Windows Terminal** (**PowerShell** or **Command Prompt**) <u>as administrator</u> (and leave it open for subsequent steps).
+      (<u>**TODO**: TEST STEPS IN POWERSHELL<u>)
   2.  Install **WSL**:
 
       For this setup, *where only CLI access is needed*, [**Debian**](https://www.debian.org/) is a good lightweight option with standard features. [#](https://www.microsoft.com/store/productId/9MSVKQC78PK6?ocid=pdpshare)<br>
@@ -293,7 +296,7 @@ See each dedicated section for reference details.
 
   **Extensions**:
 
-  -   [Remote Development](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack)
+  -   [Remote Explorer](https://marketplace.visualstudio.com/items?itemName=ms-vscode.remote-explorer)
   -   [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
       > <sub>Although Docker's official [extension](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-docker) remains a solid option, the combination above offers greater flexibility in the long run.</sub>
 
@@ -332,6 +335,11 @@ See each dedicated section for reference details.
   ### Docker
 
   **Docker** is a platform for building, shipping, and running applications in *containers*.
+
+  **Docker** containers create *isolated environments*, allowing applications to run with all dependencies and configurations encapsulated.
+
+  The **Docker** setup and environment configuration aims to keep both parts of the application functioning smoothly together,
+  with **Docker** containers separating **Laravel** and **Next.js** environments for flexibility and ease of deployment.
 
   -   **Key Concepts**:
 
@@ -527,7 +535,8 @@ See each dedicated section for reference details.
       <br>
       </details>
 
-  5.  Once the files for building the images and containers are defined, run the command `docker-compose up -d`, where `-d` stands for "detached", meaning that it runs in the background. This command should be executed in the terminal from the directory where the previous files were placed.
+  5.  Once the files for building the images and containers are defined, run the command `docker-compose up -d`, where `-d` stands for "detached", meaning that it runs in the background.<br>
+      <u>This command should be executed in the terminal from the directory where the previous files were placed.</u>
       -   First time run: Use the `docker-compose up -d` command.
       -   Subsequent runs: You can start the container directly from the **Docker Desktop** interface.
 
@@ -727,6 +736,11 @@ See each dedicated section for reference details.
 
   <br>
 
+  **Laravel** handles the backend (API, database interactions, and server-side functionality),
+  while **Next.js** is taking care of the frontend.<br>
+  This combination allows **Laravel** to serve as the *API-only* backend while
+  **Next.js** builds the user interface with [**React**](https://react.dev/).
+
   1.  If you haven't already, switch to **VS Code**.
       1.  Open the [**Remote Explorer**](https://marketplace.visualstudio.com/items?itemName=ms-vscode.remote-explorer) extension on the left, and ensure "Dev Containers" is selected in the dropdown at the top.<br>
       2.  In the "DEV CONTAINERS" section just below (visible due to the [**Dev Containers**](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension installed [earlier](#4--download-and-install-visual-studio-code)), expand it to see a list of all containers.<br>
@@ -774,6 +788,7 @@ See each dedicated section for reference details.
       ```
 
   3.  Download the `.env` file from [`progetti aperti`](https://drive.google.com/file/d/1lha9WB1R3hQXlfBRMkeuujK6zAkNjIeQ/view?usp=drive_link) and paste it into the root directory.
+      > <sub>**NOTE**: Make sure to re-add the initial dot, as **Google Drive** removes it.</sub>
       -   If you want to use the global database (<u>shared</u>), set the host to the *server's IP*.
       -   If you want to use the local database (<u>individual</u>), set the host to the *container name* (in this case, `db`).
 
@@ -901,7 +916,7 @@ See each dedicated section for reference details.
       cd frontend/
       ```
 
-  2.  Install dependencies with `pnpm`: [*INITIAL & UPDATES*]
+  2.  Install dependencies with `pnpm`: [*INITIAL INSTALL & DEPENDENCY UPDATES*]
 
       Run `pnpm install` to ensure all project dependencies are installed.
 
