@@ -69,7 +69,7 @@ See each dedicated section for reference details.
           wsl --setdefault Debian
           ```
 
-          > <sub>This ensures that Docker Desktop does not override the default distro with its own.
+          > <sub>This ensures that *Docker Desktop* does not override the default distro with its own.
           [#](https://stackoverflow.com/questions/76817989/3wsl-358-error-createprocessparsecommon789-failed-to-translate-z/77000249#77000249)</sub>
 
   <br>
@@ -415,7 +415,7 @@ See each dedicated section for reference details.
 
         Next, define the services you intend to use within the [`docker-compose.yml`](https://drive.google.com/file/d/1buYeS4CSI2Bzsi5m5nuRwUTHhgrBR_yD/view?usp=drive_link) file.
 
-        > <sub>Each 'container_name' <u>must</u> be unique.</sub>
+        > <sub>Each `container_name` <u>must</u> be unique.</sub>
 
         ```yaml
         version: '3.9'  # Optional, used for backward compatibility
@@ -890,7 +890,7 @@ See each dedicated section for reference details.
       chown -R www-data:www-data storage
       ```
 
-  5.  Revert the `.env` file to use port 8080 like so:
+  5.  Revert the `.env` file to use port **8080** like so:
 
       ```env
       APP_URL=http://localhost:8080/templates/public
