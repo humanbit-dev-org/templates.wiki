@@ -2,6 +2,8 @@
 
 This guide aims to bootstrap a boilerplate for new projects in a practical fashion.
 
+It follows a step-by-step progression from top to bottom.
+
 See each dedicated section for reference details.
 
 <details>
