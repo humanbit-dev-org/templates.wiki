@@ -415,20 +415,22 @@ See each dedicated section for reference details.
 
         Next, define the services you intend to use within the [`docker-compose.yml`](https://drive.google.com/file/d/1buYeS4CSI2Bzsi5m5nuRwUTHhgrBR_yD/view?usp=drive_link) file.
 
+        > <sub>Each 'container_name' <u>must</u> be unique.</sub>
+
         ```yaml
         version: '3.9'  # Optional, used for backward compatibility
         ```
 
         ```yaml
         services:
-          php-apache:
+          php-apache:  # PHP and Apache web server
             container_name: php-apache  # Name of the container
             build: .  # Build using the Dockerfile in the current directory
             volumes:
               - ./src:/var/www/html  # Map local `src` to `/var/www/html` in the container
             ports:
               - 8080:80  # Expose container port 80 on host port 8080
-          db:
+          db:  # MySQL database
             container_name: db  # Name of the container
             image: mysql:latest  # Use the latest MySQL image
             environment:
@@ -439,7 +441,7 @@ See each dedicated section for reference details.
               - ./db-data:/var/lib/mysql  # Persist database data
             ports:
               - 3306:3306  # Expose MySQL port
-          phpmyadmin_global:
+          phpmyadmin_global:  # phpMyAdmin for remote database access
             container_name: phpmyadmin_global  # Name of the container
             image: phpmyadmin/phpmyadmin:latest  # Use the latest phpMyAdmin image
             platform: linux/amd64  # Specify platform architecture
@@ -450,7 +452,7 @@ See each dedicated section for reference details.
               PMA_PORT: 3306  # Database port
             ports:
               - 8078:80  # Expose container port 80 on host port 8078
-          phpmyadmin_local:
+          phpmyadmin_local:  # phpMyAdmin for local database access
             container_name: phpmyadmin_local  # Name of the container
             image: phpmyadmin/phpmyadmin:latest  # Use the latest phpMyAdmin image
             platform: linux/amd64  # Specify platform architecture
@@ -485,7 +487,7 @@ See each dedicated section for reference details.
         ```dockerfile
         # Base image for the PHP and Apache environment
         FROM php:8.3-apache
-        # FROM php:apache  # Use to always pull the latest Apache version
+        # FROM php:apache  # Pull the latest Apache version
 
         # Set the working directory for Apache
         WORKDIR /var/www/html
@@ -494,13 +496,13 @@ See each dedicated section for reference details.
         RUN apt update -y && \
             apt install -y libicu-dev unzip zip curl ca-certificates build-essential software-properties-common gnupg && \
             apt clean && \
-            rm -rf /var/lib/apt/lists/*
+            update-ca-certificates
 
         # Install Node.js, npm, and pnpm from NodeSource for the latest versions
         RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - && \
-            apt install -y nodejs npm && \
-            npm install -g pnpm && \
-            rm -rf /var/lib/apt/lists/*
+            apt update -y && \
+            apt install -y nodejs && \
+            npm install -g pnpm
 
         # Install PHP extensions for database and internationalization support
         RUN docker-php-ext-install gettext intl pdo_mysql mysqli && \
@@ -522,9 +524,6 @@ See each dedicated section for reference details.
         RUN curl -OL $SASS_URL && \
             tar -xzf dart-sass-${SASS_VERSION}-linux-x64.tar.gz && \
             rm -rf dart-sass-${SASS_VERSION}-linux-x64.tar.gz
-
-        # Add Sass to the environment `PATH` again to ensure it's properly set
-        ENV PATH=$PATH:/usr/local/dart-sass
 
         # Reset the working directory back to the default
         WORKDIR /var/www/html
@@ -787,7 +786,8 @@ See each dedicated section for reference details.
       composer install
       ```
 
-  3.  Download the `.env` file from [`progetti aperti`](https://drive.google.com/file/d/1lha9WB1R3hQXlfBRMkeuujK6zAkNjIeQ/view?usp=drive_link) and paste it into the root directory.
+  3.  Download the `.env` file from [`progetti aperti`](https://drive.google.com/file/d/1lha9WB1R3hQXlfBRMkeuujK6zAkNjIeQ/view?usp=drive_link) and paste it into the root directory.<br>
+      `APP_URL` and `DB_DATABASE` <u>must</u> be changed according to the project's configuration.
       > <sub>**NOTE**: Make sure to re-add the initial dot, as **Google Drive** removes it.</sub>
       -   If you want to use the global database (<u>shared</u>), set the host to the *server's IP*.
       -   If you want to use the local database (<u>individual</u>), set the host to the *container name* (in this case, `db`).
