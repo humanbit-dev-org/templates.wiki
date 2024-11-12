@@ -1006,6 +1006,10 @@ See each dedicated section for reference details.
   <br>
 
   ```zsh
+  rm -rf .next node_modules pnpm-lock.yaml && pnpm install && pnpm run build
+  ```
+
+  ```zsh
   php artisan cache:clear
   ```
 
