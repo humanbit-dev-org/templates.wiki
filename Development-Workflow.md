@@ -534,11 +534,11 @@ See each dedicated section for reference details.
       <br>
       </details>
 
-  5.  Once the files for building the images and containers are defined, run the command `docker-compose up -d`, where `-d` stands for "detached", meaning that it runs in the background.<br>
+  5.  Once the files for building the images and containers are defined, run the command `docker-compose up -d`, where `-d` stands for "detached", meaning that it runs in the background (keeps the terminal free for other commands).<br>
       <u>This command should be executed in the terminal from the directory where the previous files were placed.</u>
       -   First time run: Use the `docker-compose up -d` command.
       -   Subsequent runs: You can start the container directly from the **Docker Desktop** interface.
-      > <sub>Run `docker-compose up build --no-cache` whenever you've updated the `Dockerfile` or need to apply changes to the image.</sub>
+      > <sub>Run `docker-compose up -d --build --no-cache` whenever you've updated the `Dockerfile` or need to apply changes to the image.</sub>
 
   <br>
 
