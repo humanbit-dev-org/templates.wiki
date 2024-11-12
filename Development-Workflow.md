@@ -534,11 +534,12 @@ See each dedicated section for reference details.
       <br>
       </details>
 
-  5.  Once the files for building the images and containers are defined, run the command `docker-compose up -d`, where `-d` stands for "detached", meaning that it runs in the background (keeps the terminal free for other commands).<br>
+  5.  Once the files for building the images and containers are defined, run the command `docker-compose up -d`, where `-d` stands for "detached", meaning that it runs in the background (will not show any output from them in the console and run them in the background).
+      [#](https://stackoverflow.com/a/39988980/24345277)<br>
       <u>This command should be executed in the terminal from the directory where the previous files were placed.</u>
       -   First time run: Use the `docker-compose up -d` command.
       -   Subsequent runs: You can start the container directly from the **Docker Desktop** interface.
-      > <sub>Run `docker-compose up -d --build --no-cache` whenever you've updated the `Dockerfile` or need to apply changes to the image.</sub>
+      > <sub>Run `docker-compose build --no-cache` whenever you've updated the `Dockerfile` or need to apply changes to the image.</sub>
 
   <br>
 
@@ -911,11 +912,13 @@ See each dedicated section for reference details.
 
   1.  Navigate to the frontend directory:
 
-      Change into the frontend directory, where all the Next.js frontend code is located.
+      Change into the frontend directory, where all the **Next.js** frontend code is located.
 
       ```zsh
       cd frontend/
       ```
+
+      > **Next.js** telemetry management [link](https://nextjs.org/telemetry).
 
   2.  Install dependencies with `pnpm`: [*INITIAL INSTALL & DEPENDENCY UPDATES*]
 
