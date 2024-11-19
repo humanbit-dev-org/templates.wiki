@@ -1006,7 +1006,12 @@ See each dedicated section for reference details.
   <br>
 
   ```zsh
-  rm -rf .next node_modules pnpm-lock.yaml && pnpm install && pnpm run build
+  pnpm run build > build.log 2>&1
+  ```
+
+  ```zsh
+  pnpm store prune && rm -rf .next node_modules pnpm-lock.yaml && pnpm install && pnpm run build
+  pnpm store prune && rm -rf .next node_modules pnpm-lock.yaml && pnpm install && pnpm run lint && pnpm run build
   ```
 
   ```zsh
