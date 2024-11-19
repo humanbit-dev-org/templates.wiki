@@ -964,7 +964,7 @@ See each dedicated section for reference details.
       3.  In `package.json`, define the following script to watch both **Prettier** and **Sass** changes in parallel:
 
           ```json
-          "watch-all": "concurrently \"onchange \\\"../**/*\\\" --poll 1000 -- prettier --write --ignore-unknown {{changed}}\" \"sass --watch src/styles/scss/:src/styles/css/ --poll\""
+          "watch-all": "concurrently \"onchange \\\"../**/*\\\" --poll 1000 -- prettier --write --ignore-unknown {{changed}}\" \"sass --watch src/static/scss/:src/static/css/ --poll\""
           ```
 
       4.  Run the combined watch script with:
@@ -982,7 +982,7 @@ See each dedicated section for reference details.
       This command will keep the Sass compiler running and watching for changes in the `assets/sass` directory, outputting the CSS to `assets/css`.
 
       ```zsh
-      sass --watch assets/sass:assets/css --poll
+      sass --watch src/static/scss/:src/static/css/ --poll
       ```
 
   5.  Adding packages, plugins, or libraries: [*OPTIONAL*]
