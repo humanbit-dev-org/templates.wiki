@@ -1005,14 +1005,29 @@ See each dedicated section for reference details.
     </summary>
   <br>
 
+  Make a log in Next.js:
+
   ```zsh
   pnpm run build > build.log 2>&1
   ```
 
+  Clean possibly troublesome cache files:
+
   ```zsh
   pnpm store prune && rm -rf .next node_modules pnpm-lock.yaml && pnpm install && pnpm run build
+  ```
+
+  ```zsh
   pnpm store prune && rm -rf .next node_modules pnpm-lock.yaml && pnpm install && pnpm run lint && pnpm run build
   ```
+
+  Prettier
+
+  ```zsh
+  pnpm prettier --check ../**/* --ignore-path .prettierignore
+  ```
+
+  Backpack?
 
   ```zsh
   php artisan cache:clear
