@@ -117,3 +117,17 @@ If cloning succeeds, SSH authentication is fully set up.
 ---
 
 This guide ensures anyone can **log in with SSH, authenticate GitHub, and pull updates** on this server.
+
+***
+
+# Pull on test server
+
+1.  Log on server via WinSCP.
+2.  Log in with superuser (root).
+3.  Navigate to project's src
+4.  git pull (origin main)
+5.  docker ps
+6.  Copy app ID
+7.  Navigate to frontend
+8.  pnpm build
+9.  If server isn't started: pnpm start
