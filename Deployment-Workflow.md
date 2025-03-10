@@ -123,11 +123,12 @@ This guide ensures anyone can **log in with SSH, authenticate GitHub, and pull u
 # Pull on test server
 
 1.  Log on server via WinSCP.
-2.  Log in with superuser (root).
-3.  Navigate to project's src
-4.  git pull (origin main)
-5.  docker ps
-6.  Copy app ID
-7.  Navigate to frontend
-8.  pnpm build
-9.  If server isn't started: pnpm start
+1.  Log in with superuser (root).
+1.  Navigate to project's src
+1.  git pull (origin main)
+1.  docker ps
+1.  Copy app ID
+1.  Enter container
+1.  Navigate to frontend
+1.  pnpm build
+1.  If server isn't started: pnpm start
