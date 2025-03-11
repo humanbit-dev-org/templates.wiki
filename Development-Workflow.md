@@ -1008,7 +1008,7 @@ See each dedicated section for reference details.
   Make a log in Next.js:
 
   ```zsh
-  pnpm run build > build.log 2>&1
+  pnpm build > build.log 2>&1
   ```
 
   Clean possibly troublesome cache files:
