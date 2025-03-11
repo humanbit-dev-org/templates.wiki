@@ -130,5 +130,6 @@ This guide ensures anyone can **log in with SSH, authenticate GitHub, and pull u
 1.  Copy app ID
 1.  Enter container with `docker exec -it {container_id} bash`
 1.  Navigate to frontend
+1.  `pnpm stop`
 1.  `pnpm build` or `pnpm store prune && rm -rf .next node_modules pnpm-lock.yaml && pnpm install && pnpm build` in case of bad build.
-1.  If server isn't started: `pnpm start`
+1.  `pnpm start`
