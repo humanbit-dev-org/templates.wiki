@@ -1014,11 +1014,7 @@ See each dedicated section for reference details.
   Clean possibly troublesome cache files:
 
   ```zsh
-  pnpm store prune && rm -rf .next node_modules pnpm-lock.yaml && pnpm install && pnpm run build
-  ```
-
-  ```zsh
-  pnpm store prune && rm -rf .next node_modules pnpm-lock.yaml && pnpm install && pnpm run lint && pnpm run build
+  pnpm store prune && rm -rf .next node_modules pnpm-lock.yaml && pnpm install && pnpm build
   ```
 
   Prettier
@@ -1039,6 +1035,10 @@ See each dedicated section for reference details.
 
   ```zsh
   php artisan route:clear
+  ```
+
+  ```zsh
+  php artisan optimize:clear
   ```
 
   </details>
