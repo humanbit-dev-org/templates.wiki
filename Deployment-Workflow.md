@@ -122,7 +122,7 @@ This guide ensures anyone can **log in with SSH, authenticate GitHub, and pull u
 
 # Pull on test server
 
-1.  Log on server via file transfer applications (WinSCP [Windows]/Cyberduck [Mac]).
+1.  Log on server via file transfer applications (WinSCP [Windows]/Cyberduck [macOS]).
 1.  Log in with superuser (root).
 1.  Navigate to project's `src`
 1.  `git pull` (origin main)
