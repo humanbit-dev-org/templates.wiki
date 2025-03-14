@@ -153,6 +153,80 @@ All related files are stored in the `frontend` folder:
   <br>
 </details>
 
+### **Global Provider – Quick Manual**  
+
+#### **1️⃣ Create the Provider**  
+- **Location:** `/providers/GlobalProvider.jsx`  
+- **Purpose:** Stores **global state & shared API data**  
+- **Includes:** `useState` for data, `createContext`, and `useContext`  
+
+```jsx
+"use client";
+import { createContext, useContext, useState } from "react";
+
+const GlobalContext = createContext();
+
+export function GlobalProvider({ children }) {
+  const [globalState, setGlobalState] = useState({});
+  const [apiData, setApiData] = useState(null);
+
+  return (
+    <GlobalContext.Provider value={{ globalState, setGlobalState, apiData, setApiData }}>
+      {children}
+    </GlobalContext.Provider>
+  );
+}
+
+export function useGlobalContext() {
+  return useContext(GlobalContext);
+}
+```
+
+---
+
+#### **2️⃣ Add It to Root Layout**  
+- **Location:** `/app/[lang]/layout.js`  
+- **Wraps `<GlobalProvider>` around `children`**  
+
+```jsx
+import { GlobalProvider } from "@/providers/GlobalProvider";
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <GlobalProvider>{children}</GlobalProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+---
+
+#### **3️⃣ Use It in Any Component**  
+- **Import & call `useGlobalContext()`**  
+- **Read & update state**  
+
+```jsx
+import { useGlobalContext } from "@/providers/GlobalProvider";
+
+export default function MyComponent() {
+  const { globalState, setGlobalState } = useGlobalContext();
+
+  return <button onClick={() => setGlobalState({ clicked: true })}>Click</button>;
+}
+```
+
+---
+
+### **🔹 Summary**  
+✅ **Store state & API data in `GlobalProvider.jsx`**  
+✅ **Wrap the app in `GlobalProvider` (inside `layout.js`)**  
+✅ **Access it anywhere with `useGlobalContext()`**  
+
+Done. **No prop drilling, global state available anywhere.** 🚀
+
 ***
 
 ## Sass (SCSS)
