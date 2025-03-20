@@ -123,12 +123,12 @@ This guide ensures anyone can **log in with SSH, authenticate GitHub, and pull u
 # Pull on test server
 
 1.  Log on server via **file transfer application* (WinSCP [Windows]/Cyberduck [macOS]).
-1.  Log in with superuser (root).
+1.  Log in with superuser (root). [*OPTIONAL*]
 1.  Navigate to project's `src`
-1.  `git pull` (origin main)
+1.  `git pull` [origin main] (in case of conflict: run `git reset --hard HEAD` first)
 1.  `docker ps` > Copy `app` ID
 1.  Enter container with `docker exec -it {container_id} bash`
 1.  Navigate to `frontend`
 1.  `pnpm stop`
-1.  `pnpm build` or `pnpm store prune && rm -rf .next node_modules pnpm-lock.yaml && pnpm install && pnpm build` in case of bad build.
+1.  `pnpm install && pnpm build` (in case of conflict: `pnpm store prune && rm -rf .next .turbo .tsbuildinfo node_modules pnpm-lock.yaml && pnpm install && pnpm build`.
 1.  `pnpm start`
