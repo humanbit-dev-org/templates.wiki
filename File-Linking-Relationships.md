@@ -267,3 +267,14 @@ All related files can be found within the `static` folder.
 
   <br>
 </details>
+
+
+## **Favicon Guide**
+
+**Generate here:** [RealFaviconGenerator](https://realfavicongenerator.net/favicon-generator/nextjs)
+
+### **Recommended Source Image**
+- **Format:** **SVG (best) or PNG**
+- **SVG** → Scales perfectly (**512x512px+** recommended)
+- **PNG** → Use at least **512x512px** (**1024x1024px** preferred)
+- **Proportions:** **Square (1:1 ratio)**
