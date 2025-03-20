@@ -1005,17 +1005,37 @@ See each dedicated section for reference details.
     </summary>
   <br>
 
-  Make a log in Next.js:
+  -   Clear problematic cache files:
+
+  ```zsh
+  pnpm store prune && rm -rf .next .turbo .tsbuildinfo node_modules pnpm-lock.yaml && pnpm install && pnpm build
+  ```
+
+  > <sub>Removes old caches and build artifacts.</sub><br>
+  > <sub>Reinstalls dependencies and rebuilds the project fresh.</sub>
+
+  -   Update dependencies after initial app building (once per project):
+
+  ```zsh
+  pnpm config set auto-install-peers true && pnpm update --latest
+  ```
+
+  > <sub>Enables automatic peer dependency installation.</sub><br>
+  > <sub>Ensures all packages are updated to the latest versions.</sub>
+
+  -   Restart **VS Code**'s **TypeScript** server:
+
+  Press `Cmd + Shift + P` → **Restart TS Server**.
+  
+  > <sub>Refreshes TypeScript after major dependency changes.</sub>
+
+  -   Log the **Next.js** build:
 
   ```zsh
   pnpm build > build.log 2>&1
   ```
 
-  Clean possibly troublesome cache files:
-
-  ```zsh
-  pnpm store prune && rm -rf .next node_modules pnpm-lock.yaml && pnpm install && pnpm build
-  ```
+  > <sub>Captures all build logs (including errors and warnings) in `build.log` for debugging.</sub>
 
   Prettier
 
