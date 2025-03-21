@@ -1026,7 +1026,7 @@ See each dedicated section for reference details.
     && pnpm update --latest
   ```
 
-  > <sub>Enables automatic peer dependency installation.</sub><br>
+  > <sub>Installs known peer dependencies previously declared in `install-peer-deps.sh`.</sub><br>
   > <sub>Ensures all packages are updated to the latest minor/patch version.</sub>
 
   -   Bumps all packages (including breaking major versions) to the latest:
