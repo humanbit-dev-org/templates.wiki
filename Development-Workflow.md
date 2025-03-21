@@ -1008,20 +1008,32 @@ See each dedicated section for reference details.
   -   Clear problematic cache files:
 
   ```zsh
-  pnpm store prune && rm -rf .next .turbo .tsbuildinfo node_modules pnpm-lock.yaml && pnpm install && pnpm build
+  pnpm store prune \
+    && rm -rf .next .turbo .tsbuildinfo node_modules pnpm-lock.yaml \
+    && pnpm install \
+    && pnpm build
   ```
 
   > <sub>Removes old caches and build artifacts.</sub><br>
   > <sub>Reinstalls dependencies and rebuilds the project fresh.</sub>
 
-  -   Update dependencies after initial app building (once per project):
+  -   Update dependencies after initial app build (once per project):
 
   ```zsh
-  pnpm config set auto-install-peers true && pnpm update --latest
+  npm install -g pnpm@latest \
+    && pnpm exec next telemetry disable \
+    && ./install-peer-deps.sh \
+    && pnpm update --latest
   ```
 
   > <sub>Enables automatic peer dependency installation.</sub><br>
-  > <sub>Ensures all packages are updated to the latest versions.</sub>
+  > <sub>Ensures all packages are updated to the latest minor/patch version.</sub>
+
+  -   Bumps all packages (including breaking major versions) to the latest:
+
+  ```zsh
+  pnpm up --latest
+  ```
 
   -   Restart **VS Code**'s **TypeScript** server:
 
