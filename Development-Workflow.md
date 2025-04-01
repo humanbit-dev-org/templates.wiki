@@ -1009,7 +1009,7 @@ See each dedicated section for reference details.
 
   ```zsh
   pnpm store prune \
-    && rm -rf .next .turbo .tsbuildinfo node_modules pnpm-lock.yaml \
+    && rm -rf .next .turbo .tsbuildinfo node_modules \
     && pnpm install \
     && pnpm build
   ```
