@@ -1022,11 +1022,9 @@ See each dedicated section for reference details.
   ```zsh
   npm install -g pnpm@latest \
     && pnpm exec next telemetry disable \
-    && ./install-peer-deps.sh \
     && pnpm update --latest
   ```
 
-  > <sub>Installs known peer dependencies previously declared in `install-peer-deps.sh`.</sub><br>
   > <sub>Ensures all packages are updated to the latest minor/patch version.</sub>
 
   -   Bumps all packages (including breaking major versions) to the latest:
