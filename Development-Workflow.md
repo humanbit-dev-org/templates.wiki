@@ -1032,7 +1032,7 @@ See each dedicated section for reference details.
 
   ```zsh
   npm install -g pnpm@latest \
-    && pnpm up --latest \
+    && pnpm up --latest --depth=0 \
     && pnpm build
   ```
 
