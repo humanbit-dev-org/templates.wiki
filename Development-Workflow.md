@@ -1032,7 +1032,7 @@ See each dedicated section for reference details.
 
   ```zsh
   npm install -g pnpm@latest \
-    && pnpm up --latest --depth=0 \
+    && node ./pnpm-update.js \
     && pnpm build
   ```
 
@@ -1041,6 +1041,13 @@ See each dedicated section for reference details.
   Press `Cmd + Shift + P` → **Restart TS Server**.
   
   > <sub>Refreshes TypeScript after major dependency changes.</sub>
+
+  -   Reset the registry (safest default):
+
+  ```zsh
+  pnpm config get registry
+  pnpm set registry https://registry.npmjs.org/
+  ```
 
   -   Log the **Next.js** build:
 
