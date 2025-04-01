@@ -1022,7 +1022,8 @@ See each dedicated section for reference details.
   ```zsh
   npm install -g pnpm@latest \
     && pnpm exec next telemetry disable \
-    && pnpm update --latest
+    && pnpm up \
+    && pnpm build
   ```
 
   > <sub>Ensures all packages are updated to the latest minor/patch version.</sub>
@@ -1030,7 +1031,8 @@ See each dedicated section for reference details.
   -   Bumps all packages (including breaking major versions) to the latest:
 
   ```zsh
-  pnpm up --latest
+  pnpm up --latest \
+    && pnpm build
   ```
 
   -   Restart **VS Code**'s **TypeScript** server:
