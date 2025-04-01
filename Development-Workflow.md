@@ -1020,7 +1020,7 @@ See each dedicated section for reference details.
   -   Update dependencies after initial app build (once per project):
 
   ```zsh
-  npm install -g pnpm@latest \
+  npm install -g pnpm \
     && pnpm exec next telemetry disable \
     && pnpm up \
     && pnpm build
@@ -1031,7 +1031,8 @@ See each dedicated section for reference details.
   -   Bumps all packages (including breaking major versions) to the latest:
 
   ```zsh
-  pnpm up --latest \
+  npm install -g pnpm@latest \
+    && pnpm up --latest \
     && pnpm build
   ```
 
