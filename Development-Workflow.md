@@ -1032,7 +1032,7 @@ See each dedicated section for reference details.
 
   ```zsh
   npm install -g pnpm@latest \
-    && node ./pnpm-update.js \
+    && jq -r '(.dependencies // {} + .devDependencies // {}) | to_entries[] | select(.value | test("^[^0-9]")) | .key' package.json | xargs pnpm up --latest
     && pnpm build
   ```
 
@@ -1061,6 +1061,14 @@ See each dedicated section for reference details.
 
   ```zsh
   pnpm prettier --check ../**/* --ignore-path .prettierignore
+  ```
+
+  Docker
+
+  Force a rebuild
+
+  ```zsh
+  docker-compose up -d --build
   ```
 
   Backpack?
