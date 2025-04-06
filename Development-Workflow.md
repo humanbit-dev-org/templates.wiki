@@ -1032,7 +1032,7 @@ See each dedicated section for reference details.
 
   ```zsh
   npm install -g pnpm@latest \
-    && jq -r '.dependencies, .devDependencies | select(.) | to_entries[] | select(.value | test("^[^0-9]")) | .key' package.json | xargs pnpm up --latest
+    && jq -r '.dependencies, .devDependencies | select(.) | to_entries[] | select(.value | test("^[^0-9]")) | .key' package.json | xargs pnpm up --latest \
     && pnpm build
   ```
 
