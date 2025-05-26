@@ -827,7 +827,7 @@ See each dedicated section for reference details.
 
       > <sub>For table drop and recreation, run `php artisan migrate:fresh`.</sub>
 
-      > <sub>For table drop, recreation and seeding, run `php artisan migrate:fresh --seed`.</sub>
+      > <sub>For table drop, recreation and seeding (using <u>APP_ENV=production</u>), run `php artisan migrate:fresh:safe --seed --p="<APP_NAME>"`.</sub>
 
   6.  Finally, run this command to seed the database with sample data: [*OPTIONAL*]
 
