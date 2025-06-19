@@ -534,12 +534,12 @@ See each dedicated section for reference details.
       <br>
       </details>
 
-  5.  Once the files for building the images and containers are defined, run the command `docker-compose up -d`, where `-d` stands for "detached", meaning that it runs in the background (will not show any output from them in the console and run them in the background).
+  5.  Once the files for building the images and containers are defined, run the command `docker compose up -d`, where `-d` stands for "detached", meaning that it runs in the background (will not show any output from them in the console and run them in the background).
       [#](https://stackoverflow.com/a/39988980/24345277)<br>
       <u>This command should be executed in the terminal from the directory where the previous files were placed.</u>
-      -   First time run: Use the `docker-compose up -d` command.
+      -   First time run: Use the `docker compose up -d` command.
       -   Subsequent runs: You can start the container directly from the **Docker Desktop** interface.
-      > <sub>Run `docker-compose build --no-cache && docker-compose up --force-recreate -d` after updating the `Dockerfile` or to rebuild the image and apply configuration changes (<u>volumes are preserved</u>).</sub>
+      > <sub>Run `docker compose down --remove-orphans && docker compose build --no-cache && docker compose create` after updating the `Dockerfile` or to rebuild the image and apply configuration changes (<u>volumes are preserved</u>).</sub>
 
   <br>
 
@@ -1068,7 +1068,7 @@ See each dedicated section for reference details.
   Force a rebuild
 
   ```zsh
-  docker-compose up -d --build
+  docker compose build --no-cache
   ```
 
   Backpack?
