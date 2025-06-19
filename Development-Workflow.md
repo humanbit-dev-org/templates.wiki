@@ -539,7 +539,7 @@ See each dedicated section for reference details.
       <u>This command should be executed in the terminal from the directory where the previous files were placed.</u>
       -   First time run: Use the `docker-compose up -d` command.
       -   Subsequent runs: You can start the container directly from the **Docker Desktop** interface.
-      > <sub>Run `docker-compose up --build --no-cache --force-recreate -d` after updating the `Dockerfile` or to rebuild the image and apply configuration changes (<u>volumes are preserved</u>).</sub>
+      > <sub>Run `docker-compose build --no-cache && docker-compose up --force-recreate -d` after updating the `Dockerfile` or to rebuild the image and apply configuration changes (<u>volumes are preserved</u>).</sub>
 
   <br>
 
