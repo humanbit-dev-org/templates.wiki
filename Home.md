@@ -1,1 +1,5 @@
-Welcome to the templates wiki!
+### Navigation structure
+
+-   Pages
+-   Sidebar
+-   Footer
