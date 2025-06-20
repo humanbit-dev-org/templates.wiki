@@ -6,6 +6,10 @@
 ### `Dockerfile`
 -   [ ] Research the viability of creating images with services (like `SASS_VERSION`) updated to their latest version
 
+### Structure
+-   [ ] Search different name for the base `src` folder to avoid confusion with the Next.js `src` one
+-   [ ] Move all backend folders on root to a dedicated folder for clarity, adjusting path changes accordingly
+
 ### `.env`
 -   [ ] Check if comment is removed from `APP_KEY` upon running `php artisan key:generate`
 -   [ ] Find a better email service
@@ -17,3 +21,9 @@
 
 ### `.gitignore`
 -   [ ] Finish merging both files into one, refactor it, and place it on root
+
+### Next.js
+-   [ ] Check origin of the "SEO fetch failed: 500" warning on the terminal
+
+### Documentation
+-   [ ] Update docs to current repo state
