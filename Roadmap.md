@@ -7,11 +7,11 @@
 -   [ ] Research the viability of creating images with services (like `SASS_VERSION`) updated to their latest version
 
 ### Structure
--   [ ] Search different name for the base `src` folder to avoid confusion with the Next.js `src` one
+-   [x] Search different name for the source folder `src` to avoid confusion with the Next.js's `src` one
 -   [ ] Move all backend folders on root to a dedicated folder for clarity, adjusting path changes accordingly
 
 ### `.env`
--   [ ] Check if comment is removed from `APP_KEY` upon running `php artisan key:generate`
+-   [x] Check if comment is removed from `APP_KEY` upon running `php artisan key:generate`
 -   [ ] Find a better email service
 -   [x] Check if running `php artisan migrate:fresh:safe --p="<APP_NAME>"` works if `APP_NAME` value is between quotes
 -   [ ] Check clarity of "VERSION" comments and Stripe value placeholder
