@@ -24,6 +24,7 @@
 
 ### Next.js
 -   [ ] Check origin of the "SEO fetch failed: 500" warning on the terminal
+-   [ ] Check origin of the "GET /it/.well-known/appspecific/com.chrome.devtools.json 404" warning on the terminal
 
 ### Documentation
 -   [ ] Update docs to current repo state
