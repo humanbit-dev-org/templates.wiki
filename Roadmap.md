@@ -1,5 +1,5 @@
 ### `docker-compose.yml`
--   [ ] Research services and containers naming conventions to avoid image names
+-   [x] Research services and containers naming conventions to avoid image names
     like `very-long-project-name-very-long-project-name-app`<br>
     Could names across projects be simplified/unified?
 
