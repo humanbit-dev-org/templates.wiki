@@ -1057,6 +1057,19 @@ See each dedicated section for reference details.
 
   > <sub>Captures all build logs (including errors and warnings) in `build.log` for debugging.</sub>
 
+  GitHub
+
+  ```zsh
+  git rm -r --cached .
+  git add .
+  ```
+
+  > <sub>Untrack and re-track all files in a Git repository.</sub>
+
+  ```zsh
+  rm -f .git/index.lock
+  ```
+
   Prettier
 
   ```zsh
