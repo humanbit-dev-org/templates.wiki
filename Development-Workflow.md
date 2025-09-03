@@ -822,7 +822,7 @@ See each dedicated section for reference details.
   5.  Next, run this command to create the tables in the database:
 
       ```zsh
-      php artisan migrate
+      php artisan migrate:safe
       ```
 
       > <sub>For table drop and recreation, run `php artisan migrate:fresh`.</sub>
