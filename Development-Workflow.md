@@ -852,7 +852,7 @@ See each dedicated section for reference details.
 
   [**Backpack for Laravel**](https://backpackforlaravel.com/) is a tool to quickly set up and manage admin panels ([**CRUD**][CRUD] interfaces) for database records in **Laravel** apps.
 
-  > <sub>The following steps should be done in the <u>root directory</u> (*the one named after the project*).</sub>
+  > <sub>The following steps should be done in the <u>`backend`</u> directory.</sub>
 
   1.  Inside Docker, the application runs on internal port **80**, while the external port for accessing it is **8080**.<br>
       Temporarily update the `.env` file to match this setup:
@@ -906,6 +906,8 @@ See each dedicated section for reference details.
   <br>
 
   ### Initialize the *Next.js* frontend (run each time the container starts)
+
+  > <sub>The following steps should be done in the <u>`frontend`</u> directory.</sub>
 
   Follow these steps to set up and start the **Next.js** frontend within the container.<br>
   Make sure to execute these commands each time the container restarts:
