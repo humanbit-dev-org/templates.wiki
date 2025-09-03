@@ -769,7 +769,7 @@ See each dedicated section for reference details.
 
   ### Install dependencies and configure environment variables
 
-  > <sub>The following steps should be done in the <u>root directory</u> (*the one named after the project*).</sub>
+  > <sub>The following steps should be done in the <u>`backend`</u> directory.</sub>
 
   1.  You can initialize a **Laravel** project with either:
       -   The command `composer create-project laravel/laravel <project_name>`, if you want to start from scratch rather than a from the **GitHub** [`clone`][clone].
@@ -858,7 +858,7 @@ See each dedicated section for reference details.
       Temporarily update the `.env` file to match this setup:
 
       ```env
-      APP_URL=http://localhost:80/templates/public
+      APP_URL=http://localhost:80/templates/backend/public
       ```
 
       <details>
@@ -887,20 +887,20 @@ See each dedicated section for reference details.
   4.  Set the correct permissions for the storage directory.
 
       ```zsh
-      chmod -R 775 storage/
-      chown -R www-data:www-data storage
+      chmod -R 775 ../*
+      chown -R www-data:www-data ../*
       ```
 
   5.  Revert the `.env` file to use port **8080** like so:
 
       ```env
-      APP_URL=http://localhost:8080/templates/public
+      APP_URL=http://localhost:8080/templates/backend/public
       ```
 
   6.  The admin panel will now be accessible at:
 
       ```plaintext
-      http://localhost:8080/templates/public/admin
+      http://localhost:8080/templates/backend/public/admin
       ```
 
   <br>
@@ -910,9 +910,9 @@ See each dedicated section for reference details.
   Follow these steps to set up and start the **Next.js** frontend within the container.<br>
   Make sure to execute these commands each time the container restarts:
 
-  1.  Navigate to the frontend directory:
+  1.  Navigate to the `frontend` directory:
 
-      Change into the frontend directory, where all the **Next.js** frontend code is located.
+      Change into the `frontend` directory, where all the **Next.js** frontend code is located.
 
       ```zsh
       cd frontend/
@@ -942,7 +942,7 @@ See each dedicated section for reference details.
       pnpm dev
       ```
 
-  4.  Compile **Sass** files:
+  4.  Compile **Sass** files [DEPRECATED]:
 
       <details>
         <summary>
