@@ -58,22 +58,24 @@ In order to split code into logical blocks, the relationship structure between f
   │   │   ├── config/                 → Project-wide constants
   │   │   │   └── settings.js         → Global app settings (e.g., theme, language options)
   │   │   │
-  │   │   ├── hooks/                  → Custom React hooks for state & side effects
+  │   │   ├── hooks/                  → Reusable functions that get information while the user is interacting with the site
   │   │   │   ├── useAuth.js          → Handles authentication state
   │   │   │   ├── useSectionScroll.js → Scroll-based navigation logic
   │   │   │   ├── useTheme.js         → Manages dark/light theme switching
   │   │   │   └── ...                 → Any other custom hooks
   │   │   │
-  │   │   ├── lib/                    → External services, API wrappers, and DB connections
-  │   │   │   ├── db.js               → Database connection setup (if applicable)
+  │   │   ├── lib/                    → Functions that run on the server to get info before rendering the page
+  │   │   │   ├── server/             → Server-only versions of helpers for handling data before the page loads
+  │   │   │   ├── server.js           → Entry point that loads all server-side utilities in one place for easy access
   │   │   │   ├── auth.js             → Authentication-related API calls
   │   │   │   ├── stripe.js           → Payment processing integration
   │   │   │   └── ...                 → Other third-party integrations
   │   │   │
-  │   │   ├── providers/              → Context API providers (global state management)
+  │   │   ├── providers/              → Components that make data available to multiple parts of the app through context
   │   │   │   ├── AuthProvider.js     → Provides authentication context
-  │   │   │   ├── ThemeProvider.js    → Manages global theme state
+  │   │   │   ├── Client.js           → Wraps all hooks so their data can be used anywhere in the app
   │   │   │   ├── ContentProvider.js  → Centralized content management
+  │   │   │   ├── ThemeProvider.js    → Manages global theme state
   │   │   │   └── ...                 → Any other global providers
   │   │   │
   │   │   ├── utils/                  → General helper functions and internal libraries (non-React utilities)
