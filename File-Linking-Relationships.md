@@ -4,70 +4,81 @@ In order to split code into logical blocks, the relationship structure between f
 
 <details>
   <summary>
-    <h3><em>Tree overview</em></h3>
+    <h3><em>Directory tree view</em></h3>
   </summary>
 
   ```
-  /public                     → Static assets (images, fonts, icons, etc.)
-  │   ├── favicon.ico         → App favicon
-  │   ├── images/             → Global images used across the app
-  │   ├── fonts/              → Custom fonts if not imported via Google Fonts
-  │   └── uploads/            → User-uploaded or dynamically generated assets
+  /frontend
+  │  /public                     → Static assets (images, fonts, icons, etc.)
+  │  │   ├── favicon.ico         → App favicon
+  │  │   ├── images/             → Global images used across the app
+  │  │   ├── fonts/              → Custom fonts if not imported via Google Fonts
+  │  │   └── uploads/            → User-uploaded or dynamically generated assets
+  │  │
+  │  /src                        → The core source code of the application
+  │  │
+  │  ├── /app/[lang]             → Next.js routes, layouts, and middleware
+  │  │   ├── layout.js           → Root layout file (wraps the entire app)
+  │  │   ├── page.js             → Main app entry point
+  │  │   ├── api/                → API routes (server-side logic)
+  │  │   └── ...                 → Additional app-related files
+  │  │
+  │  ├── /assets                 → Global styles, Tailwind entry, and other CSS/SCSS
+  │  │   ├── tailwind.css        → Tailwind CSS initialization
+  │  │   ├── global.scss         → Global styles for the app
+  │  │   ├── theme.scss          → Light/dark mode styles
+  │  │   ├── animations.scss     → Global animations
+  │  │   └── ...                 → Any other static styles
+  │  │
+  │  ├── /components             → Reusable UI components (buttons, cards, modals, etc.)
+  │  │   ├── blocks/             → Self-contained blocks of reusable UI
+  │  │   ├── dialogs/            → Modals, popups, etc.
+  │  │   ├── elements/           → Granular reusable UI elements
+  │  │   ├── footers/            → Footer components
+  │  │   └── navbars/            → Navigation-related components
+  │  │
+  │  ├── /config                 → Project-wide constants & environment settings
+  │  │   ├── env.js              → Environment variables and base URLs
+  │  │   ├── api.js              → API endpoints & configurations
+  │  │   └── settings.js         → Global app settings (e.g., theme, language options)
+  │  │
+  │  ├── /hooks                  → Custom React hooks for state & side effects
+  │  │   ├── useAuth.js          → Handles authentication state
+  │  │   ├── useSectionScroll.js → Scroll-based navigation logic
+  │  │   ├── useTheme.js         → Manages dark/light theme switching
+  │  │   └── ...                 → Any other custom hooks
+  │  │
+  │  ├── /lib                    → External services, API wrappers, and DB connections
+  │  │   ├── db.js               → Database connection setup (if applicable)
+  │  │   ├── auth.js             → Authentication-related API calls
+  │  │   ├── stripe.js           → Payment processing integration
+  │  │   └── ...                 → Other third-party integrations
+  │  │
+  │  ├── /providers              → Context API providers (global state management)
+  │  │   ├── AuthProvider.js     → Provides authentication context
+  │  │   ├── ThemeProvider.js    → Manages global theme state
+  │  │   ├── ContentProvider.js  → Centralized content management
+  │  │   └── ...                 → Any other global providers
+  │  │
+  │  ├── /utils                  → General helper functions (non-React utilities)
+  │  │   ├── /helpers            → [ADD DESCRIPTION]
+  │  │   ├── /animations         → [ADD DESCRIPTION]
+  │  │   ├── /manual             → Scripts used manually, not auto-managed
+  │  │   │   ├── /custom         → Project-specific, ad hoc scripts
+  │  │   │   └── /standalone     → Internal scoped scripts (not globally bundled)
+  │  │   ├── formatDate.js       → Formats dates into readable formats
+  │  │   ├── debounce.js         → Prevents excessive function calls
+  │  │   ├── fetchData.js        → Simplifies API requests
+  │  │   ├── domHelpers.js       → Functions for DOM manipulation
+  │  │   └── ...                 → Other non-React utility functions
+  │  │
+  │  └── middleware.js           → Middleware logic for handling requests
   │
-  /src                        → The core source code of the application
-  │
-  ├── /app/[lang]             → Next.js routes, layouts, and middleware
-  │   ├── layout.js           → Root layout file (wraps the entire app)
-  │   ├── page.js             → Main app entry point
-  │   ├── api/                → API routes (server-side logic)
-  │   ├── middleware.js       → Middleware logic for handling requests
-  │   └── ...                 → Additional app-related files
-  │
-  ├── /assets                 → Global styles, Tailwind entry, and other CSS/SCSS
-  │   ├── tailwind.css        → Tailwind CSS initialization
-  │   ├── global.scss         → Global styles for the app
-  │   ├── theme.scss          → Light/dark mode styles
-  │   ├── animations.scss     → Global animations
-  │   └── ...                 → Any other static styles
-  │
-  ├── /components             → Reusable UI components (buttons, cards, modals, etc.)
-  │   ├── blocks/             → Self-contained blocks of reusable UI
-  │   ├── dialogs/            → Modals, popups, etc.
-  │   ├── elements/           → Granular reusable UI elements
-  │   ├── footers/            → Footer components
-  │   ├── navbars/            → Navigation-related components
-  │
-  ├── /config                 → Project-wide constants & environment settings
-  │   ├── env.js              → Environment variables and base URLs
-  │   ├── api.js              → API endpoints & configurations
-  │   └── settings.js         → Global app settings (e.g., theme, language options)
-  │
-  ├── /hooks                  → Custom React hooks for state & side effects
-  │   ├── useAuth.js          → Handles authentication state
-  │   ├── useSectionScroll.js → Scroll-based navigation logic
-  │   ├── useTheme.js         → Manages dark/light theme switching
-  │   └── ...                 → Any other custom hooks
-  │
-  ├── /lib                    → External services, API wrappers, and DB connections
-  │   ├── db.js               → Database connection setup (if applicable)
-  │   ├── auth.js             → Authentication-related API calls
-  │   ├── stripe.js           → Payment processing integration
-  │   └── ...                 → Other third-party integrations
-  │
-  ├── /providers              → Context API providers (global state management)
-  │   ├── AuthProvider.js     → Provides authentication context
-  │   ├── ThemeProvider.js    → Manages global theme state
-  │   ├── ContentProvider.js  → Centralized content management
-  │   └── ...                 → Any other global providers
-  │
-  ├── /utils                  → General helper functions (non-React utilities)
-  │   ├── formatDate.js       → Formats dates into readable formats
-  │   ├── debounce.js         → Prevents excessive function calls
-  │   ├── fetchData.js        → Simplifies API requests
-  │   ├── domHelpers.js       → Functions for DOM manipulation
-  │   └── ...                 → Other non-React utility functions
-  │
-  └── package.json            → Defines project dependencies and scripts
+  ├── package.json               → Defines project dependencies and scripts
+  ├── package.json               → Defines project dependencies and scripts
+  ├── package.json               → Defines project dependencies and scripts
+  ├── package.json               → Defines project dependencies and scripts
+  └── package.json               → Defines project dependencies and scripts
   ```
 
   <br>
