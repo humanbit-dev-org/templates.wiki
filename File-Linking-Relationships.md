@@ -7,78 +7,105 @@ In order to split code into logical blocks, the relationship structure between f
     <h3><em>Directory tree view</em></h3>
   </summary>
 
-  ```
-  /frontend
-  │  /public                     → Static assets (images, fonts, icons, etc.)
-  │  │   ├── favicon.ico         → App favicon
-  │  │   ├── images/             → Global images used across the app
-  │  │   ├── fonts/              → Custom fonts if not imported via Google Fonts
-  │  │   └── uploads/            → User-uploaded or dynamically generated assets
-  │  │
-  │  /src                        → The core source code of the application
-  │  │
-  │  ├── /app/[lang]             → Next.js routes, layouts, and middleware
-  │  │   ├── layout.js           → Root layout file (wraps the entire app)
-  │  │   ├── page.js             → Main app entry point
-  │  │   ├── api/                → API routes (server-side logic)
-  │  │   └── ...                 → Additional app-related files
-  │  │
-  │  ├── /assets                 → Global styles, Tailwind entry, and other CSS/SCSS
-  │  │   ├── tailwind.css        → Tailwind CSS initialization
-  │  │   ├── global.scss         → Global styles for the app
-  │  │   ├── theme.scss          → Light/dark mode styles
-  │  │   ├── animations.scss     → Global animations
-  │  │   └── ...                 → Any other static styles
-  │  │
-  │  ├── /components             → Reusable UI components (buttons, cards, modals, etc.)
-  │  │   ├── blocks/             → Self-contained blocks of reusable UI
-  │  │   ├── dialogs/            → Modals, popups, etc.
-  │  │   ├── elements/           → Granular reusable UI elements
-  │  │   ├── footers/            → Footer components
-  │  │   └── navbars/            → Navigation-related components
-  │  │
-  │  ├── /config                 → Project-wide constants & environment settings
-  │  │   ├── env.js              → Environment variables and base URLs
-  │  │   ├── api.js              → API endpoints & configurations
-  │  │   └── settings.js         → Global app settings (e.g., theme, language options)
-  │  │
-  │  ├── /hooks                  → Custom React hooks for state & side effects
-  │  │   ├── useAuth.js          → Handles authentication state
-  │  │   ├── useSectionScroll.js → Scroll-based navigation logic
-  │  │   ├── useTheme.js         → Manages dark/light theme switching
-  │  │   └── ...                 → Any other custom hooks
-  │  │
-  │  ├── /lib                    → External services, API wrappers, and DB connections
-  │  │   ├── db.js               → Database connection setup (if applicable)
-  │  │   ├── auth.js             → Authentication-related API calls
-  │  │   ├── stripe.js           → Payment processing integration
-  │  │   └── ...                 → Other third-party integrations
-  │  │
-  │  ├── /providers              → Context API providers (global state management)
-  │  │   ├── AuthProvider.js     → Provides authentication context
-  │  │   ├── ThemeProvider.js    → Manages global theme state
-  │  │   ├── ContentProvider.js  → Centralized content management
-  │  │   └── ...                 → Any other global providers
-  │  │
-  │  ├── /utils                  → General helper functions (non-React utilities)
-  │  │   ├── /helpers            → [ADD DESCRIPTION]
-  │  │   ├── /animations         → [ADD DESCRIPTION]
-  │  │   ├── /manual             → Scripts used manually, not auto-managed
-  │  │   │   ├── /custom         → Project-specific, ad hoc scripts
-  │  │   │   └── /standalone     → Internal scoped scripts (not globally bundled)
-  │  │   ├── formatDate.js       → Formats dates into readable formats
-  │  │   ├── debounce.js         → Prevents excessive function calls
-  │  │   ├── fetchData.js        → Simplifies API requests
-  │  │   ├── domHelpers.js       → Functions for DOM manipulation
-  │  │   └── ...                 → Other non-React utility functions
-  │  │
-  │  └── middleware.js           → Middleware logic for handling requests
+  ```markdown
+  codebase/                           → The root directory containing all project code, configuration, and system documentation
   │
-  ├── package.json               → Defines project dependencies and scripts
-  ├── package.json               → Defines project dependencies and scripts
-  ├── package.json               → Defines project dependencies and scripts
-  ├── package.json               → Defines project dependencies and scripts
-  └── package.json               → Defines project dependencies and scripts
+  ├── .github/                        → GitHub-specific configuration (e.g., issue templates, workflows, community files)
+  │
+  ├── backend/                        → Full Laravel (API-only) project with routes, domain logic, migrations, tests, and a Backpack admin panel
+  │
+  ├── docs/                           → Internal notes for system behavior, architecture, and implementation details
+  │
+  ├── frontend/                       → Next.js application with pages, components, configs, and supporting utilities
+  │   │
+  │   ├── .next/                      → Folder where Next.js puts files it builds to run the app
+  │   │
+  │   ├── cache/                      → Temporary files used to speed up builds and development tools
+  │   │
+  │   ├── lang/                       → JSON files with translations used for multi-language support across the app
+  │   │
+  │   ├── public/                     → Static files that are served directly to the browser
+  │   │   ├── favicon/                → Icons used for browser tabs and bookmarks
+  │   │   ├── fonts/                  → Licensed or external fonts (not served by Google Fonts)
+  │   │   ├── images/                 → Pictures used across the site
+  │   │   ├── videos/                 → Video files used across the site
+  │   │   └── js/                     → JavaScript libs and files that run outside the Next.js lifecycle
+  │   │
+  │   ├── src/                        → Core source code of the application
+  │   │   │
+  │   │   ├── app/[lang]/             → Next.js routes, layouts, and middleware for handling pages by language
+  │   │   │   ├── dictionaries.js/    → Load translations at runtime, based on the language in the route
+  │   │   │   ├── layout.js           → Root layout file that wraps the entire app's UI
+  │   │   │   ├── loading.js/         → Fallback UI shown while a page is loading
+  │   │   │   ├── page.js             → Page component for the current route
+  │   │   │   └── ...                 → Additional app-related files
+  │   │   │
+  │   │   ├── assets/                 → Style and design resources
+  │   │   │   ├── bessex/             → bEssEx (Bootstrap fork)
+  │   │   │   ├── css/                → External CSS libraries (including Tailwind entry point)
+  │   │   │   └── scss/               → Custom SCSS engine (variables, mixins, etc.)
+  │   │   │
+  │   │   ├── components/             → Reusable UI components
+  │   │   │   ├── alerts/             → User-facing alerts and notifications
+  │   │   │   │   ├── events/         → Alerts for general events (not tied to user profile)
+  │   │   │   │   └── registration/   → Alerts for profile updates and registration actions
+  │   │   │   ├── blocks/             → Self-contained blocks of reusable UI
+  │   │   │   ├── dialogs/            → Interactive prompts such as modals and forms
+  │   │   │   ├── elements/           → Small, granular UI elements
+  │   │   │   ├── footers/            → Footer components
+  │   │   │   └── navbars/            → Navigation-related components
+  │   │   │
+  │   │   ├── config/                 → Project-wide constants
+  │   │   │   └── settings.js         → Global app settings (e.g., theme, language options)
+  │   │   │
+  │   │   ├── hooks/                  → Custom React hooks for state & side effects
+  │   │   │   ├── useAuth.js          → Handles authentication state
+  │   │   │   ├── useSectionScroll.js → Scroll-based navigation logic
+  │   │   │   ├── useTheme.js         → Manages dark/light theme switching
+  │   │   │   └── ...                 → Any other custom hooks
+  │   │   │
+  │   │   ├── lib/                    → External services, API wrappers, and DB connections
+  │   │   │   ├── db.js               → Database connection setup (if applicable)
+  │   │   │   ├── auth.js             → Authentication-related API calls
+  │   │   │   ├── stripe.js           → Payment processing integration
+  │   │   │   └── ...                 → Other third-party integrations
+  │   │   │
+  │   │   ├── providers/              → Context API providers (global state management)
+  │   │   │   ├── AuthProvider.js     → Provides authentication context
+  │   │   │   ├── ThemeProvider.js    → Manages global theme state
+  │   │   │   ├── ContentProvider.js  → Centralized content management
+  │   │   │   └── ...                 → Any other global providers
+  │   │   │
+  │   │   ├── utils/                  → General helper functions and internal libraries (non-React utilities)
+  │   │   │   ├── animations/         → Internal animation scripts bundled as part of the app for easy access
+  │   │   │   ├── helpers/            → Generic utility functions shared across the app
+  │   │   │   ├── manual/             → One-off scripts invoked manually, not part of the main bundle
+  │   │   │   │   ├── custom/         → Project-specific ad hoc scripts
+  │   │   │   │   └── standalone/     → Scoped scripts loaded individually when needed, not included globally
+  │   │   │   ├── formatDate.js       → Formats dates into readable formats
+  │   │   │   ├── debounce.js         → Prevents excessive function calls
+  │   │   │   ├── fetchData.js        → Simplifies API requests
+  │   │   │   ├── domHelpers.js       → Functions for DOM manipulation
+  │   │   │   └── ...                 → Other non-React utility functions
+  │   │   │
+  │   │   └── middleware.js           → Middleware logic that runs on every request to control redirects, authentication, or other request handling
+  │   │
+  │   ├── .env.local                  → Local environment variables like API keys, secrets, and base URLs
+  │   ├── .gitignore                  → Files and folders Git should ignore
+  │   ├── .prettierignore             → Files and folders Prettier should skip formatting
+  │   ├── .prettierrc                 → Rules for Prettier code formatting
+  │   ├── next-env.d.ts               → Auto-generated TypeScript definitions for Next.js
+  │   ├── next.config.mjs             → Next.js configuration file for routing, builds, images, and other framework settings
+  │   ├── package.json                → Lists project dependencies, scripts, and metadata
+  │   ├── pnpm-lock.yaml              → Locked package versions for consistent installs
+  │   ├── postcss.config.mjs          → Configuration for PostCSS (used by Tailwind)
+  │   ├── rollup.config.mjs           → Configuration for Rollup, a bundler that compiles all internal scripts into a single file
+  │   └── tsconfig.json               → TypeScript configuration for module paths, type checking, and compiler behavior in the project
+  │
+  ├── .gitattributes                  → Settings for Git handling of files
+  ├── .gitignore                      → Lists files and folders Git should ignore
+  ├── LICENSE                         → License terms for using and sharing the project
+  └── README.md                       → Project overview and usage instructions
   ```
 
   <br>
