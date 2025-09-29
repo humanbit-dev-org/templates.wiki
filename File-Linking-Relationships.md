@@ -193,6 +193,17 @@ All related files are stored in the `frontend` folder:
   <br>
 </details>
 
+Use <Script /> in Next.js when you need to:
+
+Load external JS libraries (e.g. Stripe, Google Maps, Analytics)
+
+Inject inline scripts (e.g. for tracking or widgets)
+
+Control load timing (beforeInteractive, afterInteractive, etc.)
+
+✅ Client-side only
+❌ Not for app logic or server data processing
+
 ### **Global Provider – Quick Manual**  
 
 #### **1️⃣ Create the Provider**  
