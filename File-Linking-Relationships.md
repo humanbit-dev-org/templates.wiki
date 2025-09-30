@@ -204,7 +204,47 @@ Control load timing (beforeInteractive, afterInteractive, etc.)
 ✅ Client-side only
 ❌ Not for app logic or server data processing
 
-### **Global Provider – Quick Manual**  
+In JSX ternaries, that looks like this:
+
+```jsx
+{condition1 ? (
+  // A
+) : condition2 ? (
+  condition2_1 ? (
+    // B
+  ) : condition2_2 ? (
+    // C
+  ) : (
+    // fallback for condition2
+  )
+) : condition3 ? (
+  // D
+) : (
+  // final else
+)}
+```
+
+That directly mirrors:
+
+```js
+if (condition1) {
+  // A
+} else if (condition2) {
+  if (condition2_1) {
+    // B
+  } else if (condition2_2) {
+    // C
+  } else {
+    // fallback for condition2
+  }
+} else if (condition3) {
+  // D
+} else {
+  // final else
+}
+```
+
+### **Global Provider – Quick Manual**
 
 #### **1️⃣ Create the Provider**  
 - **Location:** `/providers/GlobalProvider.jsx`  
