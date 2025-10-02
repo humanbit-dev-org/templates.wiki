@@ -1,12 +1,13 @@
 -   Environment
     -   [Development Workflow](./Development-Workflow)
     -   [Deployment Workflow](./Deployment-Workflow)
-    -   [File Linking Relationships](./File-Linking-Relationships)
+    -   [Requests & Validation Patterns](./Requests-&-Validation-Patterns)
 
 -   Formatting
     -    [ESLint](./ESLint)
 
 -   Frontend
+    -   [File Linking Relationships](./File-Linking-Relationships)
 
 -   Backend
 
