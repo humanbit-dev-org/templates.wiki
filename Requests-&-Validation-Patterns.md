@@ -1,0 +1,113 @@
+# Form Validation & Control Flow
+
+**1. User action**
+
+- User clicks submit.
+- `handleSubmit` runs (connected to the `<form onSubmit={handleSubmit}>`).
+
+**2. Browser-level validation (`required`)**
+
+- If any `required` inputs are empty, the browser blocks submission before your client-side validation function even runs.
+- Example:
+
+  ```html
+  <input
+    required
+    value={fieldA}
+    onChange={(e) => setFieldA(Number(e.target.value))}
+  />
+  ```
+
+**3. Custom client-side validation**
+
+- Runs inside `handleSubmit`.
+- Checks business rules the browser can't (e.g., value ≥ 10, percentage ≤ 100).
+- If invalid → set errors and stop before sending request.
+
+**4. Build the request**
+
+- Gather form values into a `payload` (the actual content of a request — e.g., JSON with form values).
+- Attach headers (auth, content-type, etc.).
+
+**5. Send request**
+
+- Use `fetch` to send data to the backend.
+
+**6. Handle response (server-side validation within business logic)**
+
+- The backend runs its business logic when it receives the request.
+- Part of this logic is **server-side validation** (also called backend validation), which enforces business rules and ensures data integrity.
+- If validation fails, it returns errors (e.g., value too high, user not authorized, bad data).
+- If everything passes, it accepts the request and continues its logic (e.g., save data, update workflow) and the client proceeds (reload or redirect).
+
+<details>
+  <summary>
+    <sub><b><i>Business rules, business logic, and server-side validation</i></b></sub>
+  </summary>
+  <br>
+
+  - **Business rules** are the constraints or requirements themselves (e.g., "value must be ≥ 10," "percentage cannot exceed 100," "user must be authorized").
+  - **Business logic** is the code that implements all of those rules. It's broader than just validation, and may include:
+
+    - **Validation** (client-side or server-side) → making sure inputs are valid and requests follow the rules.
+    - **Processing rules** → calculations or transformations (e.g., computing repayment time).
+    - **Authorization and permissions** → deciding whether a user is allowed to perform an action.
+    - **Workflow/process rules** → what happens after validation succeeds (e.g., update database, trigger an email, move item status).
+    - **Integration rules** → how the system interacts with external services (e.g., payment API, scoring service).
+  - **Server-side validation** (also called **backend validation**) is one specific part of business logic: it enforces business rules and ensures data integrity on the backend.
+
+  <br>
+</details>
+
+**7. Handle network failure**
+
+- If `fetch` itself throws (fails) → show "network error."
+
+---
+
+### Client-Side Validation & Submit Flow (Annotated)
+
+```jsx
+const handleSubmit = async (event) => {
+  // Step 1: Stop default form reload
+  event.preventDefault();
+
+  // Step 2: Clear old state
+  setIsSubmitting(true);
+  setErrors([]);
+
+  // Step 3: Client-side validation (custom rules)
+  const newErrors = [];
+  if (fieldA < 10) newErrors.push("Value must be at least 10.");
+  if (fieldB < 1 || fieldB > 100) newErrors.push("Percentage must be between 1 and 100.");
+  if (!dateField) newErrors.push("Date is required.");
+
+  if (newErrors.length > 0) {
+    setErrors(newErrors);
+    setIsSubmitting(false);
+    return; // STOP EARLY → don't send request
+  }
+
+  // Step 4: Build request
+  const payload = { fieldA: fieldA, fieldB: fieldB, date_field: dateField };
+  const request = new Request(apiEndpoint, { method: "POST", headers, body: JSON.stringify(payload) });
+
+  try {
+    // Step 5: Send request
+    const response = await fetch(request);
+
+    // Step 6: Handle server response
+    if (!response.ok) {
+      const errorData = await response.json();
+      setErrors(errorData.message ?? ["Unexpected error"]);
+      setIsSubmitting(false);
+    } else {
+      window.location.reload();
+    }
+  } catch (err) {
+    // Step 7: Handle network failure
+    setErrors(["Network error"]);
+    setIsSubmitting(false);
+  }
+};
+```
