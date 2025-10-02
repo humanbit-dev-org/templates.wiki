@@ -5,13 +5,14 @@
 - User clicks submit.
 - `handleSubmit` runs (connected to the `<form onSubmit={handleSubmit}>`).
 
-**2. Browser-level validation (`required`)**
+**2. Browser-level validation (HTML attributes)**
 
-- If any `required` inputs are empty, the browser blocks submission before your client-side validation function even runs.
-- Example:
+- The browser can validate inputs automatically using attributes like `required`, `type`, `min`, `max`, `pattern`, and `step`.
+- For example, `type="number"` prevents entering non-numeric text, and if any `required` inputs are empty, the browser blocks submission before the client-side validation function even runs:
 
   ```html
   <input
+    type="number"
     required
     value={fieldA}
     onChange={(e) => setFieldA(Number(e.target.value))}
@@ -110,4 +111,49 @@ const handleSubmit = async (event) => {
     setIsSubmitting(false);
   }
 };
+
+return (
+  <form onSubmit={handleSubmit}>
+    <label>
+      Value:
+      <input
+        type="number"
+        required
+        min="10"
+        value={fieldA}
+        onChange={(e) => setFieldA(Number(e.target.value))}
+      />
+      <ErrorMessage type={errors.fieldA} />
+    </label>
+
+    <label>
+      Percentage:
+      <input
+        type="number"
+        required
+        min="1"
+        max="100"
+        value={fieldB}
+        onChange={(e) => setFieldB(Number(e.target.value))}
+      />
+      <ErrorMessage type={errors.fieldB} />
+    </label>
+
+    <label>
+      Date:
+      <input
+        type="date"
+        required
+        value={dateField}
+        onChange={(e) => setDateField(e.target.value)}
+      />
+      <ErrorMessage type={errors.dateField} />
+    </label>
+
+    <button type="submit">Submit</button>
+
+    {/* General errors (like server/network issues) */}
+    <ErrorMessage type={errors.general} />
+  </form>
+);
 ```
