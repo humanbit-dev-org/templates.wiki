@@ -1,4 +1,4 @@
-# Form Validation & Control Flow
+## Form Validation & Control Flow
 
 **1. User action**
 
@@ -157,3 +157,96 @@ return (
   </form>
 );
 ```
+
+
+## Language semantics & patterns
+
+<details>
+  <summary>
+    <b>ʀᴇꜰᴇʀᴇɴᴄᴇ</b>
+  </summary>
+  <br>
+
+  <details>
+    <summary>
+      <h3><b>Loose equality and the intentional use of <code>null</code></b></h3>
+    </summary>
+
+  ### Loose Equality Check with `== null` in JavaScript
+
+  #### What `== null` Checks
+
+  In JavaScript, `value == null` is a pattern commonly used to check if a variable is either `null` or `undefined`, meaning it has *not been set at all*. This works due to the behavior of the loose equality (`==`) operator:
+
+  ```js
+  value == null
+  ```
+
+  Returns `true` only if `value` is:
+
+  - `null`
+  - `undefined`
+
+  #### Note
+
+  It does <ins>*not*</ins> match other falsy values like `""`, `0`, `NaN`, or `false`.<br>
+  To check for any falsy value, `if (!value)` is used instead.
+
+  ---
+
+  #### `null` vs. `undefined`
+
+  - `undefined`: A variable has been declared but not assigned, or a property/key doesn't exist.
+  - `null`: Indicates an intentional **absence of a value**, often where an object or meaningful value is expected.
+
+  While both mean "no value," `null` is **deliberate**, and `undefined` is often **implicit**.
+
+  ---
+
+  #### When to Use `null`
+
+  Use `null` to explicitly indicate that a value is:
+
+  - **Not yet set**, but expected later:
+
+    ```js
+    let user = null; // will be assigned after login
+    ```
+
+  - **No longer valid**:
+
+    ```js
+    dbConnection = null; // released after closing
+    ```
+
+  - **Intentionally empty** in data models:
+
+    ```js
+    user.middleName = null; // not applicable
+    ```
+
+  - **Fallback value** when returning "no result":
+
+    ```js
+    return result || null;
+    ```
+
+  ---
+
+  #### Not the Same as Empty Values
+
+  Assigning `""` or `[]` means the value **exists but is empty**:
+
+  ```js
+  let connection = null; // no value
+  connection = [];       // empty array, ready for data
+  connection = "";       // empty string, still defined
+  ```
+
+  Use `null` when you want to show a value is *absent on purpose*, not just empty.
+
+  <br>
+  </details>
+
+  <br>
+</details>
