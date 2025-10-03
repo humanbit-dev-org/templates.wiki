@@ -158,6 +158,7 @@ return (
 );
 ```
 
+---
 
 ## Language semantics & patterns
 
