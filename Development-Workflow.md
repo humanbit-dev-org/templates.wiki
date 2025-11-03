@@ -1078,6 +1078,14 @@ See each dedicated section for reference details.
   pnpm prettier --check ../**/* --ignore-path .prettierignore
   ```
 
+  Git
+
+  That disables the "dubious ownership" check globally.
+
+  ```zsh
+  git config --global --add safe.directory '*'
+  ```
+
   Docker
 
   Force a rebuild
