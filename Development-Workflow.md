@@ -900,7 +900,7 @@ See each dedicated section for reference details.
   6.  The admin panel will now be accessible at:
 
       ```plaintext
-      http://localhost:8080/templates/backend/public/admin
+      http://localhost:8080/codebase/backend/public/admin
       ```
 
   <br>
