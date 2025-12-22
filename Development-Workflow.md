@@ -683,13 +683,7 @@ See each dedicated section for reference details.
       <br>
       </details>
 
-      2.  Create a user with a password.
-
-          ```
-          CREATE USER 'webuser'@'localhost' IDENTIFIED BY '<password>';
-          ```
-
-          > <sub>Replace `<password>` with the desired password.</sub>
+      2.  No need to create a user since it's already defined in `docker-compose.yml`.
 
   3.  Create the database with **UTF-8** encoding.
 
@@ -702,7 +696,7 @@ See each dedicated section for reference details.
   4.  Grant the user privileges to operate on the database.
 
       ```
-      GRANT ALL PRIVILEGES ON <database-name>.* TO 'webuser'@'localhost';
+      GRANT ALL PRIVILEGES ON <database-name>.* TO 'webuser'@'%';
       ```
 
       > <sub>Replace `<database-name>` with the name you set on the previous step.</sub>
