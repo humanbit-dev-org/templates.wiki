@@ -101,7 +101,7 @@ In order to split code into logical blocks, the relationship structure between f
   │   │   │   ├── ThemeProvider.js         → Manages global theme state
   │   │   │   └── ...                      → Any other global providers
   │   │   │
-  │   │   ├── utils/                       → General-purpose helper utilities (non-React)
+  │   │   ├── utils/                       → Global utilities independent of React and Next.js lifecycle
   │   │   │   ├── animations/              → Internal animation scripts bundled as part of the app for easy access
   │   │   │   ├── helpers/                 → Generic utility functions shared across the app
   │   │   │   ├── manual/                  → One-off scripts invoked manually, not part of the main bundle
@@ -134,6 +134,10 @@ In order to split code into logical blocks, the relationship structure between f
   ├── .gitignore                           → Files and folders Git should ignore
   ├── LICENSE                              → License terms for using and sharing the project
   └── README.md                            → Project overview and usage instructions
+
+  Note:
+    In `/hooks`, `/lib`, and `/providers`, folders are introduced only when a single concern expands into multiple related files.
+    Otherwise, features remain as single files.
   ```
 
   <br>
