@@ -73,7 +73,7 @@ In order to split code into logical blocks, the relationship structure between f
   │   │   │   ├── seo-manager.js           → Builds structured SEO metadata from backend metadata JSON + fallbacks
   │   │   │   └── stylesheets-importer.js  → Central stylesheet import list (Tailwind, bEssEx, globals, app SCSS, FA)
   │   │   │
-  │   │   ├── hooks/                       → Reusable functions that get information while the user is interacting with the site
+  │   │   ├── hooks/                       → Reusable functions that get information while the user is interacting with the website
   │   │   │   ├── custom/                  → App-specific implementations (outside the base template structure)
   │   │   │   ├── tenantFeatures.js        → Tenant feature flag evaluation and helper utilities
   │   │   │   ├── useAuth.js               → Handles authentication state
@@ -81,7 +81,7 @@ In order to split code into logical blocks, the relationship structure between f
   │   │   │   ├── useTheme.js              → Manages dark/light theme switching
   │   │   │   └── ...                      → Any other custom hooks
   │   │   │
-  │   │   ├── lib/                         → Functions that run on the server to get info before rendering the page
+  │   │   ├── lib/                         → Internal library functions that run on the server to get info before rendering the page
   │   │   │   ├── custom/                  → App-specific implementations (outside the base template structure)
   │   │   │   ├── server/                  → Grouped server-side utilities (expanded when a concern spans multiple files)
   │   │   │   ├── tenant/                  → Tenant resolution and module/feature registry utilities
@@ -101,7 +101,7 @@ In order to split code into logical blocks, the relationship structure between f
   │   │   │   ├── ThemeProvider.js         → Manages global theme state
   │   │   │   └── ...                      → Any other global providers
   │   │   │
-  │   │   ├── utils/                       → General helper functions and internal libraries (non-React utilities)
+  │   │   ├── utils/                       → General-purpose helper utilities (non-React)
   │   │   │   ├── animations/              → Internal animation scripts bundled as part of the app for easy access
   │   │   │   ├── helpers/                 → Generic utility functions shared across the app
   │   │   │   ├── manual/                  → One-off scripts invoked manually, not part of the main bundle
