@@ -81,7 +81,7 @@ In order to split code into logical blocks, the relationship structure between f
   │   │   │   ├── useTheme.js              → Manages dark/light theme switching
   │   │   │   └── ...                      → Any other custom hooks
   │   │   │
-  │   │   ├── lib/                         → Internal library functions that run on the server to get info before rendering the page
+  │   │   ├── lib/                         → Internal SSR library functions that run on the server to get info before rendering
   │   │   │   ├── custom/                  → App-specific implementations (outside the base template structure)
   │   │   │   ├── server/                  → Grouped server-side utilities (expanded when a concern spans multiple files)
   │   │   │   ├── tenant/                  → Tenant resolution and module/feature registry utilities
