@@ -1027,6 +1027,10 @@ See each dedicated section for reference details.
   -   Bumps all packages (including breaking major versions) to the latest:
 
   ```zsh
+  pnpm up -L --latest
+  ```
+
+  ```zsh
   npm install -g pnpm@latest \
     && jq -r '.dependencies, .devDependencies | select(.) | to_entries[] | select(.value | test("^[^0-9]")) | .key' package.json | xargs pnpm up --latest \
     && pnpm build
