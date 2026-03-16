@@ -1027,7 +1027,7 @@ See each dedicated section for reference details.
   -   Bumps all packages (including breaking major versions) to the latest:
 
   ```zsh
-  pnpm up -L --latest
+  pnpm up --latest --lockfile-only
   ```
 
   ```zsh
